@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -153,9 +152,9 @@
 
 <script>
 (() => {
-  // 請填入你自己的 Supabase 專案網址與 Publishable key
+  // Supabase 專案網址與 Publishable key
   const SUPABASE_URL = "https://pjvrgnxekyfqermzpmmq.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "請在這裡貼上你的sb_publishable金鑰";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Bc5boxGv0iS8-JDns6AEfg_jhGfVjZF";
 
   const message = document.getElementById("message");
   const login = document.getElementById("login");
@@ -404,6 +403,7 @@
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY
   );
+
   resetForm();
   checkSession();
 
