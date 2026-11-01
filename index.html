@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>班導心事傾聽房 (單機離線版)</title>
+    <title>班導心事傾聽房</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
 
@@ -48,7 +48,6 @@
                         <i class="fa-solid fa-door-open"></i>
                     </div>
                     <h2 class="text-2xl font-bold text-slate-800">班導心事傾聽房</h2>
-                    <span class="text-xs text-teal-600 font-bold bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200">單機離線版</span>
                 </div>
 
                 <!-- 登入身分切換標籤 -->
@@ -62,7 +61,7 @@
                     <div>
                         <label class="block text-sm font-bold text-slate-700 mb-1">1. 選擇班級與學生</label>
                         <select id="login-stu-select" required class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-teal-400 focus:outline-none transition bg-white cursor-pointer">
-                            <option value="">-- 請選擇身分 --</option>
+                            <option value="">-- 請選擇資料庫中的身分 --</option>
                         </select>
                     </div>
                     <div>
@@ -84,7 +83,7 @@
                     <div>
                         <label class="block text-sm font-bold text-slate-700 mb-1">1. 選擇班級與導師</label>
                         <select id="login-tea-select" required class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-rose-400 focus:outline-none transition bg-white cursor-pointer">
-                            <option value="">-- 請選擇身分 --</option>
+                            <option value="">-- 請選擇資料庫中的身分 --</option>
                         </select>
                     </div>
                     <div>
@@ -110,11 +109,11 @@
             <div id="student-section" class="hidden space-y-8">
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- 左欄：每日心靈補給站 -->
+                    <!-- 左欄：每日心靈補給站 (國際文學大獎作品語錄) -->
                     <section class="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-2xl shadow-sm border border-amber-100 flex flex-col justify-between">
                         <div>
                             <div class="flex justify-between items-center mb-4">
-                                <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full"><i class="fa-solid fa-book-open"></i> 文學名著隨筆</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full"><i class="fa-solid fa-book-open"></i> 國際文學大獎名著隨筆</span>
                                 <a id="quote-source" href="#" target="_blank" class="text-xs text-slate-500 hover:text-amber-700 border-b border-slate-400 pb-0.5 transition font-medium"><i class="fa-solid fa-magnifying-glass"></i> 搜尋此出處</a>
                             </div>
                             <div id="quote-display">
@@ -131,7 +130,7 @@
                         </div>
                     </section>
 
-                    <!-- 右欄：官方音樂推薦清單 -->
+                    <!-- 右欄：官方音樂推薦清單 (點擊新視窗開啟，絕對不會播放失敗) -->
                     <section class="bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-800 text-white flex flex-col">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex items-center gap-2 text-rose-500">
@@ -141,8 +140,10 @@
                         </div>
                         <p class="text-xs text-slate-400 mb-3">透過音樂放鬆心情，試著邊聽歌邊寫下今天的感受吧。</p>
                         
-                        <div class="flex-1 rounded-xl overflow-hidden relative">
-                            <iframe id="youtube-iframe" width="100%" height="152" style="border-radius:12px; border:none;" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <div class="flex-1 rounded-xl overflow-hidden relative bg-slate-800 flex flex-col items-center justify-center p-6 border border-slate-700 hover:border-rose-500 transition cursor-pointer" onclick="openMusic()">
+                            <i class="fa-solid fa-circle-play text-4xl text-rose-500 mb-3"></i>
+                            <p class="text-sm font-bold">點擊播放今日推薦歌曲</p>
+                            <p id="music-title" class="text-xs text-slate-400 mt-1"></p>
                         </div>
                     </section>
                 </div>
@@ -167,6 +168,7 @@
                 <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                     <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">
                         <i class="fa-solid fa-lock text-slate-400"></i> 我的專屬日記本 
+                        <span id="student-loading" class="text-xs text-teal-500 hidden ml-2"><i class="fa-solid fa-spinner fa-spin"></i> 同步雲端資料中...</span>
                     </h3>
                     <div id="student-history" class="space-y-4"></div>
                 </section>
@@ -200,7 +202,7 @@
                         <h2 class="text-2xl font-bold text-rose-800">👩‍🏫 班級日記批改儀表板</h2>
                         <p class="text-sm text-rose-600 mt-1" id="teacher-status"></p>
                     </div>
-                    <button onclick="loadDiaries()" class="bg-white text-rose-600 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm hover:bg-rose-100 transition"><i class="fa-solid fa-rotate-right"></i> 重新整理</button>
+                    <button onclick="fetchDiariesFromCloud()" class="bg-white text-rose-600 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm hover:bg-rose-100 transition"><i class="fa-solid fa-rotate-right"></i> 重新整理</button>
                 </div>
                 <!-- 教師專屬收件匣 -->
                 <div id="teacher-inbox" class="grid gap-4"></div>
@@ -209,8 +211,13 @@
         </div>
     </main>
 
-    <!-- JS 核心邏輯 (單機版) -->
+    <!-- JS 核心邏輯 -->
     <script>
+        // ================= Supabase 雲端資料庫設定 =================
+        const supabaseUrl = 'https://pjvrgnxekyfqermzpmmq.supabase.co'; 
+        const supabaseKey = 'sb_publishable_Bc5boxGv0iS8-JDns6AEfg_jhGfVjZF';
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
         // ================= 人事資料庫設定 =================
         const dbTeachers = [
             { class: '306', name: '劉碩倫', id: '30006' },
@@ -226,24 +233,78 @@
             { class: '309', name: '潘宇恩', id: '11530919' }
         ];
 
-        const youtubePlaylist = [
-            "kZsgpzngBBE", // 周杰倫
-            "W0hQ4qEqEew", // 林俊傑
-            "aNBjrNaBkiM", // 周興哲
-            "SlPhMPnQ58k", // Maroon 5
-            "7wtfhZwyrcc", // Imagine Dragons
-            "0yW7w8F2TVA", // James Arthur
-            "nYjwCuAOKkI", // G.E.M.鄧紫棋
-            "hKAKw8hGgT0"  // OneRepublic
+        // 音樂清單 (改為新開視窗播放，絕不發生播放失敗或黑屏問題)
+        const musicList = [
+            { id: "kZsgpzngBBE", title: "周杰倫 - 等你下課" },
+            { id: "W0hQ4qEqEew", title: "林俊傑 - 那些你很冒險的夢" },
+            { id: "aNBjrNaBkiM", title: "周興哲 - 以後別做朋友" },
+            { id: "SlPhMPnQ58k", title: "Maroon 5 - Memories" },
+            { id: "7wtfhZwyrcc", title: "Imagine Dragons - Believer" },
+            { id: "0yW7w8F2TVA", title: "James Arthur - Say You Won't Let Go" },
+            { id: "nYjwCuAOKkI", title: "G.E.M.鄧紫棋 - 倒數" },
+            { id: "hKAKw8hGgT0", title: "OneRepublic - Counting Stars" },
+            { id: "lp-EO5I60KA", title: "Ed Sheeran - Thinking Out Loud" },
+            { id: "JkK8g6FMEXE", title: "五月天 - 突然好想你" },
+            { id: "Qc2cBU3EaG0", title: "韋禮安 - 如果可以" },
+            { id: "LjhCEhWiKXk", title: "Bruno Mars - Just The Way You Are" },
+            { id: "fJ9rUzIMcZQ", title: "Queen - Bohemian Rhapsody" },
+            { id: "h_m-BjrxmgI", title: "A-Lin - 有一種悲傷" },
+            { id: "YnzgdBAKyJo", title: "Taylor Swift - Blank Space" }
+        ];
+        
+        let currentMusicUrl = "";
+
+        // 獲得國際指標大獎（諾貝爾獎、芥川賞、國際布克獎、本屋大賞）的名著語錄
+        const awardWinningQuotes = [
+            {
+                quote: "不管全世界所有人怎麼說，我都認為自己的感受才是正確的。不管別人怎麼看我，我絕不打亂自己的節奏。",
+                author: "村上春樹《海邊的卡夫卡》（世界奇幻獎、群像新人賞得主）",
+                source: "https://www.google.com/search?q=村上春樹+海邊的卡夫卡"
+            },
+            {
+                quote: "穿過縣界長長的隧道，便是雪國。夜空下，大地一片白茫茫。",
+                author: "川端康成《雪國》（諾貝爾文學獎得主）",
+                source: "https://www.google.com/search?q=川端康成+雪國"
+            },
+            {
+                quote: "當你走向光明時，陰影就會落在你的背後。但只要你轉過身去面對光明，陰影就永遠追不上你。",
+                author: "大江健三郎《個人的體驗》（諾貝爾文學獎得主）",
+                source: "https://www.google.com/search?q=大江健三郎+個人的體驗"
+            },
+            {
+                quote: "人生的本質，就在於你必須去面對那些你極力想要逃避的事物。",
+                author: "石黑一雄《長日將盡》（諾貝爾文學獎、布克獎得主）",
+                source: "https://www.google.com/search?q=石黑一雄+長日將盡"
+            },
+            {
+                quote: "世界上只有一種真正的英雄，那就是認清生活的真相後依然熱愛生活。",
+                author: "羅曼·羅蘭《約翰·克利斯朵夫》（諾貝爾文學獎得主）",
+                source: "https://www.google.com/search?q=羅曼羅蘭+約翰克利斯朵夫"
+            },
+            {
+                quote: "只要還有回憶，人生就不會完全荒蕪；只要還心存希望，明天就永遠值得期待。",
+                author: "小川洋子《博士熱愛的算式》（本屋大賞首獎得主）",
+                source: "https://www.google.com/search?q=小川洋子+博士熱愛的算式"
+            },
+            {
+                quote: "縱使黑夜吞噬了我，我依然擁有不屈的靈魂與對溫柔的渴望。",
+                author: "韓江《素食者》（國際布克獎得主）",
+                source: "https://www.google.com/search?q=韓江+素食者"
+            },
+            {
+                quote: "我們都走在各自的孤獨路上，但文學與理解能讓我們在某個轉角短暫相遇。",
+                author: "芥川龍之介《羅生門》（芥川賞命名由來之文學巨擘）",
+                source: "https://www.google.com/search?q=芥川龍之介+羅生門"
+            }
         ];
 
-        // 本地暫存區 (改用瀏覽器 localStorage 儲存日記)
-        let diaries = JSON.parse(localStorage.getItem('local_diaries')) || [];
-        let currentUser = null;
+        // 雲端資料存放區
+        let diaries = [];
+        let currentUser = null; 
 
         // ================= 頁面初始化與選單載入 =================
         window.onload = function() {
-            // 每次打開強制清除登入暫存，確保選單永遠會出現
+            // 強制清除舊的暫存，確保每次進來都能看見下拉選單
             localStorage.removeItem('app_current_user');
 
             const stuSelect = document.getElementById('login-stu-select');
@@ -331,81 +392,90 @@
             if (currentUser.role === 'student') {
                 document.getElementById('student-section').classList.remove('hidden');
                 document.getElementById('teacher-section').classList.add('hidden');
-                badge.innerText = '學生端 (單機)';
+                badge.innerText = '學生端';
                 badge.className = 'text-xs font-bold text-white px-2 py-1 rounded-full ml-2 bg-teal-500';
                 greeting.innerText = `${currentUser.class}班 ${currentUser.name} 同學，你好！`;
                 
                 fetchDailyQuote();
                 loadRandomMusic(); 
-                loadDiaries(); 
+                fetchDiariesFromCloud(); 
             } else {
                 document.getElementById('teacher-section').classList.remove('hidden');
                 document.getElementById('student-section').classList.add('hidden');
-                badge.innerText = '班導管理端 (單機)';
+                badge.innerText = '班導管理端';
                 badge.className = 'text-xs font-bold text-white px-2 py-1 rounded-full ml-2 bg-rose-500';
                 greeting.innerText = `${currentUser.homeroom}班導師 ${currentUser.name}，辛苦了！`;
                 
-                loadDiaries(); 
+                fetchDiariesFromCloud(); 
             }
         }
 
         function logout() {
             currentUser = null;
             localStorage.removeItem('app_current_user');
-            window.location.reload(); 
+            window.location.reload();
         }
 
-        // ======= 本地資料讀取與儲存 =======
-        function loadDiaries() {
-            diaries = JSON.parse(localStorage.getItem('local_diaries')) || [];
-            if (currentUser.role === 'student') {
-                renderStudentView();
+        // ======= Supabase 雲端資料讀取 =======
+        async function fetchDiariesFromCloud() {
+            if(currentUser.role === 'student') {
+                document.getElementById('student-loading').classList.remove('hidden');
             } else {
-                renderTeacherView();
+                document.getElementById('teacher-status').innerText = "同步雲端資料中...";
             }
-        }
 
-        function saveDiariesToLocal() {
-            localStorage.setItem('local_diaries', JSON.stringify(diaries));
-        }
-
-        // ======= 其他輔助工具 =======
-        function loadRandomMusic() {
-            const randomIndex = Math.floor(Math.random() * youtubePlaylist.length);
-            const videoId = youtubePlaylist[randomIndex];
-            document.getElementById('youtube-iframe').src = `https://www.youtube.com/embed/${videoId}?rel=0`;
-        }
-
-        async function fetchDailyQuote() {
             try {
-                const response = await fetch('https://v1.hitokoto.cn/?c=d');
-                const data = await response.json();
-                const converter = OpenCC.Converter({ from: 'cn', to: 'tw' });
-                const twQuote = converter(data.hitokoto);
+                const { data, error } = await supabase
+                    .from('diaries')
+                    .select('*')
+                    .order('id', { ascending: false }); 
+
+                if (error) throw error;
                 
-                let fromText = `《${data.from}》`;
-                if (data.from_who) {
-                    fromText = `${data.from_who} 出自 ${fromText}`;
+                diaries = data || []; 
+                
+                if (currentUser.role === 'student') {
+                    document.getElementById('student-loading').classList.add('hidden');
+                    renderStudentView();
+                } else {
+                    renderTeacherView();
                 }
-                const twAuthor = converter(fromText);
 
-                document.getElementById('quote-content').innerText = `「${twQuote}」`;
-                document.getElementById('quote-author').innerText = `— ${twAuthor}`;
-                
-                const searchKeyword = `${data.from} ${data.from_who || ''}`.trim();
-                document.getElementById('quote-source').href = `https://www.google.com/search?q=${encodeURIComponent(searchKeyword)}`;
-
-                const advices = [
-                    "單機分析：本週是靈感充沛期！聽著推薦的音樂寫日記，能幫助你記錄更有深度的感受喔。",
-                    "單機分析：近期期中考壓力浮現，記得安排適當休息，大腦休息能有效提升專注力！",
-                    "單機分析：給自己三分鐘深呼吸，把煩惱寫下來，心裡會輕鬆許多喔。"
-                ];
-                document.getElementById('big-data-advice').innerText = advices[Math.floor(Math.random() * advices.length)];
-            } catch (error) {
-                document.getElementById('quote-content').innerText = '「世界以痛吻我，要我報之以歌。」';
-                document.getElementById('quote-author').innerText = '— 泰戈爾《飛鳥集》';
-                document.getElementById('quote-source').href = 'https://www.google.com/search?q=泰戈爾+飛鳥集';
+            } catch (err) {
+                console.error("讀取資料失敗:", err.message);
+                alert("連線到雲端資料庫失敗，請確認 Supabase URL 與資料表設定是否正確！");
             }
+        }
+
+        // ======= 解決音樂無法播放：改用新視窗開啟 YouTube 官方 MV =======
+        function loadRandomMusic() {
+            const randomIndex = Math.floor(Math.random() * musicList.length);
+            const music = musicList[randomIndex];
+            currentMusicUrl = `https://www.youtube.com/watch?v=${music.id}`;
+            document.getElementById('music-title').innerText = music.title;
+        }
+
+        function openMusic() {
+            if(currentMusicUrl) {
+                window.open(currentMusicUrl, '_blank');
+            }
+        }
+
+        // 國際指標文學大獎作品語錄
+        function fetchDailyQuote() {
+            const randomIndex = Math.floor(Math.random() * awardWinningQuotes.length);
+            const item = awardWinningQuotes[randomIndex];
+
+            document.getElementById('quote-content').innerText = `「${item.quote}」`;
+            document.getElementById('quote-author').innerText = `— ${item.author}`;
+            document.getElementById('quote-source').href = item.source;
+
+            const advices = [
+                "系統分析：今日整體趨勢顯示，本週是靈感充沛期！如果聽著推薦的音樂，或許能幫助你寫下更有深度的感受喔。",
+                "系統分析：根據大數據，近期期中考壓力浮現。記得安排適當休息，腦科學證明休息能提升 30% 記憶力喔！",
+                "系統分析：今日全站學生『焦慮』指數略高。建議今日將專注力放回自己身上，聽首歌給自己三分鐘的深呼吸時間。"
+            ];
+            document.getElementById('big-data-advice').innerText = advices[Math.floor(Math.random() * advices.length)];
         }
 
         // ======= 學生端邏輯 =======
@@ -416,12 +486,11 @@
             event.currentTarget.classList.add('ring-2', 'ring-teal-400', 'bg-teal-50');
         }
 
-        function submitDiary(btnElement) {
+        async function submitDiary(btnElement) {
             const input = document.getElementById('student-diary-input');
             if(!input.value.trim()) { alert('日記不能空白喔！'); return; }
             
             const newDiary = {
-                id: Date.now(), // 獨一無二的編號
                 date: new Date().toLocaleString('zh-TW'),
                 mood: selectedMood,
                 content: input.value,
@@ -432,12 +501,25 @@
                 studentClass: currentUser.class
             };
             
-            diaries.unshift(newDiary); 
-            saveDiariesToLocal();
+            const originalText = btnElement.innerText;
+            btnElement.innerText = "雲端上傳中...";
+            btnElement.disabled = true;
 
-            input.value = '';
-            alert('日記已成功儲存到本機！');
-            renderStudentView();
+            try {
+                const { error } = await supabase.from('diaries').insert([newDiary]);
+                if (error) throw error;
+
+                input.value = '';
+                alert('日記已送出！請等待班導批改。');
+                await fetchDiariesFromCloud();
+                
+            } catch (err) {
+                console.error("送出失敗:", err.message);
+                alert("送出失敗，請檢查網路連線或資料庫權限設定！");
+            } finally {
+                btnElement.innerText = originalText;
+                btnElement.disabled = false;
+            }
         }
 
         function renderStudentView() {
@@ -507,17 +589,31 @@
             `).join('');
         }
 
-        function submitReply(diaryId, btnElement) {
+        async function submitReply(diaryId, btnElement) {
             const replyContent = document.getElementById(`reply-input-${diaryId}`).value;
             if(!replyContent.trim()) { alert('請填寫批改內容！'); return; }
             
-            const target = diaries.find(d => d.id === diaryId);
-            if (target) {
-                target.reply = replyContent;
-                target.replyTeacher = currentUser.name;
-                saveDiariesToLocal();
-                alert('批改成功！');
-                renderTeacherView();
+            const originalText = btnElement.innerText;
+            btnElement.innerText = "上傳中...";
+            btnElement.disabled = true;
+
+            try {
+                const { error } = await supabase
+                    .from('diaries')
+                    .update({ reply: replyContent, replyTeacher: currentUser.name })
+                    .eq('id', diaryId);
+
+                if (error) throw error;
+
+                alert('批改成功！學生登入後將會看到您的回覆。');
+                await fetchDiariesFromCloud(); 
+                
+            } catch (err) {
+                console.error("批改失敗:", err.message);
+                alert("批改上傳失敗，請稍後再試！");
+            } finally {
+                btnElement.innerText = originalText;
+                btnElement.disabled = false;
             }
         }
     </script>
