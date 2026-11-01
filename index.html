@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>班導心事傾聽房 (單機離線版)</title>
+    <title>班導心事傾聽房 (升級版)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js"></script>
@@ -48,7 +48,7 @@
                         <i class="fa-solid fa-door-open"></i>
                     </div>
                     <h2 class="text-2xl font-bold text-slate-800">班導心事傾聽房</h2>
-                    <span class="text-xs text-teal-600 font-bold bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200">單機離線版</span>
+                    <span class="text-xs text-teal-600 font-bold bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200">單機離線升級版</span>
                 </div>
 
                 <!-- 登入身分切換標籤 -->
@@ -109,6 +109,18 @@
             <!-- 學生端專屬內容 -->
             <div id="student-section" class="hidden space-y-8">
                 
+                <!-- 新增：導師給全班的溫馨提醒公告欄 (預設隱藏，有公告時顯示) -->
+                <div id="student-announcement-banner" class="hidden bg-gradient-to-r from-rose-500 to-pink-600 text-white p-6 rounded-2xl shadow-md border border-rose-400 flex items-start gap-4">
+                    <div class="text-3xl mt-1"><i class="fa-solid fa-bullhorn animate-bounce"></i></div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-center mb-1">
+                            <h4 class="font-bold text-lg">👩‍🏫 班導師重要提醒公告</h4>
+                            <span id="announcement-date" class="text-xs bg-white/20 px-2 py-0.5 rounded"></span>
+                        </div>
+                        <p id="announcement-text" class="text-sm leading-relaxed whitespace-pre-wrap"></p>
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- 左欄：國際文學大獎名著隨筆 -->
                     <section class="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-2xl shadow-sm border border-amber-100 flex flex-col justify-between">
@@ -131,21 +143,22 @@
                         </div>
                     </section>
 
-                    <!-- 右欄：官方音樂推薦清單 (改為點擊新視窗開啟，絕對不會播放失敗) -->
-                    <section class="bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-800 text-white flex flex-col">
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="flex items-center gap-2 text-rose-500">
-                                <i class="fa-brands fa-youtube text-2xl"></i>
-                                <span class="font-bold text-sm text-white">今日音樂療癒推薦</span>
+                    <!-- 右欄：官方音樂推薦與網頁內彈出視窗播放器 -->
+                    <section class="bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-800 text-white flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2 text-rose-500">
+                                    <i class="fa-brands fa-youtube text-2xl"></i>
+                                    <span class="font-bold text-sm text-white">今日音樂療癒推薦</span>
+                                </div>
                             </div>
+                            <p class="text-xs text-slate-400 mb-4">點擊下方按鈕，直接在網頁內彈出視窗播放音樂，放鬆心情寫日記吧！</p>
                         </div>
-                        <p class="text-xs text-slate-400 mb-3">透過音樂放鬆心情，試著邊聽歌邊寫下今天的感受吧。</p>
                         
-                        <div class="flex-1 rounded-xl overflow-hidden relative bg-slate-800 flex flex-col items-center justify-center p-6 border border-slate-700 hover:border-rose-500 transition cursor-pointer" onclick="openMusic()">
-                            <i class="fa-solid fa-circle-play text-4xl text-rose-500 mb-3"></i>
-                            <p class="text-sm font-bold">點擊播放今日推薦歌曲</p>
-                            <p id="music-title" class="text-xs text-slate-400 mt-1"></p>
-                        </div>
+                        <button onclick="openMusicModal()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-4 px-6 rounded-xl transition shadow flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-play text-xl"></i>
+                            <span id="music-btn-text">播放今日推薦歌曲</span>
+                        </button>
                     </section>
                 </div>
 
@@ -177,6 +190,17 @@
             <!-- 教師端專屬內容 -->
             <div id="teacher-section" class="hidden space-y-6">
                 
+                <!-- 新增：教師端「發布全班提醒公告」控制台 -->
+                <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-bullhorn text-rose-500"></i> 發布班級重要提醒 / 公告</h3>
+                    <p class="text-xs text-slate-500">發布後，該班級的所有學生登入時會在最上方看到此醒目公告。</p>
+                    <textarea id="teacher-announcement-input" rows="3" placeholder="例如：各位同學請注意，這週五數學課要進行小考，請記得複習..." class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-rose-400 focus:outline-none text-sm"></textarea>
+                    <div class="flex justify-end gap-3">
+                        <button onclick="clearAnnouncement()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-bold py-2 px-4 rounded-xl transition">清除目前公告</button>
+                        <button onclick="publishAnnouncement()" class="bg-rose-500 hover:bg-rose-600 text-white text-sm font-bold py-2 px-6 rounded-xl transition shadow">發布公告給全班</button>
+                    </div>
+                </section>
+
                 <!-- 教師專屬心理學與回覆技巧區塊 -->
                 <section class="bg-gradient-to-r from-indigo-50 to-rose-50 p-6 rounded-2xl shadow-sm border border-slate-200">
                     <div class="flex justify-between items-center mb-4">
@@ -185,15 +209,6 @@
                     <div>
                         <p class="text-slate-800 mt-2 leading-relaxed text-lg font-bold">「同理心不是同意，而是理解。先接住情緒，再處理問題。」</p>
                         <p class="text-slate-500 mt-2 text-sm font-medium">— 輔導心理學實務</p>
-                    </div>
-                    <div class="mt-4 bg-white/70 p-4 rounded-xl border border-indigo-100">
-                        <div class="flex items-center gap-2 mb-2 text-indigo-700">
-                            <i class="fa-solid fa-lightbulb"></i>
-                            <span class="font-bold text-sm">今日溝通建議：三明治回饋法</span>
-                        </div>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            當學生在日記表達負面情緒時，建議先給予肯定（例如：「謝謝你願意信任老師並跟我分享」），接著溫和地引導他們思考解決方案，最後再次給予支持與陪伴的保證。避免第一句話就說「你不要想太多」。
-                        </p>
                     </div>
                 </section>
 
@@ -211,7 +226,27 @@
         </div>
     </main>
 
-    <!-- JS 核心邏輯 (單機版) -->
+    <!-- YouTube 內嵌彈出播放視窗 (Modal) 解決黑屏與無法播放問題 -->
+    <div id="music-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-xl w-full p-6 text-white relative shadow-2xl">
+            <button onclick="closeMusicModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex items-center gap-3 mb-4">
+                <i class="fa-brands fa-youtube text-rose-500 text-3xl"></i>
+                <div>
+                    <h3 id="modal-music-title" class="font-bold text-lg">載入中...</h3>
+                    <p class="text-xs text-slate-400">正在為你播放療癒音樂，放鬆心情享受片刻寧靜吧</p>
+                </div>
+            </div>
+            <!-- 使用響應式影片容器，支援行動與電腦端正常內嵌播放 -->
+            <div class="w-full aspect-video rounded-2xl overflow-hidden bg-black border border-slate-800">
+                <iframe id="modal-youtube-iframe" class="w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS 核心邏輯 (單機升級版) -->
     <script>
         // ================= 人事資料庫設定 =================
         const dbTeachers = [
@@ -228,7 +263,7 @@
             { class: '309', name: '潘宇恩', id: '11530919' }
         ];
 
-        // 療癒音樂清單 (官方 MV 連結)
+        // 療癒音樂清單
         const musicList = [
             { id: "kZsgpzngBBE", title: "周杰倫 - 等你下課" },
             { id: "W0hQ4qEqEew", title: "林俊傑 - 那些你很冒險的夢" },
@@ -243,9 +278,9 @@
             { id: "Qc2cBU3EaG0", title: "韋禮安 - 如果可以" }
         ];
 
-        let currentMusicUrl = "";
+        let currentMusic = null;
 
-        // 國際文學大獎名著隨筆資料庫（諾貝爾文學獎、芥川賞、國際布克獎、本屋大賞得主）
+        // 國際文學大獎名著隨筆
         const awardWinningQuotes = [
             {
                 quote: "不管全世界所有人怎麼說，我都認為自己的感受才是正確的。不管別人怎麼看我，我絕不打亂自己的節奏。",
@@ -289,13 +324,13 @@
             }
         ];
 
-        // 本地暫存區 (使用瀏覽器 localStorage 儲存日記)
+        // 本地暫存
         let diaries = JSON.parse(localStorage.getItem('local_diaries')) || [];
+        let announcements = JSON.parse(localStorage.getItem('local_announcements')) || {};
         let currentUser = null;
 
         // ================= 頁面初始化與選單載入 =================
         window.onload = function() {
-            // 每次打開強制清除登入暫存，確保選單永遠會出現
             localStorage.removeItem('app_current_user');
 
             const stuSelect = document.getElementById('login-stu-select');
@@ -315,7 +350,7 @@
             });
         };
 
-        // ======= 登入介面切換 =======
+        // ======= 登入切換 =======
         function switchLoginTab(role) {
             if (role === 'student') {
                 document.getElementById('tab-student').className = 'flex-1 py-2 font-bold text-teal-600 border-b-2 border-teal-600 transition';
@@ -330,16 +365,14 @@
             }
         }
 
-        // ======= 登入嚴格驗證處理 =======
+        // ======= 登入驗證 =======
         function handleStudentLogin(e) {
             e.preventDefault();
             const selectIndex = document.getElementById('login-stu-select').value;
             const inputName = document.getElementById('login-stu-name').value.trim();
             const inputId = document.getElementById('login-stu-id').value.trim();
 
-            if (selectIndex === "") {
-                alert("請先從上方清單選擇你的班級與身分！"); return;
-            }
+            if (selectIndex === "") { alert("請先從上方清單選擇你的班級與身分！"); return; }
 
             const dbData = dbStudents[selectIndex];
             if (inputName !== dbData.name || inputId !== dbData.id) {
@@ -356,9 +389,7 @@
             const inputName = document.getElementById('login-tea-name').value.trim();
             const inputId = document.getElementById('login-tea-id').value.trim();
             
-            if (selectIndex === "") {
-                alert("請先從上方清單選擇您的班級與導師身分！"); return;
-            }
+            if (selectIndex === "") { alert("請先從上方清單選擇您的班級與導師身分！"); return; }
 
             const dbData = dbTeachers[selectIndex];
             if (inputName !== dbData.name || inputId !== dbData.id) {
@@ -387,6 +418,7 @@
                 badge.className = 'text-xs font-bold text-white px-2 py-1 rounded-full ml-2 bg-teal-500';
                 greeting.innerText = `${currentUser.class}班 ${currentUser.name} 同學，你好！`;
                 
+                checkStudentAnnouncement();
                 fetchDailyQuote();
                 loadRandomMusic(); 
                 loadDiaries(); 
@@ -397,6 +429,7 @@
                 badge.className = 'text-xs font-bold text-white px-2 py-1 rounded-full ml-2 bg-rose-500';
                 greeting.innerText = `${currentUser.homeroom}班導師 ${currentUser.name}，辛苦了！`;
                 
+                loadExistingAnnouncementInput();
                 loadDiaries(); 
             }
         }
@@ -407,7 +440,49 @@
             window.location.reload(); 
         }
 
-        // ======= 本地資料讀取與儲存 =======
+        // ======= 老師端：發布公告功能 =======
+        function publishAnnouncement() {
+            const text = document.getElementById('teacher-announcement-input').value.trim();
+            if (!text) { alert('公告內容不能空白喔！'); return; }
+
+            announcements[currentUser.homeroom] = {
+                content: text,
+                date: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+            };
+            localStorage.setItem('local_announcements', JSON.stringify(announcements));
+            alert('已成功發布公告給全班同學！');
+        }
+
+        function clearAnnouncement() {
+            delete announcements[currentUser.homeroom];
+            localStorage.setItem('local_announcements', JSON.stringify(announcements));
+            document.getElementById('teacher-announcement-input').value = '';
+            alert('已清除目前班級公告。');
+        }
+
+        function loadExistingAnnouncementInput() {
+            const currentAnn = announcements[currentUser.homeroom];
+            if (currentAnn) {
+                document.getElementById('teacher-announcement-input').value = currentAnn.content;
+            } else {
+                document.getElementById('teacher-announcement-input').value = '';
+            }
+        }
+
+        // ======= 學生端：檢查公告 =======
+        function checkStudentAnnouncement() {
+            const banner = document.getElementById('student-announcement-banner');
+            const currentAnn = announcements[currentUser.class];
+            if (currentAnn && currentAnn.content) {
+                document.getElementById('announcement-text').innerText = currentAnn.content;
+                document.getElementById('announcement-date').innerText = currentAnn.date;
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        // ======= 本地資料儲存與讀取 =======
         function loadDiaries() {
             diaries = JSON.parse(localStorage.getItem('local_diaries')) || [];
             if (currentUser.role === 'student') {
@@ -421,20 +496,28 @@
             localStorage.setItem('local_diaries', JSON.stringify(diaries));
         }
 
-        // ======= 其他輔助工具 (音樂與文學) =======
+        // ======= YouTube 彈出視窗播放器設定 =======
         function loadRandomMusic() {
             const randomIndex = Math.floor(Math.random() * musicList.length);
-            const music = musicList[randomIndex];
-            currentMusicUrl = `https://www.youtube.com/watch?v=${music.id}`;
-            document.getElementById('music-title').innerText = music.title;
+            currentMusic = musicList[randomIndex];
+            document.getElementById('music-btn-text').innerText = `播放：${currentMusic.title}`;
         }
 
-        function openMusic() {
-            if(currentMusicUrl) {
-                window.open(currentMusicUrl, '_blank');
-            }
+        function openMusicModal() {
+            if (!currentMusic) loadRandomMusic();
+            document.getElementById('modal-music-title').innerText = currentMusic.title;
+            // 採用支援穩定嵌入的 youtube embed 網址
+            document.getElementById('modal-youtube-iframe').src = `https://www.youtube.com/embed/${currentMusic.id}?autoplay=1`;
+            document.getElementById('music-modal').classList.remove('hidden');
         }
 
+        function closeMusicModal() {
+            document.getElementById('music-modal').classList.add('hidden');
+            // 關閉時清空 iframe 來源以停止音樂播放
+            document.getElementById('modal-youtube-iframe').src = "";
+        }
+
+        // ======= 文學隨筆隨機選取 =======
         function fetchDailyQuote() {
             const randomIndex = Math.floor(Math.random() * awardWinningQuotes.length);
             const item = awardWinningQuotes[randomIndex];
@@ -451,7 +534,7 @@
             document.getElementById('big-data-advice').innerText = advices[Math.floor(Math.random() * advices.length)];
         }
 
-        // ======= 學生端邏輯 =======
+        // ======= 學生端日記邏輯 =======
         let selectedMood = '平靜';
         function selectMood(mood) {
             selectedMood = mood;
@@ -464,7 +547,7 @@
             if(!input.value.trim()) { alert('日記不能空白喔！'); return; }
             
             const newDiary = {
-                id: Date.now(), // 獨一無二的編號
+                id: Date.now(),
                 date: new Date().toLocaleString('zh-TW'),
                 mood: selectedMood,
                 content: input.value,
@@ -509,7 +592,7 @@
             `).join('');
         }
 
-        // ======= 教師端邏輯 =======
+        // ======= 教師端批改邏輯 =======
         function renderTeacherView() {
             const inbox = document.getElementById('teacher-inbox');
             
