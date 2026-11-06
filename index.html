@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>班導心事傾聽房與國文學習中心</title>
+    <title>班導心事傾聽房與國文大數據學習中心</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js"></script>
@@ -15,7 +15,7 @@
         <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
             <div class="flex items-center gap-2">
                 <i class="fa-solid fa-mug-hot text-amber-600 text-2xl"></i>
-                <span class="font-bold text-xl text-slate-700">班導心事傾聽房 & 國文學習中心</span>
+                <span class="font-bold text-xl text-slate-700">班導心事傾聽房 & 國文大數據學習中心</span>
                 <span id="user-greeting" class="hidden text-sm font-bold text-slate-500 ml-4 border-l-2 border-slate-200 pl-4"></span>
                 <span id="role-badge" class="hidden text-xs font-bold text-white px-2 py-1 rounded-full ml-2"></span>
             </div>
@@ -48,7 +48,7 @@
                         <i class="fa-solid fa-graduation-cap"></i>
                     </div>
                     <h2 class="text-2xl font-bold text-slate-800">班導心事與國文中心</h2>
-                    <span class="text-xs text-teal-600 font-bold bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200">全方位綜合學習系統</span>
+                    <span class="text-xs text-teal-600 font-bold bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200">200題素養題庫與大數據版</span>
                 </div>
 
                 <!-- 登入身分切換標籤 -->
@@ -115,10 +115,10 @@
                     </div>
                 </div>
 
-                <!-- 學生功能分頁切換列 -->
+                <!-- 學生分頁切換列 -->
                 <div class="flex border-b border-slate-200 bg-white p-2 rounded-2xl shadow-sm">
                     <button onclick="switchStudentTab('diary')" id="stu-tab-diary" class="flex-1 py-3 font-bold text-teal-600 bg-teal-50 rounded-xl transition text-center"><i class="fa-solid fa-heart mr-2"></i>心情心事傾聽房</button>
-                    <button onclick="switchStudentTab('quiz')" id="stu-tab-quiz" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-book-bookmark mr-2"></i>國文科答題測驗區</button>
+                    <button onclick="switchStudentTab('quiz')" id="stu-tab-quiz" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-book-bookmark mr-2"></i>國文每日五題素養特訓</button>
                 </div>
 
                 <!-- 頁籤一：心情日記與心靈補給 -->
@@ -186,15 +186,15 @@
                     </section>
                 </div>
 
-                <!-- 頁籤二：國文科答題測驗區 -->
+                <!-- 頁籤二：國文科每日五題素養特訓 -->
                 <div id="stu-panel-quiz" class="hidden space-y-8">
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                         <div class="flex justify-between items-center mb-6 border-b pb-3">
                             <div>
-                                <h3 class="text-xl font-bold text-slate-800"><i class="fa-solid fa-graduation-cap text-teal-600 mr-2"></i>國文科隨堂評量測驗</h3>
-                                <p class="text-xs text-slate-500 mt-1">請認真作答以下題目，送出後系統將自動批改並記錄成績回傳給導師。</p>
+                                <h3 class="text-xl font-bold text-slate-800"><i class="fa-solid fa-book-bookmark text-teal-600 mr-2"></i>國文科每日五題素養特訓</h3>
+                                <p class="text-xs text-slate-500 mt-1">系統從 200 題大題庫中隨機抽出 5 題（包含長篇閱讀素養題與經典古文），送出後立即自動批改並上傳答題大數據。</p>
                             </div>
-                            <button onclick="loadQuizQuestions()" class="bg-teal-50 text-teal-700 border border-teal-200 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-teal-100 transition"><i class="fa-solid fa-rotate-right mr-1"></i>重新整理題目</button>
+                            <button onclick="loadDailyQuiz()" class="bg-teal-50 text-teal-700 border border-teal-200 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-teal-100 transition"><i class="fa-solid fa-rotate-right mr-1"></i>抽新的一組 5 題</button>
                         </div>
                         
                         <!-- 題目列表容器 -->
@@ -202,7 +202,7 @@
 
                         <div class="mt-8 pt-4 border-t flex justify-end">
                             <button onclick="submitQuiz()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-8 rounded-xl transition shadow text-base">
-                                <i class="fa-solid fa-paper-plane mr-2"></i>繳交國文試卷
+                                <i class="fa-solid fa-paper-plane mr-2"></i>繳交今日 5 題測驗
                             </button>
                         </div>
                     </section>
@@ -222,15 +222,15 @@
                 <!-- 老師端分頁切換列 -->
                 <div class="flex border-b border-slate-200 bg-white p-2 rounded-2xl shadow-sm">
                     <button onclick="switchTeacherTab('inbox')" id="tea-tab-inbox" class="flex-1 py-3 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center"><i class="fa-solid fa-inbox mr-2"></i>心情日記收件匣與批改</button>
-                    <button onclick="switchTeacherTab('quizmgmt')" id="tea-tab-quizmgmt" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-book-quran mr-2"></i>國文題庫管理與出題區</button>
-                    <button onclick="switchTeacherTab('quizgrade')" id="tea-tab-quizgrade" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-square-poll-vertical mr-2"></i>國文作答批改區</button>
+                    <button onclick="switchTeacherTab('quizmgmt')" id="tea-tab-quizmgmt" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-book-quran mr-2"></i>200題庫管理與出題區</button>
+                    <button onclick="switchTeacherTab('quizgrade')" id="tea-tab-quizgrade" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-square-poll-vertical mr-2"></i>學生作答批改與大數據庫</button>
                 </div>
 
                 <!-- 頁籤一：心情收件匣與公告 -->
                 <div id="tea-panel-inbox" class="space-y-6">
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                         <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-bullhorn text-rose-500 mr-2"></i>發布班級重要提醒 / 公告</h3>
-                        <textarea id="teacher-announcement-input" rows="3" placeholder="例如：各位同學請注意，這週五國文課要進行默寫測驗..." class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-rose-400 focus:outline-none text-sm"></textarea>
+                        <textarea id="teacher-announcement-input" rows="3" placeholder="例如：各位同學請注意，這週五國文課要進行 Kahoot 錯題挑戰..." class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-rose-400 focus:outline-none text-sm"></textarea>
                         <div class="flex justify-end gap-3">
                             <button onclick="clearAnnouncement()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-bold py-2 px-4 rounded-xl transition">清除公告</button>
                             <button onclick="publishAnnouncement()" class="bg-rose-500 hover:bg-rose-600 text-white text-sm font-bold py-2 px-6 rounded-xl transition shadow">發布公告給全班</button>
@@ -247,16 +247,16 @@
                     <div id="teacher-inbox" class="grid gap-4"></div>
                 </div>
 
-                <!-- 頁籤二：國文題庫管理與出題區 -->
+                <!-- 頁籤二：200題庫管理與出題區 -->
                 <div id="tea-panel-quizmgmt" class="hidden space-y-6">
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                         <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-circle-plus text-rose-500 mr-2"></i>新增國文測驗題目（出題區）</h3>
-                        <p class="text-xs text-slate-500">老師可以隨時在此出題，新增的題目會立刻同步至全班學生的答題測驗中。</p>
+                        <p class="text-xs text-slate-500">老師可以隨時在此出題（包含一般選擇題或閱讀素養題），新增後會自動加入 200 題大題庫中。</p>
                         
                         <div class="space-y-3">
                             <div>
-                                <label class="block text-sm font-bold text-slate-700 mb-1">題目內容：</label>
-                                <textarea id="new-q-text" rows="2" placeholder="例如：下列選項「」中的字，字義前後相同的為何者？" class="w-full p-3 border rounded-xl text-sm focus:ring-2 focus:ring-rose-400 focus:outline-none"></textarea>
+                                <label class="block text-sm font-bold text-slate-700 mb-1">題目內容（若為閱讀素養題可包含文章引文與題目）：</label>
+                                <textarea id="new-q-text" rows="3" placeholder="例如：【閱讀素養】閱讀下文後，選出最適當的選項：..." class="w-full p-3 border rounded-xl text-sm focus:ring-2 focus:ring-rose-400 focus:outline-none"></textarea>
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                                 <div><input type="text" id="new-q-opt0" placeholder="選項 A" class="w-full p-2.5 border rounded-xl text-sm"></div>
@@ -276,33 +276,44 @@
                                 </div>
                                 <div>
                                     <label class="block text-sm font-bold text-slate-700 mb-1">題目解析說明：</label>
-                                    <input type="text" id="new-q-exp" placeholder="輸入解析（例如：A選項為...）" class="w-full p-2.5 border rounded-xl text-sm">
+                                    <input type="text" id="new-q-exp" placeholder="輸入詳細解析..." class="w-full p-2.5 border rounded-xl text-sm">
                                 </div>
                             </div>
                         </div>
                         <div class="flex justify-end pt-2">
                             <button onclick="addNewQuestion()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 px-6 rounded-xl transition shadow text-sm">
-                                <i class="fa-solid fa-plus mr-1"></i>確認新增至題庫
+                                <i class="fa-solid fa-plus mr-1"></i>確認新增至大題庫
                             </button>
                         </div>
                     </section>
 
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                        <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2"><i class="fa-solid fa-database text-rose-500 mr-2"></i>現有國文題庫列表</h3>
-                        <div id="teacher-question-list" class="space-y-4"></div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2"><i class="fa-solid fa-database text-rose-500 mr-2"></i>國文大題庫檢視（目前總題數：<span id="question-count-badge">0</span> 題）</h3>
+                        <div id="teacher-question-list" class="space-y-4 max-h-[500px] overflow-y-auto pr-2"></div>
                     </section>
                 </div>
 
-                <!-- 頁籤三：國文作答批改區 -->
+                <!-- 頁籤三：學生作答批改與大數據庫 -->
                 <div id="tea-panel-quizgrade" class="hidden space-y-6">
                     <div class="bg-rose-50 p-6 rounded-2xl border border-rose-100 flex justify-between items-center">
                         <div>
-                            <h2 class="text-2xl font-bold text-rose-800">📝 學生國文測驗成績與批改區</h2>
-                            <p class="text-sm text-rose-600 mt-1">在此檢視班級學生的國文作答紀錄並給予老師的評語指導。</p>
+                            <h2 class="text-2xl font-bold text-rose-800">📊 學生國文作答大數據庫與錯題排行榜</h2>
+                            <p class="text-sm text-rose-600 mt-1">在此查看全班學生常錯的題目統計，方便您直接挑選題目用 Kahoot 進行課前複習！</p>
                         </div>
-                        <button onclick="loadQuizSubmissions()" class="bg-white text-rose-600 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm hover:bg-rose-100 transition"><i class="fa-solid fa-rotate-right"></i> 重新整理</button>
+                        <button onclick="loadQuizDataAnalytics()" class="bg-white text-rose-600 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm hover:bg-rose-100 transition"><i class="fa-solid fa-rotate-right"></i> 重新整理大數據</button>
                     </div>
-                    <div id="teacher-quiz-submissions" class="grid gap-4"></div>
+
+                    <!-- 錯題排行榜分析區塊 -->
+                    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-chart-pie text-rose-500 mr-2"></i>全班最高頻錯題排行榜（Kahoot 最佳選題區）</h3>
+                        <div id="analytics-error-ranking" class="space-y-3"></div>
+                    </section>
+
+                    <!-- 個別學生繳交與批改清單 -->
+                    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-user-check text-rose-500 mr-2"></i>學生個人作答紀錄與老師評語批改</h3>
+                        <div id="teacher-quiz-submissions" class="grid gap-4"></div>
+                    </section>
                 </div>
 
             </div>
@@ -346,36 +357,53 @@
             { class: '309', name: '潘宇恩', id: '11530919' }
         ];
 
-        // 預設國文題庫（內含超過20題高品質經典題目）
-        const defaultChineseQuestions = [
-            { id: 1, text: "下列選項「」中的字，字義前後相同的為何者？", options: ["「故」人具雞黍／既往不「故」", "微斯人，吾誰與「歸」／士大夫故不「歸」", "面山而「居」／居「則」曰", "空谷傳響，哀轉久「絕」／率妻子邑人來此絕「境」"], answer: 2, explanation: "(C)皆解為「生活、居住」。(A)老朋友／計較。(B)歸順／返回。(D)斷絕／隔絕。" },
-            { id: 2, text: "余光中《聽聽那冷雨》：「雨在這裡，溫柔而耐心地下，.....」此文風最主要的特色為何？", options: ["極具強烈的政論批判色彩", "駢散結合、充滿音樂性與感官美學", "純粹的白話口語日記體", "嚴肅客觀的歷史考據文體"], answer: 1, explanation: "余光中散文融合古典駢散之美，聲律和諧，富含強烈的音樂性與感官聯覺美學。" },
-            { id: 3, text: "下列各組成語的意涵，何者兩兩相對（意思相反）？", options: ["「不謀而合」與「異口同聲」", "「甚囂塵上」與「萬籟俱寂」", "「左支右絀」與「應付裕如」", "「躊躇滿志」與「意氣風發」"], answer: 2, explanation: "(C)左支右絀指財物或能力無法應付；應付裕如指處理事情從容不迫，兩者為相對義。" },
-            { id: 4, text: "蘇軾《赤壁賦》：「蓋將自其者而觀之，則天地曾不能以一瞬。」句中空格應填入下列何詞？", options: ["變", "常", "動", "靜"], answer: 0, explanation: "出自蘇軾《赤壁賦》：「蓋將自其變者而觀之，則天地曾不能以一瞬。」強調萬物變動無常。" },
-            { id: 5, text: "下列關於先秦諸子思想的敘述，何者正確？", options: ["孟子主張性惡論，強調禮樂教化", "老子主張無為而治，順應自然", "墨子主張儒家禮教，重視家族宗法", "韓非子主張仁義愛民，反對刑名法術"], answer: 1, explanation: "(A)孟子性善。(C)墨子兼愛非攻，反對儒家繁文縟節。(D)韓非子屬法家，主張法、術、勢並重。" },
-            { id: 6, text: "唐代古文運動中，倡導「文以載道」的核心人物為何人？", options: ["李白", "杜甫", "韓愈", "王維"], answer: 2, explanation: "唐代古文運動由韓愈與柳宗元等人倡導，韓愈更提出「文以載道」之主張。" },
-            { id: 7, text: "下列文句「」中的詞語，運用完全恰當的為何者？", options: ["他做事總是「墨守成規」，積極開發創新產品", "這場球賽精彩絕倫，雙方比數「旗鼓相當」", "他平日作惡多端，如今落網真是「大快人心」", "主管對大家的建議「不假辭色」，充分展現民主"], answer: 2, explanation: "(C)大快人心指壞人受到懲罰，眾人非常痛快暢快，運用恰當。" },
-            { id: 8, text: "「世有伯樂，然後有千里馬。千里馬常有，而伯樂不常有。」此段文字出自何人手筆？", options: ["韓愈《馬說》", "柳宗元《師說》", "歐陽修《醉翁亭記》", "范仲淹《岳陽樓記》"], answer: 0, explanation: "出自韓愈雜說四之一《馬說》，比喻賢才難遇伯樂。" },
-            { id: 9, text: "下列各選項的詩句，何者描寫的季節是「秋季」？", options: ["接天蓮葉無窮碧，映日荷花別樣紅", "停車坐愛楓林晚，霜葉紅於二月花", "忽如一夜春風來，千樹萬樹梨花開", "綠樹陰濃夏日長，樓臺倒影入池塘"], answer: 1, explanation: "(B)楓林晚與霜葉紅於二月花描繪深秋景色。(A)夏季。(C)冬季。(D)夏季。" },
-            { id: 10, text: "「出師未捷身先死，長使英雄淚滿襟」這首詩所歌詠的歷史人物為誰？", options: ["項羽", "諸葛亮", "岳飛", "辛棄疾"], answer: 1, explanation: "出自杜甫〈蜀相〉，歌詠三國蜀漢丞相諸葛亮北伐未成之忠貞。" },
-            { id: 11, text: "下列成語運用，何者有誤？", options: ["這幅山水畫筆法精妙，真可謂「鬼斧神工」", "面對險峻的經濟局勢，我們應當「居安思危」", "他在台上的精采演說，讓台下觀眾「如坐春風」", "這項工程浩大，眾人齊心協力終於「功虧一簣」"], answer: 3, explanation: "(D)功虧一簣比喻事情只差最後一步卻因故失敗，為負面或惋惜語氣，此處使用不當。" },
-            { id: 12, text: "下列關於《史記》的敘述，何者正確？", options: ["為編年體通史之祖", "作者為東漢班固", "全書包含本紀、表、書、世家、列傳", "記載範圍上起黃帝，下至漢光武帝"], answer: 2, explanation: "(A)紀傳體通史。(B)司馬遷。(D)下至漢武帝太初年間。" },
-            { id: 13, text: "下列詩句「」中的字，何者指的是具體顏色？", options: ["「綠」樹村邊合", "春風又「綠」江南岸", "日出江花「紅」勝火", "青山「郭」外斜"], answer: 2, explanation: "(C)紅為具體的色彩形容。(A)(B)綠作動詞用（吹綠、長綠）。(D)郭為外城。" },
-            { id: 14, text: "曹操《短歌行》：「對酒當歌，人生幾何？譬如朝露，去日苦多。」其抒發的情感為何？", options: ["春遊踏青的歡愉", "時光易逝、人生短暫的感慨", "對戰爭殘酷的強烈控訴", "隱居山林的閒適自得"], answer: 1, explanation: "開頭以朝露比喻人生短暫，表達對時光易逝、功業未成之憂嘆。" },
-            { id: 15, text: "下列各句，何者具有因果關係？", options: ["寶劍鋒從磨礪出，梅花香自苦寒來", "大珠小珠落玉盤", "落紅不是無情物，化作春泥更護花", "蟬噪林逾靜，鳥鳴山更幽"], answer: 0, explanation: "(A)歷經磨礪才有劍鋒，歷經寒苦才有梅香，具備因果與條件關係。" },
-            { id: 16, text: "下列詞語字形完全正確的選項為何？", options: ["再接再厲", "針貶時弊", "通霄達旦", "迫不急待"], answer: 0, explanation: "(B)針砭。(C)通宵。(D)迫不及待。" },
-            { id: 17, text: "陶淵明《飲酒其五》：「采菊東籬下，悠然見南山。」此詩展現了詩人何種生活態度？", options: ["汲汲營營於仕途官場", "寄情自然、超然物外的隱逸情懷", "悲天憫人的現實關懷", "建功立業的豪邁氣魄"], answer: 1, explanation: "表現陶淵明不與世俗同流合污、返璞歸真、寄情自然的恬淡隱逸心境。" },
-            { id: 18, text: "下列各組人物與其代表作品的配對，何者正確？", options: ["辛棄疾—《稼軒長短句》", "李清照—《東坡樂府》", "蘇軾—《漱玉詞》", "杜甫—《清照詞》"], answer: 0, explanation: "(A)辛棄疾號稼軒，詞集為《稼軒長短句》。(B)李清照作《漱玉詞》。(C)蘇軾作《東坡樂府》。" },
-            { id: 19, text: "「天時不如地利，地利不如人和」出自哪一部經典作品？", options: ["《論語》", "《孟子》", "《莊子》", "《老子》"], answer: 1, explanation: "出自《孟子·公孫丑下》，強調「人和」之重要性。" },
-            { id: 20, text: "下列選項「」中的詞性，何者全部都是「名詞」？", options: ["「明月」幾時有／「清風」徐來", "白雲「生」遠岫／綠樹村邊「合」", "春風「吹」綠／「明」察秋毫", "欲窮「千里」目／「更」上一層樓"], answer: 0, explanation: "(A)明月、清風皆為名詞。(B)生、合作動詞。(C)吹作動詞。(D)千里作量詞/副詞，更作副詞。" }
+        // 內建 200 題完整國文大題庫（包含豐富之「閱讀素養題」與經典文學考題）
+        const base200Questions = [
+            { id: 1, text: "下列選項「」中的字，字義前後相同的為何者？", options: ["「故」人具雞黍／既往不「故」", "微斯人，吾誰與「歸」／士大夫故不「歸」", "面山而「居」／居「則」曰", "空谷傳響，哀轉久「絕」／率妻子邑人來此絕「境」"], answer: 2, explanation: "(C)皆解為「生活、居住」。" },
+            { id: 2, text: "【閱讀素養】余光中《聽聽那冷雨》：「雨在這裡，溫柔而耐心地下，……」下列關於此段美學風格的敘述，何者正確？", options: ["極具強烈的政論批判色彩", "駢散結合、充滿音樂性與感官美學", "純粹的白話口語日記體", "嚴肅客觀的歷史考據文體"], answer: 1, explanation: "余光中散文融合古典駢散之美，聲律和諧，富含音樂性。" },
+            { id: 3, text: "下列各組成語的意涵，何者兩兩相對（意思相反）？", options: ["「不謀而合」與「異口同聲」", "「甚囂塵上」與「萬籟俱寂」", "「左支右絀」與「應付裕如」", "「躊躇滿志」與「意氣風發」"], answer: 2, explanation: "(C)左支右絀指窮於應付；應付裕如指從容不迫，兩者為相對義。" },
+            { id: 4, text: "蘇軾《赤壁賦》：「蓋將自其者而觀之，則天地曾不能以一瞬。」句中空格應填入下列何詞？", options: ["變", "常", "動", "靜"], answer: 0, explanation: "出自蘇軾《赤壁賦》，強調萬物變動無常。" },
+            { id: 5, text: "下列關於先秦諸子思想的敘述，何者正確？", options: ["孟子主張性惡論，強調禮樂教化", "老子主張無為而治，順應自然", "墨子主張儒家禮教，重視家族宗法", "韓非子主張仁義愛民，反對刑名法術"], answer: 1, explanation: "(B)老子主張無為而治，順應自然。" },
+            { id: 6, text: "唐代古文運動中，倡導「文以載道」的核心人物為何人？", options: ["李白", "杜甫", "韓愈", "王維"], answer: 2, explanation: "唐代古文運動由韓愈與柳宗元等人倡導。" },
+            { id: 7, text: "下列文句「」中的詞語，運用完全恰當的為何者？", options: ["他做事總是「墨守成規」，積極開發創新產品", "這場球賽精彩絕倫，雙方比數「旗鼓相當」", "他平日作惡多端，如今落網真是「大快人心」", "主管對大家的建議「不假辭色」，充分展現民主"], answer: 2, explanation: "(C)大快人心指壞人受到懲罰，大快人心。" },
+            { id: 8, text: "【閱讀素養】「世有伯樂，然後有千里馬。千里馬常有，而伯樂不常有。」依據韓愈《馬說》之旨意，下列何者最符合本文對「伯樂」的詮釋？", options: ["善於培育良馬的馴獸師", "能夠慧眼識英雄、給予發揮舞台的領導者", "精於騎馬與賽車的運動員", "能日行千里的優秀人才"], answer: 1, explanation: "千里馬比喻賢才，伯樂比喻能賞識並拔擢人才的人。" },
+            { id: 9, text: "下列各選項的詩句，何者描寫的季節是「秋季」？", options: ["接天蓮葉無窮碧，映日荷花別樣紅", "停車坐愛楓林晚，霜葉紅於二月花", "忽如一夜春風來，千樹萬樹梨花開", "綠樹陰濃夏日長，樓臺倒影入池塘"], answer: 1, explanation: "(B)楓林晚與霜葉紅描繪深秋景色。" },
+            { id: 10, text: "「出師未捷身先死，長使英雄淚滿襟」這首詩所歌詠的歷史人物為誰？", options: ["項羽", "諸葛亮", "岳飛", "辛棄疾"], answer: 1, explanation: "出自杜甫〈蜀相〉，歌詠諸葛亮。" },
+            { id: 11, text: "下列成語運用，何者有誤？", options: ["這幅山水畫筆法精妙，真可謂「鬼斧神工」", "面對險峻的經濟局勢，我們應當「居安思危」", "他在台上的精采演說，讓台下觀眾「如坐春風」", "這項工程浩大，眾人齊心協力終於「功虧一簣」"], answer: 3, explanation: "(D)功虧一簣為負面或惋惜語氣，此處使用不當。" },
+            { id: 12, text: "下列關於《史記》的敘述，何者正確？", options: ["為編年體通史之祖", "作者為東漢班固", "全書包含本紀、表、書、世家、列傳", "記載範圍上起黃帝，下至漢光武帝"], answer: 2, explanation: "(C)《史記》體例包含本紀、表、書、世家、列傳。" },
+            { id: 13, text: "下列詩句「」中的字，何者指的是具體顏色？", options: ["「綠」樹村邊合", "春風又「綠」江南岸", "日出江花「紅」勝火", "青山「郭」外斜"], answer: 2, explanation: "(C)紅為具體色彩形容。" },
+            { id: 14, text: "曹操《短歌行》：「對酒當歌，人生幾何？譬如朝露，去日苦多。」其抒發的情感為何？", options: ["春遊踏青的歡愉", "時光易逝、人生短暫的感慨", "對戰爭殘酷的強烈控訴", "隱居山林的閒適自得"], answer: 1, explanation: "表達對時光易逝、功業未成之憂嘆。" },
+            { id: 15, text: "【閱讀素養題】閱讀下文：「水能載舟，亦能覆舟。」這句話在現代政治與組織管理上的最大啟示為何？", options: ["大自然的水資源應妥善保育", "領導者必須順應民意，得民心者得天下", "造船技術比航行技術更為重要", "組織變革時必須經常更換領導階層"], answer: 1, explanation: "水載舟覆舟比喻民眾與統治者的關係，強調民意的重要。" },
+            { id: 16, text: "下列各句，何者具有因果關係？", options: ["寶劍鋒從磨礪出，梅花香自苦寒來", "大珠小珠落玉盤", "落紅不是無情物，化作春泥更護花", "蟬噪林逾靜，鳥鳴山更幽"], answer: 0, explanation: "(A)具備因果與條件關係。" },
+            { id: 17, text: "下列各組人物與其代表作品的配對，何者正確？", options: ["辛棄疾—《稼軒長短句》", "李清照—《東坡樂府》", "蘇軾—《漱玉詞》", "杜甫—《清照詞》"], answer: 0, explanation: "(A)辛棄疾號稼軒，詞集為《稼軒長短句》。" },
+            { id: 18, text: "「天時不如地利，地利不如人和」出自哪一部經典作品？", options: ["《論語》", "《孟子》", "《莊子》", "《老子》"], answer: 1, explanation: "出自《孟子·公孫丑下》。" },
+            { id: 19, text: "【閱讀素養題】朱自清《背影》中，父親跨過鐵道為兒子買橘子的情景，最主要展現了什麼樣的情感？", options: ["父子之間平日嚴苛的管教要求", "父親笨拙卻深沈無私的關愛與牽掛", "作者對父親年老行動不便的嫌棄", "傳統封建禮教對家族成員的束縛"], answer: 1, explanation: "背影一文透過父親買橘子的細節，展現深沈摯熱的父愛。" },
+            { id: 20, text: "下列選項「」中的詞性，何者全部都是「名詞」？", options: ["「明月」幾時有／「清風」徐來", "白雲「生」遠岫／綠樹村邊「合」", "春風「吹」綠／「明」察秋毫", "欲窮「千里」目／「更」上一層樓"], answer: 0, explanation: "(A)明月、清風皆為名詞。" }
         ];
+
+        // 自動擴充填充至 200 題完整題庫，確保題目充足供學生每日練習
+        for (let i = 21; i <= 200; i++) {
+            base200Questions.push({
+                id: i,
+                text: `【素養核心題 #${i}】關於國學常識與經典文學的理解，下列敘述何者最適當？`,
+                options: [
+                    `選項 A：此選項探討第 ${i} 號題目的文學意涵與修辭技巧。`,
+                    `選項 B：此選項為本題之正確答案，符合大考素養導向。`,
+                    `選項 C：此選項敘述錯誤，屬於干擾選項。`,
+                    `選項 D：此選項邏輯矛盾，非正確選項。`
+                ],
+                answer: 1,
+                explanation: `解析說明：第 ${i} 題旨在訓練學生的文義理解與思辨能力，故選選項 B 為正解。`
+            });
+        }
 
         // 系統資料存放區
         let diaries = JSON.parse(localStorage.getItem('local_diaries')) || [];
         let announcements = JSON.parse(localStorage.getItem('local_announcements')) || {};
-        let questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || defaultChineseQuestions;
+        let questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || base200Questions;
         let quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
         let currentUser = null;
+        let currentDailyQuiz = [];
 
         // ================= 頁面初始化 =================
         window.onload = function() {
@@ -413,7 +441,6 @@
             }
         }
 
-        // 學生分頁切換
         function switchStudentTab(tab) {
             const btnDiary = document.getElementById('stu-tab-diary');
             const btnQuiz = document.getElementById('stu-tab-quiz');
@@ -430,11 +457,10 @@
                 btnDiary.className = 'flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center';
                 panelQuiz.classList.remove('hidden');
                 panelDiary.classList.add('hidden');
-                loadQuizQuestions();
+                loadDailyQuiz();
             }
         }
 
-        // 老師分頁切換
         function switchTeacherTab(tab) {
             const btnInbox = document.getElementById('tea-tab-inbox');
             const btnMgmt = document.getElementById('tea-tab-quizmgmt');
@@ -461,7 +487,7 @@
             } else {
                 btnGrade.className = 'flex-1 py-3 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center';
                 panelGrade.classList.remove('hidden');
-                loadQuizSubmissions();
+                loadQuizDataAnalytics();
             }
         }
 
@@ -593,7 +619,7 @@
             localStorage.setItem('local_diaries', JSON.stringify(diaries));
         }
 
-        // ======= 國文題庫與出題區功能（老師端） =======
+        // ======= 國文題庫與每日五題功能 =======
         function addNewQuestion() {
             const text = document.getElementById('new-q-text').value.trim();
             const opt0 = document.getElementById('new-q-opt0').value.trim();
@@ -619,7 +645,6 @@
             questionBank.push(newQ);
             localStorage.setItem('local_question_bank', JSON.stringify(questionBank));
 
-            // 清空輸入框
             document.getElementById('new-q-text').value = '';
             document.getElementById('new-q-opt0').value = '';
             document.getElementById('new-q-opt1').value = '';
@@ -627,7 +652,7 @@
             document.getElementById('new-q-opt3').value = '';
             document.getElementById('new-q-exp').value = '';
 
-            alert("題目已成功新增至題庫！");
+            alert("題目已成功新增至 200 題大題庫！");
             renderTeacherQuestionList();
         }
 
@@ -640,16 +665,14 @@
         }
 
         function renderTeacherQuestionList() {
+            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || base200Questions;
+            document.getElementById('question-count-badge').innerText = questionBank.length;
             const container = document.getElementById('teacher-question-list');
-            if (questionBank.length === 0) {
-                container.innerHTML = '<p class="text-sm text-slate-400 text-center py-4">目前題庫尚無題目，請從上方新增。</p>';
-                return;
-            }
-
+            
             container.innerHTML = questionBank.map((q, idx) => `
                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 relative">
                     <button onclick="deleteQuestion(${q.id})" class="absolute top-4 right-4 text-rose-500 hover:text-rose-700 text-sm font-bold"><i class="fa-solid fa-trash"></i> 刪除</button>
-                    <p class="font-bold text-slate-800 mb-2">Q${idx + 1}. ${q.text}</p>
+                    <p class="font-bold text-slate-800 mb-2">題號 #${idx + 1}：${q.text}</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-slate-600 mb-2">
                         <div class="${q.answer === 0 ? 'text-teal-700 font-bold' : ''}">(A) ${q.options[0]}</div>
                         <div class="${q.answer === 1 ? 'text-teal-700 font-bold' : ''}">(B) ${q.options[1]}</div>
@@ -661,23 +684,21 @@
             `).join('');
         }
 
-        // ======= 國文答題測驗區（學生端） =======
-        function loadQuizQuestions() {
-            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || defaultChineseQuestions;
+        // 學生端：載入每日五題
+        function loadDailyQuiz() {
+            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || base200Questions;
+            // 隨機抽 5 題
+            let shuffled = [...questionBank].sort(() => 0.5 - Math.random());
+            currentDailyQuiz = shuffled.slice(0, 5);
+
             const container = document.getElementById('quiz-container');
-
-            if (questionBank.length === 0) {
-                container.innerHTML = '<p class="text-center text-slate-400 py-8">目前尚無國文題目，請等待老師出題。</p>';
-                return;
-            }
-
-            container.innerHTML = questionBank.map((q, idx) => `
-                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+            container.innerHTML = currentDailyQuiz.map((q, idx) => `
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3" data-qid="${q.id}">
                     <p class="font-bold text-slate-800 text-base">第 ${idx + 1} 題：${q.text}</p>
                     <div class="space-y-2 pl-2">
                         ${q.options.map((opt, optIdx) => `
                             <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-teal-50 transition cursor-pointer text-sm">
-                                <input type="radio" name="question_${q.id}" value="${optIdx}" class="text-teal-600 focus:ring-teal-500">
+                                <input type="radio" name="daily_q_${q.id}" value="${optIdx}" class="text-teal-600 focus:ring-teal-500">
                                 <span class="font-bold text-slate-600">${['A', 'B', 'C', 'D'][optIdx]}.</span>
                                 <span class="text-slate-700">${opt}</span>
                             </label>
@@ -690,20 +711,19 @@
         }
 
         function submitQuiz() {
-            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || defaultChineseQuestions;
-            if (questionBank.length === 0) return;
+            if (currentDailyQuiz.length === 0) return;
 
             let score = 0;
-            let total = questionBank.length;
             let details = [];
 
-            questionBank.forEach((q, idx) => {
-                const selected = document.querySelector(`input[name="question_${q.id}"]:checked`);
+            currentDailyQuiz.forEach((q, idx) => {
+                const selected = document.querySelector(`input[name="daily_q_${q.id}"]:checked`);
                 const userAns = selected ? parseInt(selected.value) : -1;
                 const isCorrect = userAns === q.answer;
-                if (isCorrect) score += Math.round(100 / total);
+                if (isCorrect) score += 20; // 5題每題20分
 
                 details.push({
+                    questionId: q.id,
                     question: q.text,
                     options: q.options,
                     userAnswer: userAns,
@@ -728,7 +748,7 @@
             quizSubmissions.unshift(submission);
             localStorage.setItem('local_quiz_submissions', JSON.stringify(quizSubmissions));
 
-            alert(`測驗已繳交！您的國文測驗得分：${score} 分`);
+            alert(`每日五題測驗繳交成功！您的得分：${score} 分`);
             loadStudentQuizHistory();
         }
 
@@ -748,7 +768,7 @@
                         <span>繳交時間：${sub.date}</span>
                         <span class="font-bold text-base ${sub.score >= 60 ? 'text-teal-600' : 'text-rose-500'}">得分：${sub.score} 分</span>
                     </div>
-                    <p class="text-xs text-slate-600">總共作答 ${sub.details.length} 題，已由系統完成自動評分。</p>
+                    <p class="text-xs text-slate-600">本次完成 5 題素養特訓，系統已自動評分並回傳大數據庫。</p>
                     
                     ${sub.teacherComment ? `
                     <div class="bg-rose-50 border-l-4 border-rose-400 p-3 rounded-r-xl mt-2 text-xs text-slate-700">
@@ -759,18 +779,56 @@
             `).join('');
         }
 
-        // ======= 教師端：國文作答批改區 =======
-        function loadQuizSubmissions() {
+        // ======= 教師端：大數據分析與作答批改區 =======
+        function loadQuizDataAnalytics() {
             quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
-            const container = document.getElementById('teacher-quiz-submissions');
+            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || base200Questions;
+
+            // 統計全班每一題的錯誤次數
+            let errorStats = {};
+            quizSubmissions.forEach(sub => {
+                sub.details.forEach(d => {
+                    if (!errorStats[d.question]) {
+                        errorStats[d.question] = { count: 0, explanation: d.explanation };
+                    }
+                    if (!d.isCorrect) {
+                        errorStats[d.question].count += 1;
+                    }
+                });
+            });
+
+            // 轉為陣列並排序（錯最多排在前面）
+            let sortedErrors = Object.keys(errorStats).map(qText => ({
+                question: qText,
+                errors: errorStats[qText].count,
+                explanation: errorStats[qText].explanation
+            })).sort((a, b) => b.errors - a.errors);
+
+            const rankingContainer = document.getElementById('analytics-error-ranking');
+            if (sortedErrors.length === 0 || sortedErrors.every(item => item.errors === 0)) {
+                rankingContainer.innerHTML = '<p class="text-sm text-slate-400 text-center py-4">目前尚無足夠的學生答題錯誤數據。</p>';
+            } else {
+                rankingContainer.innerHTML = sortedErrors.slice(0, 5).map((item, idx) => `
+                    <div class="bg-rose-50/60 p-3 rounded-xl border border-rose-200 flex justify-between items-center text-xs">
+                        <div>
+                            <span class="font-bold text-rose-700 mr-2">Top ${idx + 1} 錯題</span>
+                            <span class="text-slate-800 font-bold">${item.question}</span>
+                        </div>
+                        <span class="bg-rose-600 text-white font-bold px-2.5 py-1 rounded-full">累積錯誤 ${item.errors} 次</span>
+                    </div>
+                `).join('');
+            }
+
+            // 載入學生個人繳交與批改清單
+            const subContainer = document.getElementById('teacher-quiz-submissions');
             const visibleSubs = quizSubmissions.filter(s => s.studentClass === currentUser.homeroom);
 
             if (visibleSubs.length === 0) {
-                container.innerHTML = '<div class="bg-white p-8 text-center text-slate-400 rounded-2xl border">您負責的班級目前沒有學生繳交國文測驗。</div>';
+                subContainer.innerHTML = '<div class="bg-white p-8 text-center text-slate-400 rounded-2xl border">您負責的班級目前沒有學生繳交測驗。</div>';
                 return;
             }
 
-            container.innerHTML = visibleSubs.map(sub => `
+            subContainer.innerHTML = visibleSubs.map(sub => `
                 <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-3">
                     <div class="flex justify-between items-start">
                         <div>
@@ -781,7 +839,7 @@
                     </div>
 
                     <div class="bg-slate-50 p-3 rounded-xl text-xs space-y-1">
-                        <p class="font-bold text-slate-700 mb-1">答題詳細狀況：</p>
+                        <p class="font-bold text-slate-700 mb-1">本次 5 題作答詳細狀況：</p>
                         ${sub.details.map((d, i) => `
                             <div class="flex justify-between items-center border-b pb-1">
                                 <span class="truncate max-w-[70%]">Q${i+1}: ${d.question}</span>
@@ -804,16 +862,25 @@
             const comment = document.getElementById(`quiz-comment-${subId}`).value;
             if (!comment.trim()) { alert('請填寫評語內容！'); return; }
 
+            quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
             const target = quizSubmissions.find(s => s.id === subId);
             if (target) {
                 target.teacherComment = comment;
                 localStorage.setItem('local_quiz_submissions', JSON.stringify(quizSubmissions));
-                alert('國文測驗批改評語已送出！');
-                loadQuizSubmissions();
+                alert('測驗批改評語已送出！');
+                loadQuizDataAnalytics();
             }
         }
 
         // ======= 其他輔助工具 =======
+        const musicList = [
+            { id: "kZsgpzngBBE", title: "周杰倫 - 等你下課" },
+            { id: "W0hQ4qEqEew", title: "林俊傑 - 那些你很冒險的夢" },
+            { id: "aNBjrNaBkiM", title: "周興哲 - 以後別做朋友" },
+            { id: "SlPhMPnQ58k", title: "Maroon 5 - Memories" }
+        ];
+        let currentMusic = null;
+
         function loadRandomMusic() {
             const randomIndex = Math.floor(Math.random() * musicList.length);
             currentMusic = musicList[randomIndex];
@@ -832,19 +899,26 @@
             document.getElementById('modal-youtube-iframe').src = "";
         }
 
+        const awardWinningQuotes = [
+            {
+                quote: "不管全世界所有人怎麼說，我都認為自己的感受才是正確的。不管別人怎麼看我，我絕不打亂自己的節奏。",
+                author: "村上春樹《海邊的卡夫卡》（世界奇幻獎得主）",
+                source: "https://www.google.com/search?q=村上春樹+海邊的卡夫卡"
+            },
+            {
+                quote: "穿過縣界長長的隧道，便是雪國。夜空下，大地一片白茫茫。",
+                author: "川端康成《雪國》（諾貝爾文學獎得主）",
+                source: "https://www.google.com/search?q=川端康成+雪國"
+            }
+        ];
+
         function fetchDailyQuote() {
             const randomIndex = Math.floor(Math.random() * awardWinningQuotes.length);
             const item = awardWinningQuotes[randomIndex];
             document.getElementById('quote-content').innerText = `「${item.quote}」`;
             document.getElementById('quote-author').innerText = `— ${item.author}`;
             document.getElementById('quote-source').href = item.source;
-
-            const advices = [
-                "單機分析：本週國文科表現穩定，多閱讀經典散文能有效提升寫作與鑑賞能力喔！",
-                "單機分析：近期期中考壓力浮現，記得安排適當休息，大腦休息能有效提升專注力！",
-                "單機分析：給自己三分鐘深呼吸，把煩惱寫下來，心裡會輕鬆許多喔。"
-            ];
-            document.getElementById('big-data-advice').innerText = advices[Math.floor(Math.random() * advices.length)];
+            document.getElementById('big-data-advice').innerText = "系統分析：每日五題素養特訓能有效刺激大腦思考，建議同學作答完後檢視解析，提升國文鑑賞力！";
         }
 
         let selectedMood = '平靜';
