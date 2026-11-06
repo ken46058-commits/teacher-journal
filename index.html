@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>班導心事傾聽房 (升級版)</title>
+    <title>班導心事傾聽房與國文學習中心</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js"></script>
@@ -15,7 +15,7 @@
         <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
             <div class="flex items-center gap-2">
                 <i class="fa-solid fa-mug-hot text-amber-600 text-2xl"></i>
-                <span class="font-bold text-xl text-slate-700">班導心事傾聽房</span>
+                <span class="font-bold text-xl text-slate-700">班導心事傾聽房 & 國文學習中心</span>
                 <span id="user-greeting" class="hidden text-sm font-bold text-slate-500 ml-4 border-l-2 border-slate-200 pl-4"></span>
                 <span id="role-badge" class="hidden text-xs font-bold text-white px-2 py-1 rounded-full ml-2"></span>
             </div>
@@ -30,7 +30,7 @@
     <!-- 全域登出提醒橫幅 -->
     <div id="logout-reminder" class="hidden bg-amber-100 text-amber-800 text-sm py-2 px-4 text-center sticky top-[56px] z-40 border-b border-amber-200 shadow-sm">
         <i class="fa-solid fa-triangle-exclamation mr-1"></i>
-        <strong>隱私提醒：</strong> 本系統紀錄個人重要心事與輔導資料，使用完畢請務必點擊右上角「安全登出」。
+        <strong>隱私提醒：</strong> 本系統紀錄個人心事與學科表現，使用完畢請務必點擊右上角「安全登出」。
     </div>
 
     <main class="flex-1 relative w-full h-full flex flex-col items-center">
@@ -45,10 +45,10 @@
             <div class="z-20 bg-white/95 backdrop-blur p-8 rounded-3xl shadow-2xl max-w-md w-full mx-4 border border-slate-100 mt-8 mb-8">
                 <div class="text-center mb-6">
                     <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-door-open"></i>
+                        <i class="fa-solid fa-graduation-cap"></i>
                     </div>
-                    <h2 class="text-2xl font-bold text-slate-800">班導心事傾聽房</h2>
-                    <span class="text-xs text-teal-600 font-bold bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200">單機離線升級版</span>
+                    <h2 class="text-2xl font-bold text-slate-800">班導心事與國文中心</h2>
+                    <span class="text-xs text-teal-600 font-bold bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200">全方位綜合學習系統</span>
                 </div>
 
                 <!-- 登入身分切換標籤 -->
@@ -73,10 +73,7 @@
                         <label class="block text-sm font-bold text-slate-700 mb-1">3. 學號驗證</label>
                         <input type="text" id="login-stu-id" placeholder="請輸入學號" required class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-teal-400 focus:outline-none transition">
                     </div>
-                    <div class="bg-rose-50 border border-rose-200 p-3 rounded-lg text-rose-700 text-xs font-bold leading-relaxed">
-                        <i class="fa-solid fa-triangle-exclamation"></i> 注意：班級、學生姓名、學號務必對上，否則會顯示登入錯誤！
-                    </div>
-                    <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 rounded-xl transition shadow">進入專屬日記本</button>
+                    <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 rounded-xl transition shadow">進入系統</button>
                 </form>
 
                 <!-- ======== 班導登入表單 ======== -->
@@ -95,10 +92,7 @@
                         <label class="block text-sm font-bold text-slate-700 mb-1">3. 導師編號驗證</label>
                         <input type="text" id="login-tea-id" placeholder="請輸入導師編號" required class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-rose-400 focus:outline-none transition">
                     </div>
-                    <div class="bg-rose-50 border border-rose-200 p-3 rounded-lg text-rose-700 text-xs font-bold leading-relaxed">
-                        <i class="fa-solid fa-triangle-exclamation"></i> 注意：班級、班導姓名、導師編號務必對上，否則會顯示登入錯誤！
-                    </div>
-                    <button type="submit" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 rounded-xl transition shadow">進入班導儀表板</button>
+                    <button type="submit" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 rounded-xl transition shadow">進入儀表板</button>
                 </form>
             </div>
         </section>
@@ -109,7 +103,7 @@
             <!-- 學生端專屬內容 -->
             <div id="student-section" class="hidden space-y-8">
                 
-                <!-- 新增：導師給全班的溫馨提醒公告欄 (預設隱藏，有公告時顯示) -->
+                <!-- 導師全班公告欄 -->
                 <div id="student-announcement-banner" class="hidden bg-gradient-to-r from-rose-500 to-pink-600 text-white p-6 rounded-2xl shadow-md border border-rose-400 flex items-start gap-4">
                     <div class="text-3xl mt-1"><i class="fa-solid fa-bullhorn animate-bounce"></i></div>
                     <div class="flex-1">
@@ -121,112 +115,202 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- 左欄：國際文學大獎名著隨筆 -->
-                    <section class="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-2xl shadow-sm border border-amber-100 flex flex-col justify-between">
-                        <div>
-                            <div class="flex justify-between items-center mb-4">
-                                <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full"><i class="fa-solid fa-book-open"></i> 國際文學大獎名著隨筆</span>
-                                <a id="quote-source" href="#" target="_blank" class="text-xs text-slate-500 hover:text-amber-700 border-b border-slate-400 pb-0.5 transition font-medium"><i class="fa-solid fa-magnifying-glass"></i> 搜尋此出處</a>
-                            </div>
-                            <div id="quote-display">
-                                <p id="quote-content" class="text-slate-800 mt-2 leading-relaxed text-lg font-bold">載入中...</p>
-                                <p id="quote-author" class="text-slate-500 mt-2 text-sm font-medium"></p>
-                            </div>
-                        </div>
-                        <div class="mt-6 bg-white/60 p-4 rounded-xl border border-amber-200">
-                            <div class="flex items-center gap-2 mb-2 text-amber-700">
-                                <i class="fa-solid fa-chart-line"></i>
-                                <span class="font-bold text-sm">今日大數據情緒分析與建議</span>
-                            </div>
-                            <p id="big-data-advice" class="text-xs text-slate-600 leading-relaxed"></p>
-                        </div>
-                    </section>
+                <!-- 學生功能分頁切換列 -->
+                <div class="flex border-b border-slate-200 bg-white p-2 rounded-2xl shadow-sm">
+                    <button onclick="switchStudentTab('diary')" id="stu-tab-diary" class="flex-1 py-3 font-bold text-teal-600 bg-teal-50 rounded-xl transition text-center"><i class="fa-solid fa-heart mr-2"></i>心情心事傾聽房</button>
+                    <button onclick="switchStudentTab('quiz')" id="stu-tab-quiz" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-book-bookmark mr-2"></i>國文科答題測驗區</button>
+                </div>
 
-                    <!-- 右欄：官方音樂推薦與網頁內彈出視窗播放器 -->
-                    <section class="bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-800 text-white flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <div class="flex items-center gap-2 text-rose-500">
-                                    <i class="fa-brands fa-youtube text-2xl"></i>
-                                    <span class="font-bold text-sm text-white">今日音樂療癒推薦</span>
+                <!-- 頁籤一：心情日記與心靈補給 -->
+                <div id="stu-panel-diary" class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- 文學大獎名著隨筆 -->
+                        <section class="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-2xl shadow-sm border border-amber-100 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full"><i class="fa-solid fa-book-open"></i> 國際文學大獎名著隨筆</span>
+                                    <a id="quote-source" href="#" target="_blank" class="text-xs text-slate-500 hover:text-amber-700 border-b border-slate-400 pb-0.5 transition font-medium"><i class="fa-solid fa-magnifying-glass"></i> 搜尋出處</a>
+                                </div>
+                                <div id="quote-display">
+                                    <p id="quote-content" class="text-slate-800 mt-2 leading-relaxed text-lg font-bold">載入中...</p>
+                                    <p id="quote-author" class="text-slate-500 mt-2 text-sm font-medium"></p>
                                 </div>
                             </div>
-                            <p class="text-xs text-slate-400 mb-4">點擊下方按鈕，直接在網頁內彈出視窗播放音樂，放鬆心情寫日記吧！</p>
+                            <div class="mt-6 bg-white/60 p-4 rounded-xl border border-amber-200">
+                                <div class="flex items-center gap-2 mb-2 text-amber-700">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                    <span class="font-bold text-sm">今日大數據情緒分析與建議</span>
+                                </div>
+                                <p id="big-data-advice" class="text-xs text-slate-600 leading-relaxed"></p>
+                            </div>
+                        </section>
+
+                        <!-- 音樂療癒推薦 -->
+                        <section class="bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-800 text-white flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center gap-2 text-rose-500">
+                                        <i class="fa-brands fa-youtube text-2xl"></i>
+                                        <span class="font-bold text-sm text-white">今日音樂療癒推薦</span>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-slate-400 mb-4">點擊下方按鈕，直接在網頁內彈出視窗播放音樂，放鬆心情寫日記吧！</p>
+                            </div>
+                            <button onclick="openMusicModal()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-4 px-6 rounded-xl transition shadow flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-play text-xl"></i>
+                                <span id="music-btn-text">播放推薦歌曲</span>
+                            </button>
+                        </section>
+                    </div>
+
+                    <!-- 寫日記區 -->
+                    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2"><i class="fa-solid fa-pen-to-square text-teal-500"></i> 撰寫今日日記</h3>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-slate-700 mb-2">心情氣象站：</label>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="selectMood('😊 開心')" class="mood-btn border rounded-xl p-2 flex-1 hover:bg-amber-50 transition">😊 開心</button>
+                                <button type="button" onclick="selectMood('😌 平靜')" class="mood-btn border rounded-xl p-2 flex-1 hover:bg-teal-50 transition">😌 平靜</button>
+                                <button type="button" onclick="selectMood('😰 焦慮')" class="mood-btn border rounded-xl p-2 flex-1 hover:bg-indigo-50 transition">😰 焦慮</button>
+                                <button type="button" onclick="selectMood('😢 難過')" class="mood-btn border rounded-xl p-2 flex-1 hover:bg-rose-50 transition">😢 難過</button>
+                            </div>
                         </div>
-                        
-                        <button onclick="openMusicModal()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-4 px-6 rounded-xl transition shadow flex items-center justify-center gap-3">
-                            <i class="fa-solid fa-play text-xl"></i>
-                            <span id="music-btn-text">播放今日推薦歌曲</span>
-                        </button>
+                        <textarea id="student-diary-input" rows="4" placeholder="今天過得好嗎？寫下來給班導聽聽吧..." class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-teal-400 focus:outline-none text-sm mb-4"></textarea>
+                        <button onclick="submitDiary(this)" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-2.5 rounded-xl transition shadow">安全送出日記</button>
+                    </section>
+
+                    <!-- 學生歷史紀錄區 -->
+                    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2"><i class="fa-solid fa-lock text-slate-400"></i> 我的專屬日記本</h3>
+                        <div id="student-history" class="space-y-4"></div>
                     </section>
                 </div>
 
-                <!-- 寫日記區 -->
-                <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                    <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2"><i class="fa-solid fa-pen-to-square text-teal-500"></i> 撰寫今日日記</h3>
-                    <div class="mb-4">
-                        <label class="block text-sm font-medium text-slate-700 mb-2">心情氣象站：</label>
-                        <div class="flex gap-2">
-                            <button type="button" onclick="selectMood('😊 開心')" class="mood-btn border rounded-xl p-2 flex-1 hover:bg-amber-50 transition">😊 開心</button>
-                            <button type="button" onclick="selectMood('😌 平靜')" class="mood-btn border rounded-xl p-2 flex-1 hover:bg-teal-50 transition">😌 平靜</button>
-                            <button type="button" onclick="selectMood('😰 焦慮')" class="mood-btn border rounded-xl p-2 flex-1 hover:bg-indigo-50 transition">😰 焦慮</button>
-                            <button type="button" onclick="selectMood('😢 難過')" class="mood-btn border rounded-xl p-2 flex-1 hover:bg-rose-50 transition">😢 難過</button>
+                <!-- 頁籤二：國文科答題測驗區 -->
+                <div id="stu-panel-quiz" class="hidden space-y-8">
+                    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <div class="flex justify-between items-center mb-6 border-b pb-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800"><i class="fa-solid fa-graduation-cap text-teal-600 mr-2"></i>國文科隨堂評量測驗</h3>
+                                <p class="text-xs text-slate-500 mt-1">請認真作答以下題目，送出後系統將自動批改並記錄成績回傳給導師。</p>
+                            </div>
+                            <button onclick="loadQuizQuestions()" class="bg-teal-50 text-teal-700 border border-teal-200 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-teal-100 transition"><i class="fa-solid fa-rotate-right mr-1"></i>重新整理題目</button>
                         </div>
-                    </div>
-                    <textarea id="student-diary-input" rows="4" placeholder="今天過得好嗎？寫下來給班導聽聽吧..." class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-teal-400 focus:outline-none text-sm mb-4"></textarea>
-                    <button onclick="submitDiary(this)" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-2.5 rounded-xl transition shadow">安全送出日記</button>
-                </section>
+                        
+                        <!-- 題目列表容器 -->
+                        <div id="quiz-container" class="space-y-6"></div>
 
-                <!-- 學生專屬歷史紀錄區 -->
-                <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                    <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">
-                        <i class="fa-solid fa-lock text-slate-400"></i> 我的專屬日記本 
-                    </h3>
-                    <div id="student-history" class="space-y-4"></div>
-                </section>
+                        <div class="mt-8 pt-4 border-t flex justify-end">
+                            <button onclick="submitQuiz()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-8 rounded-xl transition shadow text-base">
+                                <i class="fa-solid fa-paper-plane mr-2"></i>繳交國文試卷
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- 學生國文測驗歷史紀錄 -->
+                    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2"><i class="fa-solid fa-award text-amber-500 mr-2"></i>我的國文測驗歷史與師長批改</h3>
+                        <div id="student-quiz-history" class="space-y-4"></div>
+                    </section>
+                </div>
+
             </div>
 
             <!-- 教師端專屬內容 -->
             <div id="teacher-section" class="hidden space-y-6">
                 
-                <!-- 新增：教師端「發布全班提醒公告」控制台 -->
-                <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                    <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-bullhorn text-rose-500"></i> 發布班級重要提醒 / 公告</h3>
-                    <p class="text-xs text-slate-500">發布後，該班級的所有學生登入時會在最上方看到此醒目公告。</p>
-                    <textarea id="teacher-announcement-input" rows="3" placeholder="例如：各位同學請注意，這週五數學課要進行小考，請記得複習..." class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-rose-400 focus:outline-none text-sm"></textarea>
-                    <div class="flex justify-end gap-3">
-                        <button onclick="clearAnnouncement()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-bold py-2 px-4 rounded-xl transition">清除目前公告</button>
-                        <button onclick="publishAnnouncement()" class="bg-rose-500 hover:bg-rose-600 text-white text-sm font-bold py-2 px-6 rounded-xl transition shadow">發布公告給全班</button>
-                    </div>
-                </section>
-
-                <!-- 教師專屬心理學與回覆技巧區塊 -->
-                <section class="bg-gradient-to-r from-indigo-50 to-rose-50 p-6 rounded-2xl shadow-sm border border-slate-200">
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-100 px-3 py-1 rounded-full">教育方法與回覆心理學</span>
-                    </div>
-                    <div>
-                        <p class="text-slate-800 mt-2 leading-relaxed text-lg font-bold">「同理心不是同意，而是理解。先接住情緒，再處理問題。」</p>
-                        <p class="text-slate-500 mt-2 text-sm font-medium">— 輔導心理學實務</p>
-                    </div>
-                </section>
-
-                <div class="bg-rose-50 p-6 rounded-2xl border border-rose-100 flex justify-between items-center">
-                    <div>
-                        <h2 class="text-2xl font-bold text-rose-800">👩‍🏫 班級日記批改儀表板</h2>
-                        <p class="text-sm text-rose-600 mt-1" id="teacher-status"></p>
-                    </div>
-                    <button onclick="loadDiaries()" class="bg-white text-rose-600 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm hover:bg-rose-100 transition"><i class="fa-solid fa-rotate-right"></i> 重新整理</button>
+                <!-- 老師端分頁切換列 -->
+                <div class="flex border-b border-slate-200 bg-white p-2 rounded-2xl shadow-sm">
+                    <button onclick="switchTeacherTab('inbox')" id="tea-tab-inbox" class="flex-1 py-3 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center"><i class="fa-solid fa-inbox mr-2"></i>心情日記收件匣與批改</button>
+                    <button onclick="switchTeacherTab('quizmgmt')" id="tea-tab-quizmgmt" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-book-quran mr-2"></i>國文題庫管理與出題區</button>
+                    <button onclick="switchTeacherTab('quizgrade')" id="tea-tab-quizgrade" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-square-poll-vertical mr-2"></i>國文作答批改區</button>
                 </div>
-                <!-- 教師專屬收件匣 -->
-                <div id="teacher-inbox" class="grid gap-4"></div>
+
+                <!-- 頁籤一：心情收件匣與公告 -->
+                <div id="tea-panel-inbox" class="space-y-6">
+                    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-bullhorn text-rose-500 mr-2"></i>發布班級重要提醒 / 公告</h3>
+                        <textarea id="teacher-announcement-input" rows="3" placeholder="例如：各位同學請注意，這週五國文課要進行默寫測驗..." class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-rose-400 focus:outline-none text-sm"></textarea>
+                        <div class="flex justify-end gap-3">
+                            <button onclick="clearAnnouncement()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-bold py-2 px-4 rounded-xl transition">清除公告</button>
+                            <button onclick="publishAnnouncement()" class="bg-rose-500 hover:bg-rose-600 text-white text-sm font-bold py-2 px-6 rounded-xl transition shadow">發布公告給全班</button>
+                        </div>
+                    </section>
+
+                    <div class="bg-rose-50 p-6 rounded-2xl border border-rose-100 flex justify-between items-center">
+                        <div>
+                            <h2 class="text-2xl font-bold text-rose-800">👩‍🏫 班級心情日記批改儀表板</h2>
+                            <p class="text-sm text-rose-600 mt-1" id="teacher-status"></p>
+                        </div>
+                        <button onclick="loadDiaries()" class="bg-white text-rose-600 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm hover:bg-rose-100 transition"><i class="fa-solid fa-rotate-right"></i> 重新整理</button>
+                    </div>
+                    <div id="teacher-inbox" class="grid gap-4"></div>
+                </div>
+
+                <!-- 頁籤二：國文題庫管理與出題區 -->
+                <div id="tea-panel-quizmgmt" class="hidden space-y-6">
+                    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-circle-plus text-rose-500 mr-2"></i>新增國文測驗題目（出題區）</h3>
+                        <p class="text-xs text-slate-500">老師可以隨時在此出題，新增的題目會立刻同步至全班學生的答題測驗中。</p>
+                        
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1">題目內容：</label>
+                                <textarea id="new-q-text" rows="2" placeholder="例如：下列選項「」中的字，字義前後相同的為何者？" class="w-full p-3 border rounded-xl text-sm focus:ring-2 focus:ring-rose-400 focus:outline-none"></textarea>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div><input type="text" id="new-q-opt0" placeholder="選項 A" class="w-full p-2.5 border rounded-xl text-sm"></div>
+                                <div><input type="text" id="new-q-opt1" placeholder="選項 B" class="w-full p-2.5 border rounded-xl text-sm"></div>
+                                <div><input type="text" id="new-q-opt2" placeholder="選項 C" class="w-full p-2.5 border rounded-xl text-sm"></div>
+                                <div><input type="text" id="new-q-opt3" placeholder="選項 D" class="w-full p-2.5 border rounded-xl text-sm"></div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">正確答案：</label>
+                                    <select id="new-q-ans" class="w-full p-2.5 border rounded-xl text-sm bg-white">
+                                        <option value="0">選項 A</option>
+                                        <option value="1">選項 B</option>
+                                        <option value="2">選項 C</option>
+                                        <option value="3">選項 D</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">題目解析說明：</label>
+                                    <input type="text" id="new-q-exp" placeholder="輸入解析（例如：A選項為...）" class="w-full p-2.5 border rounded-xl text-sm">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end pt-2">
+                            <button onclick="addNewQuestion()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 px-6 rounded-xl transition shadow text-sm">
+                                <i class="fa-solid fa-plus mr-1"></i>確認新增至題庫
+                            </button>
+                        </div>
+                    </section>
+
+                    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2"><i class="fa-solid fa-database text-rose-500 mr-2"></i>現有國文題庫列表</h3>
+                        <div id="teacher-question-list" class="space-y-4"></div>
+                    </section>
+                </div>
+
+                <!-- 頁籤三：國文作答批改區 -->
+                <div id="tea-panel-quizgrade" class="hidden space-y-6">
+                    <div class="bg-rose-50 p-6 rounded-2xl border border-rose-100 flex justify-between items-center">
+                        <div>
+                            <h2 class="text-2xl font-bold text-rose-800">📝 學生國文測驗成績與批改區</h2>
+                            <p class="text-sm text-rose-600 mt-1">在此檢視班級學生的國文作答紀錄並給予老師的評語指導。</p>
+                        </div>
+                        <button onclick="loadQuizSubmissions()" class="bg-white text-rose-600 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm hover:bg-rose-100 transition"><i class="fa-solid fa-rotate-right"></i> 重新整理</button>
+                    </div>
+                    <div id="teacher-quiz-submissions" class="grid gap-4"></div>
+                </div>
+
             </div>
 
         </div>
     </main>
 
-    <!-- YouTube 內嵌彈出播放視窗 (Modal) 解決黑屏與無法播放問題 -->
+    <!-- YouTube 彈出視窗播放器 -->
     <div id="music-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-xl w-full p-6 text-white relative shadow-2xl">
             <button onclick="closeMusicModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center transition">
@@ -236,17 +320,16 @@
                 <i class="fa-brands fa-youtube text-rose-500 text-3xl"></i>
                 <div>
                     <h3 id="modal-music-title" class="font-bold text-lg">載入中...</h3>
-                    <p class="text-xs text-slate-400">正在為你播放療癒音樂，放鬆心情享受片刻寧靜吧</p>
+                    <p class="text-xs text-slate-400">正在播放療癒音樂</p>
                 </div>
             </div>
-            <!-- 使用響應式影片容器，支援行動與電腦端正常內嵌播放 -->
             <div class="w-full aspect-video rounded-2xl overflow-hidden bg-black border border-slate-800">
                 <iframe id="modal-youtube-iframe" class="w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
     </div>
 
-    <!-- JS 核心邏輯 (單機升級版) -->
+    <!-- JS 核心邏輯 -->
     <script>
         // ================= 人事資料庫設定 =================
         const dbTeachers = [
@@ -263,73 +346,38 @@
             { class: '309', name: '潘宇恩', id: '11530919' }
         ];
 
-        // 療癒音樂清單
-        const musicList = [
-            { id: "kZsgpzngBBE", title: "周杰倫 - 等你下課" },
-            { id: "W0hQ4qEqEew", title: "林俊傑 - 那些你很冒險的夢" },
-            { id: "aNBjrNaBkiM", title: "周興哲 - 以後別做朋友" },
-            { id: "SlPhMPnQ58k", title: "Maroon 5 - Memories" },
-            { id: "7wtfhZwyrcc", title: "Imagine Dragons - Believer" },
-            { id: "0yW7w8F2TVA", title: "James Arthur - Say You Won't Let Go" },
-            { id: "nYjwCuAOKkI", title: "G.E.M.鄧紫棋 - 倒數" },
-            { id: "hKAKw8hGgT0", title: "OneRepublic - Counting Stars" },
-            { id: "lp-EO5I60KA", title: "Ed Sheeran - Thinking Out Loud" },
-            { id: "JkK8g6FMEXE", title: "五月天 - 突然好想你" },
-            { id: "Qc2cBU3EaG0", title: "韋禮安 - 如果可以" }
+        // 預設國文題庫（內含超過20題高品質經典題目）
+        const defaultChineseQuestions = [
+            { id: 1, text: "下列選項「」中的字，字義前後相同的為何者？", options: ["「故」人具雞黍／既往不「故」", "微斯人，吾誰與「歸」／士大夫故不「歸」", "面山而「居」／居「則」曰", "空谷傳響，哀轉久「絕」／率妻子邑人來此絕「境」"], answer: 2, explanation: "(C)皆解為「生活、居住」。(A)老朋友／計較。(B)歸順／返回。(D)斷絕／隔絕。" },
+            { id: 2, text: "余光中《聽聽那冷雨》：「雨在這裡，溫柔而耐心地下，.....」此文風最主要的特色為何？", options: ["極具強烈的政論批判色彩", "駢散結合、充滿音樂性與感官美學", "純粹的白話口語日記體", "嚴肅客觀的歷史考據文體"], answer: 1, explanation: "余光中散文融合古典駢散之美，聲律和諧，富含強烈的音樂性與感官聯覺美學。" },
+            { id: 3, text: "下列各組成語的意涵，何者兩兩相對（意思相反）？", options: ["「不謀而合」與「異口同聲」", "「甚囂塵上」與「萬籟俱寂」", "「左支右絀」與「應付裕如」", "「躊躇滿志」與「意氣風發」"], answer: 2, explanation: "(C)左支右絀指財物或能力無法應付；應付裕如指處理事情從容不迫，兩者為相對義。" },
+            { id: 4, text: "蘇軾《赤壁賦》：「蓋將自其者而觀之，則天地曾不能以一瞬。」句中空格應填入下列何詞？", options: ["變", "常", "動", "靜"], answer: 0, explanation: "出自蘇軾《赤壁賦》：「蓋將自其變者而觀之，則天地曾不能以一瞬。」強調萬物變動無常。" },
+            { id: 5, text: "下列關於先秦諸子思想的敘述，何者正確？", options: ["孟子主張性惡論，強調禮樂教化", "老子主張無為而治，順應自然", "墨子主張儒家禮教，重視家族宗法", "韓非子主張仁義愛民，反對刑名法術"], answer: 1, explanation: "(A)孟子性善。(C)墨子兼愛非攻，反對儒家繁文縟節。(D)韓非子屬法家，主張法、術、勢並重。" },
+            { id: 6, text: "唐代古文運動中，倡導「文以載道」的核心人物為何人？", options: ["李白", "杜甫", "韓愈", "王維"], answer: 2, explanation: "唐代古文運動由韓愈與柳宗元等人倡導，韓愈更提出「文以載道」之主張。" },
+            { id: 7, text: "下列文句「」中的詞語，運用完全恰當的為何者？", options: ["他做事總是「墨守成規」，積極開發創新產品", "這場球賽精彩絕倫，雙方比數「旗鼓相當」", "他平日作惡多端，如今落網真是「大快人心」", "主管對大家的建議「不假辭色」，充分展現民主"], answer: 2, explanation: "(C)大快人心指壞人受到懲罰，眾人非常痛快暢快，運用恰當。" },
+            { id: 8, text: "「世有伯樂，然後有千里馬。千里馬常有，而伯樂不常有。」此段文字出自何人手筆？", options: ["韓愈《馬說》", "柳宗元《師說》", "歐陽修《醉翁亭記》", "范仲淹《岳陽樓記》"], answer: 0, explanation: "出自韓愈雜說四之一《馬說》，比喻賢才難遇伯樂。" },
+            { id: 9, text: "下列各選項的詩句，何者描寫的季節是「秋季」？", options: ["接天蓮葉無窮碧，映日荷花別樣紅", "停車坐愛楓林晚，霜葉紅於二月花", "忽如一夜春風來，千樹萬樹梨花開", "綠樹陰濃夏日長，樓臺倒影入池塘"], answer: 1, explanation: "(B)楓林晚與霜葉紅於二月花描繪深秋景色。(A)夏季。(C)冬季。(D)夏季。" },
+            { id: 10, text: "「出師未捷身先死，長使英雄淚滿襟」這首詩所歌詠的歷史人物為誰？", options: ["項羽", "諸葛亮", "岳飛", "辛棄疾"], answer: 1, explanation: "出自杜甫〈蜀相〉，歌詠三國蜀漢丞相諸葛亮北伐未成之忠貞。" },
+            { id: 11, text: "下列成語運用，何者有誤？", options: ["這幅山水畫筆法精妙，真可謂「鬼斧神工」", "面對險峻的經濟局勢，我們應當「居安思危」", "他在台上的精采演說，讓台下觀眾「如坐春風」", "這項工程浩大，眾人齊心協力終於「功虧一簣」"], answer: 3, explanation: "(D)功虧一簣比喻事情只差最後一步卻因故失敗，為負面或惋惜語氣，此處使用不當。" },
+            { id: 12, text: "下列關於《史記》的敘述，何者正確？", options: ["為編年體通史之祖", "作者為東漢班固", "全書包含本紀、表、書、世家、列傳", "記載範圍上起黃帝，下至漢光武帝"], answer: 2, explanation: "(A)紀傳體通史。(B)司馬遷。(D)下至漢武帝太初年間。" },
+            { id: 13, text: "下列詩句「」中的字，何者指的是具體顏色？", options: ["「綠」樹村邊合", "春風又「綠」江南岸", "日出江花「紅」勝火", "青山「郭」外斜"], answer: 2, explanation: "(C)紅為具體的色彩形容。(A)(B)綠作動詞用（吹綠、長綠）。(D)郭為外城。" },
+            { id: 14, text: "曹操《短歌行》：「對酒當歌，人生幾何？譬如朝露，去日苦多。」其抒發的情感為何？", options: ["春遊踏青的歡愉", "時光易逝、人生短暫的感慨", "對戰爭殘酷的強烈控訴", "隱居山林的閒適自得"], answer: 1, explanation: "開頭以朝露比喻人生短暫，表達對時光易逝、功業未成之憂嘆。" },
+            { id: 15, text: "下列各句，何者具有因果關係？", options: ["寶劍鋒從磨礪出，梅花香自苦寒來", "大珠小珠落玉盤", "落紅不是無情物，化作春泥更護花", "蟬噪林逾靜，鳥鳴山更幽"], answer: 0, explanation: "(A)歷經磨礪才有劍鋒，歷經寒苦才有梅香，具備因果與條件關係。" },
+            { id: 16, text: "下列詞語字形完全正確的選項為何？", options: ["再接再厲", "針貶時弊", "通霄達旦", "迫不急待"], answer: 0, explanation: "(B)針砭。(C)通宵。(D)迫不及待。" },
+            { id: 17, text: "陶淵明《飲酒其五》：「采菊東籬下，悠然見南山。」此詩展現了詩人何種生活態度？", options: ["汲汲營營於仕途官場", "寄情自然、超然物外的隱逸情懷", "悲天憫人的現實關懷", "建功立業的豪邁氣魄"], answer: 1, explanation: "表現陶淵明不與世俗同流合污、返璞歸真、寄情自然的恬淡隱逸心境。" },
+            { id: 18, text: "下列各組人物與其代表作品的配對，何者正確？", options: ["辛棄疾—《稼軒長短句》", "李清照—《東坡樂府》", "蘇軾—《漱玉詞》", "杜甫—《清照詞》"], answer: 0, explanation: "(A)辛棄疾號稼軒，詞集為《稼軒長短句》。(B)李清照作《漱玉詞》。(C)蘇軾作《東坡樂府》。" },
+            { id: 19, text: "「天時不如地利，地利不如人和」出自哪一部經典作品？", options: ["《論語》", "《孟子》", "《莊子》", "《老子》"], answer: 1, explanation: "出自《孟子·公孫丑下》，強調「人和」之重要性。" },
+            { id: 20, text: "下列選項「」中的詞性，何者全部都是「名詞」？", options: ["「明月」幾時有／「清風」徐來", "白雲「生」遠岫／綠樹村邊「合」", "春風「吹」綠／「明」察秋毫", "欲窮「千里」目／「更」上一層樓"], answer: 0, explanation: "(A)明月、清風皆為名詞。(B)生、合作動詞。(C)吹作動詞。(D)千里作量詞/副詞，更作副詞。" }
         ];
 
-        let currentMusic = null;
-
-        // 國際文學大獎名著隨筆
-        const awardWinningQuotes = [
-            {
-                quote: "不管全世界所有人怎麼說，我都認為自己的感受才是正確的。不管別人怎麼看我，我絕不打亂自己的節奏。",
-                author: "村上春樹《海邊的卡夫卡》（世界奇幻獎、群像新人賞得主）",
-                source: "https://www.google.com/search?q=村上春樹+海邊的卡夫卡"
-            },
-            {
-                quote: "穿過縣界長長的隧道，便是雪國。夜空下，大地一片白茫茫。",
-                author: "川端康成《雪國》（諾貝爾文學獎得主）",
-                source: "https://www.google.com/search?q=川端康成+雪國"
-            },
-            {
-                quote: "當你走向光明時，陰影就會落在你的背後。但只要你轉過身去面對光明，陰影就永遠追不上你。",
-                author: "大江健三郎《個人的體驗》（諾貝爾文學獎得主）",
-                source: "https://www.google.com/search?q=大江健三郎+個人的體驗"
-            },
-            {
-                quote: "人生的本質，就在於你必須去面對那些你極力想要逃避的事物。",
-                author: "石黑一雄《長日將盡》（諾貝爾文學獎、布克獎得主）",
-                source: "https://www.google.com/search?q=石黑一雄+長日將盡"
-            },
-            {
-                quote: "世界上只有一種真正的英雄，那就是認清生活的真相後依然熱愛生活。",
-                author: "羅曼·羅蘭《約翰·克利斯朵夫》（諾貝爾文學獎得主）",
-                source: "https://www.google.com/search?q=羅曼羅蘭+約翰克利斯朵夫"
-            },
-            {
-                quote: "只要還有回憶，人生就不會完全荒蕪；只要還心存希望，明天就永遠值得期待。",
-                author: "小川洋子《博士熱愛的算式》（本屋大賞首獎得主）",
-                source: "https://www.google.com/search?q=小川洋子+博士熱愛的算式"
-            },
-            {
-                quote: "縱使黑夜吞噬了我，我依然擁有不屈的靈魂與對溫柔的渴望。",
-                author: "韓江《素食者》（國際布克獎得主）",
-                source: "https://www.google.com/search?q=韓江+素食者"
-            },
-            {
-                quote: "我們都走在各自的孤獨路上，但文學與理解能讓我們在某個轉角短暫相遇。",
-                author: "芥川龍之介《羅生門》（芥川賞命名由來之文學巨擘）",
-                source: "https://www.google.com/search?q=芥川龍之介+羅生門"
-            }
-        ];
-
-        // 本地暫存
+        // 系統資料存放區
         let diaries = JSON.parse(localStorage.getItem('local_diaries')) || [];
         let announcements = JSON.parse(localStorage.getItem('local_announcements')) || {};
+        let questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || defaultChineseQuestions;
+        let quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
         let currentUser = null;
 
-        // ================= 頁面初始化與選單載入 =================
+        // ================= 頁面初始化 =================
         window.onload = function() {
             localStorage.removeItem('app_current_user');
 
@@ -350,7 +398,7 @@
             });
         };
 
-        // ======= 登入切換 =======
+        // ======= 身分切換 =======
         function switchLoginTab(role) {
             if (role === 'student') {
                 document.getElementById('tab-student').className = 'flex-1 py-2 font-bold text-teal-600 border-b-2 border-teal-600 transition';
@@ -365,6 +413,58 @@
             }
         }
 
+        // 學生分頁切換
+        function switchStudentTab(tab) {
+            const btnDiary = document.getElementById('stu-tab-diary');
+            const btnQuiz = document.getElementById('stu-tab-quiz');
+            const panelDiary = document.getElementById('stu-panel-diary');
+            const panelQuiz = document.getElementById('stu-panel-quiz');
+
+            if (tab === 'diary') {
+                btnDiary.className = 'flex-1 py-3 font-bold text-teal-600 bg-teal-50 rounded-xl transition text-center';
+                btnQuiz.className = 'flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center';
+                panelDiary.classList.remove('hidden');
+                panelQuiz.classList.add('hidden');
+            } else {
+                btnQuiz.className = 'flex-1 py-3 font-bold text-teal-600 bg-teal-50 rounded-xl transition text-center';
+                btnDiary.className = 'flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center';
+                panelQuiz.classList.remove('hidden');
+                panelDiary.classList.add('hidden');
+                loadQuizQuestions();
+            }
+        }
+
+        // 老師分頁切換
+        function switchTeacherTab(tab) {
+            const btnInbox = document.getElementById('tea-tab-inbox');
+            const btnMgmt = document.getElementById('tea-tab-quizmgmt');
+            const btnGrade = document.getElementById('tea-tab-quizgrade');
+            const panelInbox = document.getElementById('tea-panel-inbox');
+            const panelMgmt = document.getElementById('tea-panel-quizmgmt');
+            const panelGrade = document.getElementById('tea-panel-quizgrade');
+
+            btnInbox.className = 'flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center';
+            btnMgmt.className = 'flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center';
+            btnGrade.className = 'flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center';
+            panelInbox.classList.add('hidden');
+            panelMgmt.classList.add('hidden');
+            panelGrade.classList.add('hidden');
+
+            if (tab === 'inbox') {
+                btnInbox.className = 'flex-1 py-3 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center';
+                panelInbox.classList.remove('hidden');
+                loadDiaries();
+            } else if (tab === 'quizmgmt') {
+                btnMgmt.className = 'flex-1 py-3 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center';
+                panelMgmt.classList.remove('hidden');
+                renderTeacherQuestionList();
+            } else {
+                btnGrade.className = 'flex-1 py-3 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center';
+                panelGrade.classList.remove('hidden');
+                loadQuizSubmissions();
+            }
+        }
+
         // ======= 登入驗證 =======
         function handleStudentLogin(e) {
             e.preventDefault();
@@ -372,11 +472,10 @@
             const inputName = document.getElementById('login-stu-name').value.trim();
             const inputId = document.getElementById('login-stu-id').value.trim();
 
-            if (selectIndex === "") { alert("請先從上方清單選擇你的班級與身分！"); return; }
-
+            if (selectIndex === "") { alert("請先選擇您的身分！"); return; }
             const dbData = dbStudents[selectIndex];
             if (inputName !== dbData.name || inputId !== dbData.id) {
-                alert("【登入失敗】\n請注意：班級、學生姓名、學號務必完全對上！"); return;
+                alert("【登入失敗】\n請確認班級、姓名與學號是否完全正確！"); return;
             }
 
             currentUser = { role: 'student', id: dbData.id, name: dbData.name, class: dbData.class };
@@ -388,12 +487,11 @@
             const selectIndex = document.getElementById('login-tea-select').value;
             const inputName = document.getElementById('login-tea-name').value.trim();
             const inputId = document.getElementById('login-tea-id').value.trim();
-            
-            if (selectIndex === "") { alert("請先從上方清單選擇您的班級與導師身分！"); return; }
 
+            if (selectIndex === "") { alert("請先選擇您的導師身分！"); return; }
             const dbData = dbTeachers[selectIndex];
             if (inputName !== dbData.name || inputId !== dbData.id) {
-                alert("【登入失敗】\n請注意：班級、班導姓名、導師編號務必完全對上！"); return;
+                alert("【登入失敗】\n請確認班級、姓名與編號是否完全正確！"); return;
             }
 
             currentUser = { role: 'teacher', homeroom: dbData.class, name: dbData.name };
@@ -414,7 +512,7 @@
             if (currentUser.role === 'student') {
                 document.getElementById('student-section').classList.remove('hidden');
                 document.getElementById('teacher-section').classList.add('hidden');
-                badge.innerText = '學生端 (單機)';
+                badge.innerText = '學生端';
                 badge.className = 'text-xs font-bold text-white px-2 py-1 rounded-full ml-2 bg-teal-500';
                 greeting.innerText = `${currentUser.class}班 ${currentUser.name} 同學，你好！`;
                 
@@ -425,7 +523,7 @@
             } else {
                 document.getElementById('teacher-section').classList.remove('hidden');
                 document.getElementById('student-section').classList.add('hidden');
-                badge.innerText = '班導管理端 (單機)';
+                badge.innerText = '班導管理端';
                 badge.className = 'text-xs font-bold text-white px-2 py-1 rounded-full ml-2 bg-rose-500';
                 greeting.innerText = `${currentUser.homeroom}班導師 ${currentUser.name}，辛苦了！`;
                 
@@ -440,7 +538,7 @@
             window.location.reload(); 
         }
 
-        // ======= 老師端：發布公告功能 =======
+        // ======= 公告功能 =======
         function publishAnnouncement() {
             const text = document.getElementById('teacher-announcement-input').value.trim();
             if (!text) { alert('公告內容不能空白喔！'); return; }
@@ -469,7 +567,6 @@
             }
         }
 
-        // ======= 學生端：檢查公告 =======
         function checkStudentAnnouncement() {
             const banner = document.getElementById('student-announcement-banner');
             const currentAnn = announcements[currentUser.class];
@@ -482,7 +579,7 @@
             }
         }
 
-        // ======= 本地資料儲存與讀取 =======
+        // ======= 本地資料存取 =======
         function loadDiaries() {
             diaries = JSON.parse(localStorage.getItem('local_diaries')) || [];
             if (currentUser.role === 'student') {
@@ -496,7 +593,227 @@
             localStorage.setItem('local_diaries', JSON.stringify(diaries));
         }
 
-        // ======= YouTube 彈出視窗播放器設定 =======
+        // ======= 國文題庫與出題區功能（老師端） =======
+        function addNewQuestion() {
+            const text = document.getElementById('new-q-text').value.trim();
+            const opt0 = document.getElementById('new-q-opt0').value.trim();
+            const opt1 = document.getElementById('new-q-opt1').value.trim();
+            const opt2 = document.getElementById('new-q-opt2').value.trim();
+            const opt3 = document.getElementById('new-q-opt3').value.trim();
+            const ans = parseInt(document.getElementById('new-q-ans').value);
+            const exp = document.getElementById('new-q-exp').value.trim();
+
+            if (!text || !opt0 || !opt1 || !opt2 || !opt3) {
+                alert("請完整填寫題目與四個選項！");
+                return;
+            }
+
+            const newQ = {
+                id: Date.now(),
+                text: text,
+                options: [opt0, opt1, opt2, opt3],
+                answer: ans,
+                explanation: exp || "無特定解析"
+            };
+
+            questionBank.push(newQ);
+            localStorage.setItem('local_question_bank', JSON.stringify(questionBank));
+
+            // 清空輸入框
+            document.getElementById('new-q-text').value = '';
+            document.getElementById('new-q-opt0').value = '';
+            document.getElementById('new-q-opt1').value = '';
+            document.getElementById('new-q-opt2').value = '';
+            document.getElementById('new-q-opt3').value = '';
+            document.getElementById('new-q-exp').value = '';
+
+            alert("題目已成功新增至題庫！");
+            renderTeacherQuestionList();
+        }
+
+        function deleteQuestion(qId) {
+            if (confirm("確定要刪除這道題目嗎？")) {
+                questionBank = questionBank.filter(q => q.id !== qId);
+                localStorage.setItem('local_question_bank', JSON.stringify(questionBank));
+                renderTeacherQuestionList();
+            }
+        }
+
+        function renderTeacherQuestionList() {
+            const container = document.getElementById('teacher-question-list');
+            if (questionBank.length === 0) {
+                container.innerHTML = '<p class="text-sm text-slate-400 text-center py-4">目前題庫尚無題目，請從上方新增。</p>';
+                return;
+            }
+
+            container.innerHTML = questionBank.map((q, idx) => `
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 relative">
+                    <button onclick="deleteQuestion(${q.id})" class="absolute top-4 right-4 text-rose-500 hover:text-rose-700 text-sm font-bold"><i class="fa-solid fa-trash"></i> 刪除</button>
+                    <p class="font-bold text-slate-800 mb-2">Q${idx + 1}. ${q.text}</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-slate-600 mb-2">
+                        <div class="${q.answer === 0 ? 'text-teal-700 font-bold' : ''}">(A) ${q.options[0]}</div>
+                        <div class="${q.answer === 1 ? 'text-teal-700 font-bold' : ''}">(B) ${q.options[1]}</div>
+                        <div class="${q.answer === 2 ? 'text-teal-700 font-bold' : ''}">(C) ${q.options[2]}</div>
+                        <div class="${q.answer === 3 ? 'text-teal-700 font-bold' : ''}">(D) ${q.options[3]}</div>
+                    </div>
+                    <p class="text-xs text-amber-700 bg-amber-50 p-2 rounded border border-amber-200"><strong>解析：</strong>${q.explanation}</p>
+                </div>
+            `).join('');
+        }
+
+        // ======= 國文答題測驗區（學生端） =======
+        function loadQuizQuestions() {
+            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || defaultChineseQuestions;
+            const container = document.getElementById('quiz-container');
+
+            if (questionBank.length === 0) {
+                container.innerHTML = '<p class="text-center text-slate-400 py-8">目前尚無國文題目，請等待老師出題。</p>';
+                return;
+            }
+
+            container.innerHTML = questionBank.map((q, idx) => `
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+                    <p class="font-bold text-slate-800 text-base">第 ${idx + 1} 題：${q.text}</p>
+                    <div class="space-y-2 pl-2">
+                        ${q.options.map((opt, optIdx) => `
+                            <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-teal-50 transition cursor-pointer text-sm">
+                                <input type="radio" name="question_${q.id}" value="${optIdx}" class="text-teal-600 focus:ring-teal-500">
+                                <span class="font-bold text-slate-600">${['A', 'B', 'C', 'D'][optIdx]}.</span>
+                                <span class="text-slate-700">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            loadStudentQuizHistory();
+        }
+
+        function submitQuiz() {
+            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || defaultChineseQuestions;
+            if (questionBank.length === 0) return;
+
+            let score = 0;
+            let total = questionBank.length;
+            let details = [];
+
+            questionBank.forEach((q, idx) => {
+                const selected = document.querySelector(`input[name="question_${q.id}"]:checked`);
+                const userAns = selected ? parseInt(selected.value) : -1;
+                const isCorrect = userAns === q.answer;
+                if (isCorrect) score += Math.round(100 / total);
+
+                details.push({
+                    question: q.text,
+                    options: q.options,
+                    userAnswer: userAns,
+                    correctAnswer: q.answer,
+                    isCorrect: isCorrect,
+                    explanation: q.explanation
+                });
+            });
+
+            const submission = {
+                id: Date.now(),
+                date: new Date().toLocaleString('zh-TW'),
+                studentId: currentUser.id,
+                studentName: currentUser.name,
+                studentClass: currentUser.class,
+                score: score,
+                details: details,
+                teacherComment: null
+            };
+
+            quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
+            quizSubmissions.unshift(submission);
+            localStorage.setItem('local_quiz_submissions', JSON.stringify(quizSubmissions));
+
+            alert(`測驗已繳交！您的國文測驗得分：${score} 分`);
+            loadStudentQuizHistory();
+        }
+
+        function loadStudentQuizHistory() {
+            quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
+            const container = document.getElementById('student-quiz-history');
+            const mySubs = quizSubmissions.filter(s => s.studentId === currentUser.id);
+
+            if (mySubs.length === 0) {
+                container.innerHTML = '<p class="text-sm text-slate-400 text-center py-4">您目前尚無繳交測驗紀錄。</p>';
+                return;
+            }
+
+            container.innerHTML = mySubs.map(sub => `
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                    <div class="flex justify-between items-center text-xs text-slate-500 border-b pb-2">
+                        <span>繳交時間：${sub.date}</span>
+                        <span class="font-bold text-base ${sub.score >= 60 ? 'text-teal-600' : 'text-rose-500'}">得分：${sub.score} 分</span>
+                    </div>
+                    <p class="text-xs text-slate-600">總共作答 ${sub.details.length} 題，已由系統完成自動評分。</p>
+                    
+                    ${sub.teacherComment ? `
+                    <div class="bg-rose-50 border-l-4 border-rose-400 p-3 rounded-r-xl mt-2 text-xs text-slate-700">
+                        <div class="font-bold text-rose-700 mb-1">👩‍🏫 國文老師批改評語：</div>
+                        <p class="whitespace-pre-wrap">${sub.teacherComment}</p>
+                    </div>` : '<p class="text-xs text-amber-600"><i class="fa-solid fa-clock"></i> 等待老師批改評語中...</p>'}
+                </div>
+            `).join('');
+        }
+
+        // ======= 教師端：國文作答批改區 =======
+        function loadQuizSubmissions() {
+            quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
+            const container = document.getElementById('teacher-quiz-submissions');
+            const visibleSubs = quizSubmissions.filter(s => s.studentClass === currentUser.homeroom);
+
+            if (visibleSubs.length === 0) {
+                container.innerHTML = '<div class="bg-white p-8 text-center text-slate-400 rounded-2xl border">您負責的班級目前沒有學生繳交國文測驗。</div>';
+                return;
+            }
+
+            container.innerHTML = visibleSubs.map(sub => `
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-bold text-slate-800"><i class="fa-solid fa-user text-rose-500 mr-1"></i>${sub.studentId} ${sub.studentName} (${sub.studentClass}班)</p>
+                            <p class="text-xs text-slate-500">繳交時間：${sub.date}</p>
+                        </div>
+                        <span class="font-bold text-lg text-rose-600 bg-rose-50 px-3 py-1 rounded-xl">${sub.score} 分</span>
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-xl text-xs space-y-1">
+                        <p class="font-bold text-slate-700 mb-1">答題詳細狀況：</p>
+                        ${sub.details.map((d, i) => `
+                            <div class="flex justify-between items-center border-b pb-1">
+                                <span class="truncate max-w-[70%]">Q${i+1}: ${d.question}</span>
+                                <span class="font-bold ${d.isCorrect ? 'text-teal-600' : 'text-rose-500'}">${d.isCorrect ? '答對' : '答錯'}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="space-y-2 border-t pt-3">
+                        <textarea id="quiz-comment-${sub.id}" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-rose-400 focus:outline-none text-sm" rows="2" placeholder="寫下對 ${sub.studentName} 同學的國文指導或評語...">${sub.teacherComment || ''}</textarea>
+                        <div class="flex justify-end">
+                            <button onclick="submitQuizComment(${sub.id}, this)" class="bg-rose-500 text-white px-4 py-1.5 rounded-lg text-sm font-bold shadow hover:bg-rose-600">送出評語批改</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function submitQuizComment(subId, btnElement) {
+            const comment = document.getElementById(`quiz-comment-${subId}`).value;
+            if (!comment.trim()) { alert('請填寫評語內容！'); return; }
+
+            const target = quizSubmissions.find(s => s.id === subId);
+            if (target) {
+                target.teacherComment = comment;
+                localStorage.setItem('local_quiz_submissions', JSON.stringify(quizSubmissions));
+                alert('國文測驗批改評語已送出！');
+                loadQuizSubmissions();
+            }
+        }
+
+        // ======= 其他輔助工具 =======
         function loadRandomMusic() {
             const randomIndex = Math.floor(Math.random() * musicList.length);
             currentMusic = musicList[randomIndex];
@@ -506,35 +823,30 @@
         function openMusicModal() {
             if (!currentMusic) loadRandomMusic();
             document.getElementById('modal-music-title').innerText = currentMusic.title;
-            // 採用支援穩定嵌入的 youtube embed 網址
             document.getElementById('modal-youtube-iframe').src = `https://www.youtube.com/embed/${currentMusic.id}?autoplay=1`;
             document.getElementById('music-modal').classList.remove('hidden');
         }
 
         function closeMusicModal() {
             document.getElementById('music-modal').classList.add('hidden');
-            // 關閉時清空 iframe 來源以停止音樂播放
             document.getElementById('modal-youtube-iframe').src = "";
         }
 
-        // ======= 文學隨筆隨機選取 =======
         function fetchDailyQuote() {
             const randomIndex = Math.floor(Math.random() * awardWinningQuotes.length);
             const item = awardWinningQuotes[randomIndex];
-
             document.getElementById('quote-content').innerText = `「${item.quote}」`;
             document.getElementById('quote-author').innerText = `— ${item.author}`;
             document.getElementById('quote-source').href = item.source;
 
             const advices = [
-                "單機分析：本週是靈感充沛期！聽著推薦的音樂寫日記，能幫助你記錄更有深度的感受喔。",
+                "單機分析：本週國文科表現穩定，多閱讀經典散文能有效提升寫作與鑑賞能力喔！",
                 "單機分析：近期期中考壓力浮現，記得安排適當休息，大腦休息能有效提升專注力！",
                 "單機分析：給自己三分鐘深呼吸，把煩惱寫下來，心裡會輕鬆許多喔。"
             ];
             document.getElementById('big-data-advice').innerText = advices[Math.floor(Math.random() * advices.length)];
         }
 
-        // ======= 學生端日記邏輯 =======
         let selectedMood = '平靜';
         function selectMood(mood) {
             selectedMood = mood;
@@ -560,7 +872,6 @@
             
             diaries.unshift(newDiary); 
             saveDiariesToLocal();
-
             input.value = '';
             alert('日記已成功儲存到本機！');
             renderStudentView();
@@ -592,10 +903,8 @@
             `).join('');
         }
 
-        // ======= 教師端批改邏輯 =======
         function renderTeacherView() {
             const inbox = document.getElementById('teacher-inbox');
-            
             let visibleDiaries = diaries.filter(d => d.studentClass === currentUser.homeroom);
             let statusText = `您帶班的 [ ${currentUser.homeroom} 班 ] `;
 
