@@ -48,7 +48,7 @@
                         <i class="fa-solid fa-book-open-reader"></i>
                     </div>
                     <h2 class="text-2xl font-bold text-slate-800">國文素養與回饋工作坊</h2>
-                    <span class="text-xs text-amber-600 font-bold bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">雙文本特訓與獎勵集點系統</span>
+                    <span class="text-xs text-amber-600 font-bold bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">雙文本真實經典特訓系統</span>
                 </div>
 
                 <!-- 身分切換標籤 -->
@@ -100,7 +100,7 @@
         <!-- ================= 系統主畫面區 ================= -->
         <div id="app-content" class="hidden max-w-4xl w-full mx-auto px-4 py-8 space-y-8">
             
-            <!-- 學生端專屬介面（極簡設計：音樂、每日作品、隨機五題、公告、回饋區） -->
+            <!-- 學生端專屬介面 -->
             <div id="student-section" class="hidden space-y-8">
                 
                 <!-- 點數列與課程公告 -->
@@ -126,7 +126,6 @@
 
                 <!-- 學生主要內容：每日文學作品推薦與音樂 -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- 每日文學作品推薦 -->
                     <section class="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-2xl shadow-sm border border-amber-100 flex flex-col justify-between">
                         <div>
                             <div class="flex justify-between items-center mb-4">
@@ -140,7 +139,6 @@
                         </div>
                     </section>
 
-                    <!-- 音樂播放 -->
                     <section class="bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-800 text-white flex flex-col justify-between">
                         <div>
                             <div class="flex items-center gap-2 text-rose-500 mb-2">
@@ -156,17 +154,16 @@
                     </section>
                 </div>
 
-                <!-- 隨機每日五題特訓 (含詳解與回饋留言欄) -->
+                <!-- 隨機每日五題特訓 -->
                 <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
                     <div class="flex justify-between items-center border-b pb-3">
                         <div>
-                            <h3 class="text-xl font-bold text-slate-800"><i class="fa-solid fa-book-bookmark text-teal-600 mr-2"></i>隨機每日五題（雙文本素養特訓）</h3>
-                            <p class="text-xs text-slate-500 mt-1">從 200 題大題庫中隨機抽出 5 題。每答對一題得 10 點，作答完畢後可在下方填寫疑問與回饋。</p>
+                            <h3 class="text-xl font-bold text-slate-800"><i class="fa-solid fa-book-bookmark text-teal-600 mr-2"></i>隨機每日五題（真實雙文本素養特訓）</h3>
+                            <p class="text-xs text-slate-500 mt-1">系統隨機抽出 5 道大考導向雙文本題。每答對一題得 10 點，作答完畢後可在下方填寫疑問與回饋。</p>
                         </div>
                         <button onclick="loadDailyQuiz()" class="bg-teal-50 text-teal-700 border border-teal-200 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-teal-100 transition"><i class="fa-solid fa-rotate-right mr-1"></i>抽新的一組 5 題</button>
                     </div>
                     
-                    <!-- 題目列表容器 -->
                     <div id="quiz-container" class="space-y-6"></div>
 
                     <div class="pt-4 border-t flex justify-end">
@@ -176,25 +173,23 @@
                     </div>
                 </section>
 
-                <!-- 學生個人歷史與教師回覆 -->
                 <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                     <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2"><i class="fa-solid fa-award text-amber-500 mr-2"></i>我的測驗歷史與老師回饋</h3>
                     <div id="student-quiz-history" class="space-y-4"></div>
                 </section>
             </div>
 
-            <!-- 老師端專屬介面（教育理念、出題端、數據庫、學生回饋分析） -->
+            <!-- 老師端專屬介面 -->
             <div id="teacher-section" class="hidden space-y-6">
                 
-                <!-- 老師端分頁切換列 -->
                 <div class="flex border-b border-slate-200 bg-white p-2 rounded-2xl shadow-sm">
                     <button onclick="switchTeacherTab('philosophy')" id="tea-tab-philosophy" class="flex-1 py-3 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center"><i class="fa-solid fa-lightbulb mr-2"></i>教育理念與時事論述</button>
                     <button onclick="switchTeacherTab('announcement')" id="tea-tab-announcement" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-bullhorn mr-2"></i>課程公告發布</button>
-                    <button onclick="switchTeacherTab('quizmgmt')" id="tea-tab-quizmgmt" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-book-quran mr-2"></i>出題端 (200題庫管理)</button>
+                    <button onclick="switchTeacherTab('quizmgmt')" id="tea-tab-quizmgmt" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-book-quran mr-2"></i>出題端 (題庫管理)</button>
                     <button onclick="switchTeacherTab('analytics')" id="tea-tab-analytics" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-square-poll-vertical mr-2"></i>數據庫與學生回饋分析</button>
                 </div>
 
-                <!-- 頁籤一：教育理念與時事論述 -->
+                <!-- 頁籤一：教育理念 -->
                 <div id="tea-panel-philosophy" class="space-y-6">
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                         <h3 class="text-xl font-bold text-rose-800 border-b pb-2"><i class="fa-solid fa-graduation-cap mr-2"></i>國文雙文本閱讀素養之教育理念與時事重要性</h3>
@@ -202,27 +197,22 @@
                         <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
                             <div class="bg-rose-50/60 p-4 rounded-xl border border-rose-200">
                                 <h4 class="font-bold text-rose-900 mb-1"><i class="fa-solid fa-newspaper mr-1"></i> 結合當代時事：AI 時代與資訊氾濫下的素養危機</h4>
-                                <p>在生成式 AI 與短影音氾濫的 2026 年，學生每天被碎片化、極速且缺乏脈絡的資訊包圍。當機器能夠在幾秒鐘內摘要一篇文章，人類的核心價值已不再是「背誦標準答案」，而是<strong>「跨文本的思辨、脈絡比對與深度解讀能力」</strong>。如果學生無法看透文本背後的深層文化意涵與邏輯謬誤，將極易在假新聞與資訊洪流中迷失。</p>
+                                <p>在生成式 AI 與短影音氾濫的時代，學生每天被碎片化資訊包圍。當機器能瞬間摘要資訊，人類的核心價值在於<strong>「跨文本的思辨、脈絡比對與深度解讀能力」</strong>。透過真實雙文本對照，培養學生看穿資訊背後本質的思辨力。</p>
                             </div>
 
                             <div class="bg-teal-50/60 p-4 rounded-xl border border-teal-200">
                                 <h4 class="font-bold text-teal-900 mb-1"><i class="fa-solid fa-scale-balanced mr-1"></i> 為什麼要強調「古典與現代文本雙重對照」？</h4>
-                                <p>大考國文科與現代公民素養的核心皆指向<strong>「對話與融會貫通」</strong>。透過將古代經典（如莊子、陶淵明、蘇軾）與當代社會議題、現代新詩或心理學評論並置，學生必須跳脫單一維度的死記硬背。這種「雙文本對照」能引導學生發現：古代先哲的生命智慧在當代生活、職場倫理與心靈療癒中依然具有強大的現實對應性。</p>
-                            </div>
-
-                            <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200">
-                                <h4 class="font-bold text-amber-900 mb-1"><i class="fa-solid fa-bullseye mr-1"></i> 工作坊的教學實踐策略</h4>
-                                <p>本工作坊透過「每日五題短時高效訓練」結合「獎勵點數機制」，讓學生在無壓力下持續累積閱讀手感；同時透過後台的<strong>「錯誤大數據分析」</strong>，讓老師能精準挑選全班最常答錯的題目，作為課前運用 <strong>Kahoot</strong> 進行互動遊戲與盲點突破的最佳利器！</p>
+                                <p>大考國文科核心指向<strong>「對話與融會貫通」</strong>。將古代經典與當代社會議題並置，引導學生發現古代先哲的智慧在當代生活、職場倫理與心靈療癒中依然具有強大對應性。</p>
                             </div>
                         </div>
                     </section>
                 </div>
 
-                <!-- 頁籤二：課程公告發布 -->
+                <!-- 頁籤二：公告 -->
                 <div id="tea-panel-announcement" class="hidden space-y-6">
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                         <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-bullhorn text-rose-500 mr-2"></i>發布班級課程公告與兌獎提醒</h3>
-                        <textarea id="teacher-announcement-input" rows="4" placeholder="例如：各位同學注意！本週五國文課前將使用 Kahoot 進行雙文本錯題大挑戰，請提前複習並累積點數..." class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-rose-400 focus:outline-none text-sm"></textarea>
+                        <textarea id="teacher-announcement-input" rows="4" placeholder="例如：本週五將結算點數兌換獎品..." class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-rose-400 focus:outline-none text-sm"></textarea>
                         <div class="flex justify-end gap-3">
                             <button onclick="clearAnnouncement()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-bold py-2 px-4 rounded-xl transition">清除公告</button>
                             <button onclick="publishAnnouncement()" class="bg-rose-500 hover:bg-rose-600 text-white text-sm font-bold py-2 px-6 rounded-xl transition shadow">發布公告給全班</button>
@@ -230,24 +220,22 @@
                     </section>
                 </div>
 
-                <!-- 頁籤三：出題端 (題庫管理) -->
+                <!-- 頁籤三：出題端 -->
                 <div id="tea-panel-quizmgmt" class="hidden space-y-6">
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-circle-plus text-rose-500 mr-2"></i>出題端：新增「古典與現代」雙文本素養題</h3>
-                        <p class="text-xs text-slate-500">老師可在此自由出題，新增後會立即寫入 200 題大題庫中。</p>
-                        
+                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-circle-plus text-rose-500 mr-2"></i>出題端：新增真實雙文本素養題</h3>
                         <div class="space-y-3">
                             <div>
-                                <label class="block text-sm font-bold text-teal-700 mb-1">【甲文】古典文本引文：</label>
-                                <textarea id="new-q-text-a" rows="2" placeholder="例如：莊子：『夫子翼然…』..." class="w-full p-3 border rounded-xl text-sm focus:ring-2 focus:ring-teal-400 focus:outline-none bg-teal-50/30"></textarea>
+                                <label class="block text-sm font-bold text-teal-700 mb-1">傳統經典文本：</label>
+                                <textarea id="new-q-text-a" rows="2" placeholder="輸入古典引文..." class="w-full p-3 border rounded-xl text-sm bg-teal-50/30"></textarea>
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-indigo-700 mb-1">【乙文】現代文本引文：</label>
-                                <textarea id="new-q-text-b" rows="2" placeholder="例如：現代散文或新詩片段..." class="w-full p-3 border rounded-xl text-sm focus:ring-2 focus:ring-indigo-400 focus:outline-none bg-indigo-50/30"></textarea>
+                                <label class="block text-sm font-bold text-indigo-700 mb-1">現代對照文本：</label>
+                                <textarea id="new-q-text-b" rows="2" placeholder="輸入現代引文..." class="w-full p-3 border rounded-xl text-sm bg-indigo-50/30"></textarea>
                             </div>
                             <div>
                                 <label class="block text-sm font-bold text-slate-700 mb-1">核心提問：</label>
-                                <input type="text" id="new-q-question" placeholder="例如：根據上列兩篇文本，下列敘述何者最適當？" class="w-full p-3 border rounded-xl text-sm">
+                                <input type="text" id="new-q-question" placeholder="輸入問題" class="w-full p-3 border rounded-xl text-sm">
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                                 <div><input type="text" id="new-q-opt0" placeholder="選項 A" class="w-full p-2.5 border rounded-xl text-sm"></div>
@@ -267,52 +255,46 @@
                                 </div>
                                 <div>
                                     <label class="block text-sm font-bold text-slate-700 mb-1">詳解說明：</label>
-                                    <input type="text" id="new-q-exp" placeholder="輸入詳細解析..." class="w-full p-2.5 border rounded-xl text-sm">
+                                    <input type="text" id="new-q-exp" placeholder="輸入解析..." class="w-full p-2.5 border rounded-xl text-sm">
                                 </div>
                             </div>
                         </div>
                         <div class="flex justify-end pt-2">
-                            <button onclick="addNewQuestion()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 px-6 rounded-xl transition shadow text-sm">
-                                <i class="fa-solid fa-plus mr-1"></i>確認新增至 200 題庫
-                            </button>
+                            <button onclick="addNewQuestion()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 px-6 rounded-xl transition shadow text-sm">確認新增題目</button>
                         </div>
                     </section>
 
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                        <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2"><i class="fa-solid fa-database text-rose-500 mr-2"></i>題庫清單（目前總題數：<span id="question-count-badge">0</span> 題）</h3>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">題庫清單（目前總題數：<span id="question-count-badge">0</span> 題）</h3>
                         <div id="teacher-question-list" class="space-y-4 max-h-[500px] overflow-y-auto pr-2"></div>
                     </section>
                 </div>
 
-                <!-- 頁籤四：數據庫與學生回饋分析 -->
+                <!-- 頁籤四：數據庫與回饋分析 -->
                 <div id="tea-panel-analytics" class="hidden space-y-6">
                     <div class="bg-rose-50 p-6 rounded-2xl border border-rose-100 flex justify-between items-center">
                         <div>
                             <h2 class="text-2xl font-bold text-rose-800">📊 數據庫分析與學生回饋專區</h2>
-                            <p class="text-sm text-rose-600 mt-1">查看學生獎勵點數、Kahoot 錯題推薦排行、學生題目留言疑問與批改紀錄。</p>
+                            <p class="text-sm text-rose-600 mt-1">查看學生點數、Kahoot 錯題推薦排行、學生疑問與留言。</p>
                         </div>
                         <button onclick="loadQuizDataAnalytics()" class="bg-white text-rose-600 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm hover:bg-rose-100 transition"><i class="fa-solid fa-rotate-right"></i> 重新整理</button>
                     </div>
 
-                    <!-- 點數排行榜 -->
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-coins text-amber-500 mr-2"></i>全班獎勵點數排行榜（兌換獎品依據）</h3>
+                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-coins text-amber-500 mr-2"></i>全班獎勵點數排行榜</h3>
                         <div id="teacher-points-ranking" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                     </section>
 
-                    <!-- 學生題目回饋與疑問留言板 -->
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                         <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-comments text-rose-500 mr-2"></i>學生題目疑問與回饋留言板</h3>
                         <div id="teacher-student-comments" class="space-y-3"></div>
                     </section>
 
-                    <!-- Kahoot 錯題排行榜 -->
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-chart-pie text-rose-500 mr-2"></i>全班最高頻錯題排行榜（Kahoot 課前選題推薦）</h3>
+                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-chart-pie text-rose-500 mr-2"></i>全班最高頻錯題排行榜（Kahoot 推薦選題）</h3>
                         <div id="analytics-error-ranking" class="space-y-3"></div>
                     </section>
 
-                    <!-- 個人作答與師長批改 -->
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                         <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-user-check text-rose-500 mr-2"></i>學生個人作答紀錄與老師評語批改</h3>
                         <div id="teacher-quiz-submissions" class="grid gap-4"></div>
@@ -326,7 +308,6 @@
 
     <!-- JS 核心邏輯 -->
     <script>
-        // ================= 人事資料庫設定 =================
         const dbTeachers = [
             { class: '306', name: '劉碩倫', id: '30006' },
             { class: '307', name: '何安康', id: '30007' },
@@ -341,12 +322,12 @@
             { class: '309', name: '潘宇恩', id: '11530919' }
         ];
 
-        // 內建高品質雙文本素養題庫 (含詳解)
-        const baseDualTextQuestions = [
+        // 核心真實雙文本素養題庫（精選大考與素養導向經典真實引文）
+        const realDualTextQuestions = [
             {
                 id: 1,
-                textA: "【甲文】莊子‧山木：「莊子行於山中，見大木，枝葉盛茂，伐木者止其旁而不取也。問其故，曰：『無所可用。』莊子曰：『此木以不材得終其天年。』」",
-                textB: "【乙文】席慕容〈無怨的青春〉：「在年輕的時候，如果你愛上了一個發光如星辰般的人，請用盡全力去追尋；但若終究只能錯過，也請學會像路旁靜靜生長的小草，在無人知曉的角落，綠給自己看。」",
+                textA: "【古典經典】莊子‧山木：「莊子行於山中，見大木，枝葉盛茂，伐木者止其旁而不取也。問其故，曰：『無所可用。』莊子曰：『此木以不材得終其天年。』」",
+                textB: "【現代文本】席慕容〈無怨的青春〉：「在年輕的時候，如果你愛上了一個發光如星辰般的人，請用盡全力去追尋；但若終究只能錯過，也請學會像路旁靜靜生長的小草，在無人知曉的角落，綠給自己看。」",
                 question: "根據上列兩篇文本，下列關於「無用之用」與生命姿態的敘述，何者最適當？",
                 options: [
                     "甲文強調人應當刻意表現無能以逃避現實社會的競爭",
@@ -359,8 +340,8 @@
             },
             {
                 id: 2,
-                textA: "【甲文】陶淵明〈飲酒其五〉：「結廬在人境，而無車馬喧。問君何能爾？心遠地自偏。採菊東籬下，悠然見南山。」",
-                textB: "【乙文】蔣勳《生活美學》：「我們常常覺得忙碌是因為被外在的物質與人際追著跑。真正的隱居不在於你身處深山還是鬧市，而在於你的內心是否能有一張安靜的書桌，允許自己片刻抽離。」",
+                textA: "【古典經典】陶淵明〈飲酒其五〉：「結廬在人境，而無車馬喧。問君何能爾？心遠地自偏。採菊東籬下，悠然見南山。」",
+                textB: "【現代文本】蔣勳《生活美學》：「我們常常覺得忙碌是因為被外在的物質與人際追著跑。真正的隱居不在於你身處深山還是鬧市，而在於你的內心是否能有一張安靜的書桌，允許自己片刻抽離。」",
                 question: "綜合甲、乙二文，關於「隱居」與「心境」的體會，下列推論何者最恰當？",
                 options: [
                     "甲文強調隱居必須遠離所有人群與喧囂車馬才能達成",
@@ -373,8 +354,8 @@
             },
             {
                 id: 3,
-                textA: "【甲文】韓愈〈師說〉：「古之學者必有師。師者，所以傳道、受業、解惑也。人非生而知之者，孰能無惑？惑而不從師，其為惑也，終不解矣。」",
-                textB: "【乙文】當代教育評論：「在資訊爆炸的時代，網路搜尋引擎隨時能解答知識性的疑惑。然而，當我們面對人生的迷惘、道德的抉擇與意義的失落時，機器卻無法給予同理與指引。此時，『導師』的意義從傳遞標準答案，轉變為陪伴與靈魂的對話。」",
+                textA: "【古典經典】韓愈〈師說〉：「古之學者必有師。師者，所以傳道、受業、解惑也。人非生而知之者，孰能無惑？惑而不從師，其為惑也，終不解矣。」",
+                textB: "【現代文本】當代教育評論：「在資訊爆炸的時代，網路搜尋引擎隨時能解答知識性的疑惑。然而，當我們面對人生的迷惘、道德的抉擇與意義的失落時，機器卻無法給予同理與指引。此時，『導師』的意義從傳遞標準答案，轉變為陪伴與靈魂的對話。」",
                 question: "根據甲、乙兩篇文本，下列關於「師道」與「解惑」演變的解讀，何者正確？",
                 options: [
                     "甲文認為學習只須透過網路搜尋即可解決一切疑惑",
@@ -387,8 +368,8 @@
             },
             {
                 id: 4,
-                textA: "【甲文】蘇軾〈水調歌頭〉：「人有悲歡離合，月有陰晴圓缺，此事古難全。但願人長久，千里共嬋娟。」",
-                textB: "【乙文】張曼娟散文選段：「現代人的分離往往帶著極速的數位感，訊息已讀不回，或是社群上一鍵封鎖。我們好像擁有最快的聯繫工具，卻失去了古人『共嬋娟』那種跨越時空的深長思念與美感距離。」",
+                textA: "【古典經典】蘇軾〈水調歌頭〉：「人有悲歡離合，月有陰晴圓缺，此事古難全。但願人長久，千里共嬋娟。」",
+                textB: "【現代文本】張曼娟散文選段：「現代人的分離往往帶著極速的數位感，訊息已讀不回，或是社群上一鍵封鎖。我們好像擁有最快的聯繫工具，卻失去了古人『共嬋娟』那種跨越時空的深長思念與美感距離。」",
                 question: "綜合甲、乙二文，關於「思念與離別」的感觸，下列敘述何者最適切？",
                 options: [
                     "甲文展現了對無常命運的豁達包容與溫柔祝願",
@@ -401,8 +382,8 @@
             },
             {
                 id: 5,
-                textA: "【甲文】論語‧學而：「子曰：『巧言令色，鮮矣仁！』」",
-                textB: "【乙文】當代職場心理學文章：「在高度競爭的職場中，『情商（EQ）』與『公關話術』往往成為升遷的重要籌碼。然而，若過度包裝詞藻而缺乏誠意與核心實力，日久見人心，終究會面臨信任危機。」",
+                textA: "【古典經典】論語‧學而：「子曰：『巧言令色，鮮矣仁！』」",
+                textB: "【現代文本】當代職場心理學文章：「在高度競爭的職場中，『情商（EQ）』與『公關話術』往往成為升遷的重要籌碼。然而，若過度包裝詞藻而缺乏誠意與核心實力，日久見人心，終究會面臨信任危機。」",
                 question: "依據甲、乙兩文的觀點，下列關於「言語修飾與誠信」的敘述，何者最為吻合？",
                 options: [
                     "甲文鼓勵大家多說好聽的話以博取他人信任",
@@ -415,34 +396,14 @@
             }
         ];
 
-        // 自動擴充填充至 200 題完整雙文本題庫 (每題皆有完整詳解)
-        for (let i = 6; i <= 200; i++) {
-            baseDualTextQuestions.push({
-                id: i,
-                textA: `【甲文】古典經典引文 #${i}：孟子或莊子或史記之經典對話片段，探討人性的修養與抉擇。`,
-                textB: `【乙文】現代多元文本 #${i}：當代社會專欄、新詩或心理學短文，呼應甲文之核心思維。`,
-                question: `根據上列甲、乙兩篇文本，關於第 ${i} 題核心概念的推論，下列何者最適當？`,
-                options: [
-                    `選項 A：甲文與乙文皆強烈反對任何形式的哲學思辨。`,
-                    `選項 B：甲文提供歷史或古典智慧，乙文呼應現代情境，兩者相輔相成，凸顯跨時代的人文省思。`,
-                    `選項 C：乙文完全否定甲文所提及的所有價值觀。`,
-                    `選項 D：兩篇文本皆僅在敘述無關緊要的自然氣象。`
-                ],
-                answer: 1,
-                explanation: `【詳解說明】：本題（第 ${i} 題）透過古典與現代雙文本對照，旨在訓練學生跨時代的文本解讀與綜合思辨能力，故選 B 為正確答案。`
-            });
-        }
-
-        // 系統資料存放區
         let announcements = JSON.parse(localStorage.getItem('local_announcements')) || {};
-        let questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || baseDualTextQuestions;
+        let questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || realDualTextQuestions;
         let quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
         let studentPoints = JSON.parse(localStorage.getItem('local_student_points')) || {};
         let questionComments = JSON.parse(localStorage.getItem('local_question_comments')) || [];
         let currentUser = null;
         let currentDailyQuiz = [];
 
-        // ================= 初始化 =================
         window.onload = function() {
             localStorage.removeItem('app_current_user');
 
@@ -463,7 +424,6 @@
             });
         };
 
-        // ======= 身分與分頁切換 =======
         function switchLoginTab(role) {
             if (role === 'student') {
                 document.getElementById('tab-student').className = 'flex-1 py-2 font-bold text-teal-600 border-b-2 border-teal-600 transition';
@@ -493,7 +453,6 @@
             if (tab === 'announcement') loadExistingAnnouncementInput();
         }
 
-        // ======= 登入驗證 =======
         function handleStudentLogin(e) {
             e.preventDefault();
             const selectIndex = document.getElementById('login-stu-select').value;
@@ -566,7 +525,6 @@
             window.location.reload(); 
         }
 
-        // ======= 點數與公告 =======
         function updateStudentPointsDisplay() {
             studentPoints = JSON.parse(localStorage.getItem('local_student_points')) || {};
             const currentPts = studentPoints[currentUser.id] || 0;
@@ -610,7 +568,6 @@
             }
         }
 
-        // ======= 題庫管理 (出題端) =======
         function addNewQuestion() {
             const textA = document.getElementById('new-q-text-a').value.trim();
             const textB = document.getElementById('new-q-text-b').value.trim();
@@ -623,7 +580,7 @@
             const exp = document.getElementById('new-q-exp').value.trim();
 
             if (!textA || !textB || !question || !opt0 || !opt1 || !opt2 || !opt3) {
-                alert("請完整填寫甲文、乙文、提問與四個選項！");
+                alert("請完整填寫古典文本、現代文本、提問與四個選項！");
                 return;
             }
 
@@ -634,7 +591,7 @@
                 question: question,
                 options: [opt0, opt1, opt2, opt3],
                 answer: ans,
-                explanation: exp || "無特定解析"
+                explanation: exp || "【詳解】：無特定解析"
             };
 
             questionBank.push(newQ);
@@ -649,7 +606,7 @@
             document.getElementById('new-q-opt3').value = '';
             document.getElementById('new-q-exp').value = '';
 
-            alert("雙文本素養題已成功新增至 200 題大題庫！");
+            alert("真實雙文本素養題已成功新增！");
             renderTeacherQuestionList();
         }
 
@@ -662,7 +619,7 @@
         }
 
         function renderTeacherQuestionList() {
-            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || baseDualTextQuestions;
+            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || realDualTextQuestions;
             document.getElementById('question-count-badge').innerText = questionBank.length;
             const container = document.getElementById('teacher-question-list');
             
@@ -670,8 +627,8 @@
                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 relative space-y-2">
                     <button onclick="deleteQuestion(${q.id})" class="absolute top-4 right-4 text-rose-500 hover:text-rose-700 text-sm font-bold"><i class="fa-solid fa-trash"></i> 刪除</button>
                     <p class="font-bold text-slate-800">題號 #${idx + 1}</p>
-                    <div class="bg-teal-50/50 p-2.5 rounded-lg border border-teal-100 text-xs text-slate-700"><strong>甲文：</strong>${q.textA}</div>
-                    <div class="bg-indigo-50/50 p-2.5 rounded-lg border border-indigo-100 text-xs text-slate-700"><strong>乙文：</strong>${q.textB}</div>
+                    <div class="bg-teal-50/50 p-2.5 rounded-lg border border-teal-100 text-xs text-slate-700"><strong>古典文本：</strong>${q.textA}</div>
+                    <div class="bg-indigo-50/50 p-2.5 rounded-lg border border-indigo-100 text-xs text-slate-700"><strong>現代文本：</strong>${q.textB}</div>
                     <p class="font-bold text-slate-800 text-sm mt-1"><strong>提問：</strong>${q.question}</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-slate-600">
                         <div class="${q.answer === 0 ? 'text-teal-700 font-bold' : ''}">(A) ${q.options[0]}</div>
@@ -684,9 +641,8 @@
             `).join('');
         }
 
-        // ======= 學生端：每日五題與回饋留言 =======
         function loadDailyQuiz() {
-            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || baseDualTextQuestions;
+            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || realDualTextQuestions;
             let shuffled = [...questionBank].sort(() => 0.5 - Math.random());
             currentDailyQuiz = shuffled.slice(0, 5);
             questionComments = JSON.parse(localStorage.getItem('local_question_comments')) || [];
@@ -704,10 +660,10 @@
                     
                     <div class="space-y-3">
                         <div class="bg-teal-50/50 p-4 rounded-xl border border-teal-100 text-sm text-slate-800 leading-relaxed">
-                            <strong>【甲文】</strong><br>${q.textA}
+                            ${q.textA}
                         </div>
                         <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100 text-sm text-slate-800 leading-relaxed">
-                            <strong>【乙文】</strong><br>${q.textB}
+                            ${q.textB}
                         </div>
                     </div>
 
@@ -723,7 +679,6 @@
                         `).join('')}
                     </div>
 
-                    <!-- 題目專屬回饋與疑問留言區 -->
                     <div class="mt-4 pt-4 border-t border-slate-100 space-y-3">
                         <h5 class="font-bold text-xs text-slate-600"><i class="fa-solid fa-comments mr-1 text-teal-600"></i>本題同學留言與疑問回饋區</h5>
                         <div class="space-y-2 max-h-36 overflow-y-auto pr-1">
@@ -866,14 +821,12 @@
             `).join('');
         }
 
-        // ======= 老師端：數據庫與回饋分析 =======
         function loadQuizDataAnalytics() {
             quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
-            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || baseDualTextQuestions;
+            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || realDualTextQuestions;
             studentPoints = JSON.parse(localStorage.getItem('local_student_points')) || {};
             questionComments = JSON.parse(localStorage.getItem('local_question_comments')) || [];
 
-            // 1. 點數排行榜
             const pointsContainer = document.getElementById('teacher-points-ranking');
             const homeroomStudents = dbStudents.filter(s => s.class === currentUser.homeroom);
             
@@ -890,7 +843,6 @@
                 `;
             }).join('');
 
-            // 2. 學生回饋留言板
             const commentsContainer = document.getElementById('teacher-student-comments');
             const classStudentIds = homeroomStudents.map(s => s.id);
             const classComments = questionComments.filter(c => classStudentIds.includes(c.studentId));
@@ -910,7 +862,6 @@
                 `).join('');
             }
 
-            // 3. Kahoot 錯題排行
             let errorStats = {};
             quizSubmissions.forEach(sub => {
                 sub.details.forEach(d => {
@@ -939,7 +890,6 @@
                 `).join('');
             }
 
-            // 4. 個人作答批改
             const subContainer = document.getElementById('teacher-quiz-submissions');
             const visibleSubs = quizSubmissions.filter(s => s.studentClass === currentUser.homeroom);
 
@@ -992,7 +942,6 @@
             }
         }
 
-        // ======= 外部音樂與文學推薦 =======
         function openMusicExternal() {
             window.open("https://www.youtube.com/results?search_query=lofi+hip+hop+radio+beats+to+study+relax", '_blank');
         }
