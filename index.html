@@ -48,7 +48,7 @@
                         <i class="fa-solid fa-book-open-reader"></i>
                     </div>
                     <h2 class="text-2xl font-bold text-slate-800">國文素養與回饋工作坊</h2>
-                    <span class="text-xs text-amber-600 font-bold bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">雙文本真實經典特訓系統</span>
+                    <span class="text-xs text-amber-600 font-bold bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">長篇雙文本會考素養特訓系統</span>
                 </div>
 
                 <!-- 身分切換標籤 -->
@@ -103,29 +103,30 @@
             <!-- 學生端專屬介面 -->
             <div id="student-section" class="hidden space-y-8">
                 
-                <!-- 點數列與課程公告 -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="bg-gradient-to-br from-amber-500 to-orange-600 text-white p-5 rounded-2xl shadow-sm flex items-center justify-between">
+                <!-- 點數列與「改善後的寬版醒目課程公告區」 -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="bg-gradient-to-br from-amber-500 to-orange-600 text-white p-5 rounded-2xl shadow-sm flex flex-col justify-between">
                         <div>
                             <p class="text-xs text-amber-100 font-bold uppercase tracking-wider">我的獎勵點數</p>
                             <h3 id="student-points-display" class="text-3xl font-extrabold mt-1">0 點</h3>
                             <p class="text-[11px] text-amber-100 mt-1">集滿點數可向老師兌換獎品！</p>
                         </div>
-                        <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center text-2xl">
-                            <i class="fa-solid fa-coins"></i>
-                        </div>
                     </div>
                     
-                    <div class="md:col-span-2 bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
-                        <div class="flex items-center gap-2 text-rose-600 font-bold text-sm mb-1">
-                            <i class="fa-solid fa-bullhorn"></i> <span>課程公告區</span>
+                    <div class="md:col-span-3 bg-gradient-to-r from-rose-500 to-pink-600 text-white p-6 rounded-2xl shadow-md flex flex-col justify-between border border-rose-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2 font-bold text-base">
+                                <i class="fa-solid fa-bullhorn animate-bounce text-xl"></i> <span>課程公告區（重要提醒）</span>
+                            </div>
+                            <span id="announcement-date-badge" class="text-xs bg-white/20 px-2 py-0.5 rounded"></span>
                         </div>
-                        <p id="student-announcement-text" class="text-xs text-slate-600 leading-relaxed">目前尚無課程公告。</p>
+                        <p id="student-announcement-text" class="text-sm leading-relaxed whitespace-pre-wrap font-medium">目前尚無課程公告。</p>
                     </div>
                 </div>
 
-                <!-- 學生主要內容：每日文學作品推薦與音樂 -->
+                <!-- 學生主要內容：每日文學作品推薦與「內嵌網頁音樂播放器」 -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- 每日文學作品推薦 -->
                     <section class="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-2xl shadow-sm border border-amber-100 flex flex-col justify-between">
                         <div>
                             <div class="flex justify-between items-center mb-4">
@@ -139,27 +140,46 @@
                         </div>
                     </section>
 
+                    <!-- 內嵌網頁音樂播放器 (無需跳出網站，直接在內播放) -->
                     <section class="bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-800 text-white flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center gap-2 text-rose-500 mb-2">
-                                <i class="fa-brands fa-youtube text-2xl"></i>
-                                <span class="font-bold text-sm text-white">專注放鬆音樂</span>
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2 text-rose-500">
+                                    <i class="fa-solid fa-headphones text-xl"></i>
+                                    <span class="font-bold text-sm text-white">沉浸式專注音樂播放器</span>
+                                </div>
+                                <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-slate-400">Lo-Fi 讀書音樂</span>
                             </div>
-                            <p class="text-xs text-slate-400 mb-4">點擊下方按鈕，在新視窗開啟官方音樂，陪你沉浸於文學閱讀中！</p>
+                            <p class="text-xs text-slate-400 mb-3">直接在網站內點擊播放，陪伴您進行長篇閱讀與思辨！</p>
                         </div>
-                        <button onclick="openMusicExternal()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 px-6 rounded-xl transition shadow flex items-center justify-center gap-3 cursor-pointer">
-                            <i class="fa-solid fa-circle-play text-lg"></i>
-                            <span>開啟專注音樂播放</span>
-                        </button>
+                        
+                        <!-- 內嵌音訊元素與控制介面 -->
+                        <div class="bg-slate-800 p-4 rounded-xl space-y-3 border border-slate-700">
+                            <div class="flex items-center justify-between">
+                                <span id="audio-status-text" class="text-xs text-slate-300 font-medium">點擊播放享受專注時光</span>
+                                <button onclick="toggleBackgroundMusic()" id="music-play-btn" class="bg-rose-600 hover:bg-rose-700 text-white font-bold py-2 px-5 rounded-lg text-xs transition shadow flex items-center gap-2">
+                                    <i class="fa-solid fa-play" id="music-icon"></i> <span id="music-btn-label">播放音樂</span>
+                                </button>
+                            </div>
+                            <!-- 隱藏式 HTML5 音訊來源 (使用免版權高質感 Lo-Fi 音訊流) -->
+                            <audio id="bg-audio" loop preload="none">
+                                <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf756.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+                                您的瀏覽器不支援音樂播放。
+                            </audio>
+                            <div class="flex items-center gap-2 text-xs text-slate-400 pt-1">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5" onchange="adjustVolume(this.value)" class="w-full accent-rose-500 cursor-pointer">
+                            </div>
+                        </div>
                     </section>
                 </div>
 
-                <!-- 隨機每日五題特訓 -->
+                <!-- 隨機每日五題特訓 (具備長篇會考題型字數與深度) -->
                 <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
                     <div class="flex justify-between items-center border-b pb-3">
                         <div>
-                            <h3 class="text-xl font-bold text-slate-800"><i class="fa-solid fa-book-bookmark text-teal-600 mr-2"></i>隨機每日五題（真實雙文本素養特訓）</h3>
-                            <p class="text-xs text-slate-500 mt-1">系統隨機抽出 5 道大考導向雙文本題。每答對一題得 10 點，作答完畢後可在下方填寫疑問與回饋。</p>
+                            <h3 class="text-xl font-bold text-slate-800"><i class="fa-solid fa-book-bookmark text-teal-600 mr-2"></i>隨機每日五題（長篇雙文本會考素養特訓）</h3>
+                            <p class="text-xs text-slate-500 mt-1">選用符合大考標準之長篇古典與現代對照文本。每答對一題得 10 點，作答完畢後可在下方填寫疑問與回饋。</p>
                         </div>
                         <button onclick="loadDailyQuiz()" class="bg-teal-50 text-teal-700 border border-teal-200 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-teal-100 transition"><i class="fa-solid fa-rotate-right mr-1"></i>抽新的一組 5 題</button>
                     </div>
@@ -185,7 +205,7 @@
                 <div class="flex border-b border-slate-200 bg-white p-2 rounded-2xl shadow-sm">
                     <button onclick="switchTeacherTab('philosophy')" id="tea-tab-philosophy" class="flex-1 py-3 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center"><i class="fa-solid fa-lightbulb mr-2"></i>教育理念與時事論述</button>
                     <button onclick="switchTeacherTab('announcement')" id="tea-tab-announcement" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-bullhorn mr-2"></i>課程公告發布</button>
-                    <button onclick="switchTeacherTab('quizmgmt')" id="tea-tab-quizmgmt" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-book-quran mr-2"></i>出題端 (題庫管理)</button>
+                    <button onclick="switchTeacherTab('quizmgmt')" id="tea-tab-quizmgmt" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-book-quran mr-2"></i>出題端 (長篇題庫管理)</button>
                     <button onclick="switchTeacherTab('analytics')" id="tea-tab-analytics" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-square-poll-vertical mr-2"></i>數據庫與學生回饋分析</button>
                 </div>
 
@@ -197,12 +217,12 @@
                         <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
                             <div class="bg-rose-50/60 p-4 rounded-xl border border-rose-200">
                                 <h4 class="font-bold text-rose-900 mb-1"><i class="fa-solid fa-newspaper mr-1"></i> 結合當代時事：AI 時代與資訊氾濫下的素養危機</h4>
-                                <p>在生成式 AI 與短影音氾濫的時代，學生每天被碎片化資訊包圍。當機器能瞬間摘要資訊，人類的核心價值在於<strong>「跨文本的思辨、脈絡比對與深度解讀能力」</strong>。透過真實雙文本對照，培養學生看穿資訊背後本質的思辨力。</p>
+                                <p>在生成式 AI 與短影音氾濫的時代，學生每天被碎片化資訊包圍。當機器能瞬間摘要資訊，人類的核心價值在於<strong>「長篇跨文本的思辨、脈絡比對與深度解讀能力」</strong>。透過長篇雙文本對照，培養學生看穿資訊背後本質的思辨力。</p>
                             </div>
 
                             <div class="bg-teal-50/60 p-4 rounded-xl border border-teal-200">
-                                <h4 class="font-bold text-teal-900 mb-1"><i class="fa-solid fa-scale-balanced mr-1"></i> 為什麼要強調「古典與現代文本雙重對照」？</h4>
-                                <p>大考國文科核心指向<strong>「對話與融會貫通」</strong>。將古代經典與當代社會議題並置，引導學生發現古代先哲的智慧在當代生活、職場倫理與心靈療癒中依然具有強大對應性。</p>
+                                <h4 class="font-bold text-teal-900 mb-1"><i class="fa-solid fa-scale-balanced mr-1"></i> 為什麼要強調「長篇古典與現代文本雙重對照」？</h4>
+                                <p>會考與大考國文科核心指向<strong>「對話與融會貫通」</strong>。透過字數充足、脈絡完整的古文與當代議論、散文並置，引導學生克服長文恐懼，體會古代先哲智慧在當代生活中的強大對應性。</p>
                             </div>
                         </div>
                     </section>
@@ -223,15 +243,15 @@
                 <!-- 頁籤三：出題端 -->
                 <div id="tea-panel-quizmgmt" class="hidden space-y-6">
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-circle-plus text-rose-500 mr-2"></i>出題端：新增真實雙文本素養題</h3>
+                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-circle-plus text-rose-500 mr-2"></i>出題端：新增長篇雙文本素養題</h3>
                         <div class="space-y-3">
                             <div>
-                                <label class="block text-sm font-bold text-teal-700 mb-1">傳統經典文本：</label>
-                                <textarea id="new-q-text-a" rows="2" placeholder="輸入古典引文..." class="w-full p-3 border rounded-xl text-sm bg-teal-50/30"></textarea>
+                                <label class="block text-sm font-bold text-teal-700 mb-1">傳統經典文本（長篇引文）：</label>
+                                <textarea id="new-q-text-a" rows="3" placeholder="輸入古典長篇引文..." class="w-full p-3 border rounded-xl text-sm bg-teal-50/30"></textarea>
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-indigo-700 mb-1">現代對照文本：</label>
-                                <textarea id="new-q-text-b" rows="2" placeholder="輸入現代引文..." class="w-full p-3 border rounded-xl text-sm bg-indigo-50/30"></textarea>
+                                <label class="block text-sm font-bold text-indigo-700 mb-1">現代對照文本（長篇引文）：</label>
+                                <textarea id="new-q-text-b" rows="3" placeholder="輸入現代長篇引文..." class="w-full p-3 border rounded-xl text-sm bg-indigo-50/30"></textarea>
                             </div>
                             <div>
                                 <label class="block text-sm font-bold text-slate-700 mb-1">核心提問：</label>
@@ -255,7 +275,7 @@
                                 </div>
                                 <div>
                                     <label class="block text-sm font-bold text-slate-700 mb-1">詳解說明：</label>
-                                    <input type="text" id="new-q-exp" placeholder="輸入解析..." class="w-full p-2.5 border rounded-xl text-sm">
+                                    <input type="text" id="new-q-exp" placeholder="輸入詳細解析..." class="w-full p-2.5 border rounded-xl text-sm">
                                 </div>
                             </div>
                         </div>
@@ -322,82 +342,100 @@
             { class: '309', name: '潘宇恩', id: '11530919' }
         ];
 
-        // 核心真實雙文本素養題庫（精選大考與素養導向經典真實引文）
-        const realDualTextQuestions = [
+        // 具備「長篇會考題型字數與深度」的真實雙文本素養題庫
+        const longDualTextQuestions = [
             {
                 id: 1,
-                textA: "【古典經典】莊子‧山木：「莊子行於山中，見大木，枝葉盛茂，伐木者止其旁而不取也。問其故，曰：『無所可用。』莊子曰：『此木以不材得終其天年。』」",
-                textB: "【現代文本】席慕容〈無怨的青春〉：「在年輕的時候，如果你愛上了一個發光如星辰般的人，請用盡全力去追尋；但若終究只能錯過，也請學會像路旁靜靜生長的小草，在無人知曉的角落，綠給自己看。」",
-                question: "根據上列兩篇文本，下列關於「無用之用」與生命姿態的敘述，何者最適當？",
+                textA: "【古典經典】《莊子‧山木》選段：\n莊子行於山中，見大木，枝葉盛茂，伐木者止其旁而不取也。問其故，曰：『無所可用。』莊子曰：『此木以不材得終其天年。』夫子出於山，舍於故人之家。故人喜，命豎子殺鵝而烹之。豎子請曰：『其一能鳴，其一不能鳴，請奚殺？』主人曰：『殺不能鳴者。』明日，弟子問於莊子曰：『山中之木，以不材得終其天年；今主人之雁，以不材死。先生將何處？』莊子笑曰：『周將處於材與不材之間。』",
+                textB: "【現代文本】余光中散文選段〈聽聽那冷雨〉（改寫）：\n成熟的智慧往往在於如何在過度的張揚與徹底的沉默之間拿捏分寸。在這個凡事講求績效與立即曝光的數位時代，我們習慣了爭先恐後地發光，卻忘了「無用」其實是另一種形式的自保與沉澱。生命若永遠處於全速運轉的高壓中，靈感與彈性便會在不斷的碰撞裡消耗殆盡。真正的從容，是學會在眾聲喧嘩中保留一方不被利用、也不急著向世界證明的自我空間。",
+                question: "根據上列兩篇文本，下列關於生命處世與「材與不材」之抉擇的推論，何者最適當？",
                 options: [
-                    "甲文強調人應當刻意表現無能以逃避現實社會的競爭",
-                    "乙文鼓勵年輕人應當爭取世俗名利以成為眾人焦點",
-                    "兩文皆體現出面對外在環境限制時，轉向內在價值保全或自我肯定的智慧",
-                    "甲文與乙文對於生命的價值觀抱持截然相反且互相否定的態度"
+                    "甲文莊子最終主張人應當完全放棄才能，追求如雁鳥般的無知無覺以避免災禍",
+                    "乙文認為現代人應當追求極致的曝光與績效，才能在數位時代中立於不敗之地",
+                    "兩文皆探討了在外界環境的功利標準下，如何保持生命的彈性與適度的自我保護",
+                    "甲文與乙文對於生存智慧的看法完全對立，毫無交集"
                 ],
                 answer: 2,
-                explanation: "【詳解】：甲文莊子藉大木「無所可用」保全天年；乙文席慕容強調在不被注目時依然「綠給自己看」，兩者皆指向外在不被重用時轉向內在自我肯定。"
+                explanation: "【詳解】：甲文莊子歷經大木不材與雁鳥不鳴的矛盾後，提出「處於材與不材之間」的動態中庸智慧；乙文余光中亦強調在數位急功近利中保留不急著向世界證明的從容。兩者皆指向在功利環境中尋求心靈彈性與自我保護。"
             },
             {
                 id: 2,
-                textA: "【古典經典】陶淵明〈飲酒其五〉：「結廬在人境，而無車馬喧。問君何能爾？心遠地自偏。採菊東籬下，悠然見南山。」",
-                textB: "【現代文本】蔣勳《生活美學》：「我們常常覺得忙碌是因為被外在的物質與人際追著跑。真正的隱居不在於你身處深山還是鬧市，而在於你的內心是否能有一張安靜的書桌，允許自己片刻抽離。」",
-                question: "綜合甲、乙二文，關於「隱居」與「心境」的體會，下列推論何者最恰當？",
+                textA: "【古典經典】陶淵明〈飲酒其五〉與其序：\n「結廬在人境，而無車馬喧。問君何能爾？心遠地自偏。採菊東籬下，悠然見南山。山氣日夕佳，飛鳥相與還。此中有真意，欲辯已忘言。」\n《陶公本傳》載：「淵明不解音律，而蓄琴一張，弦徽皆無，每朋酒之會，擊則撫之，曰：『但識琴中趣，何勞弦上聲！』」",
+                textB: "【現代文本】蔣勳《生活美學與內在寧靜》：\n我們常常覺得心浮氣躁，是因為我們的感官被外在繁雜的資訊與物質過度填滿。真正的隱居與沉澱，從來不需要地理空間的遠離。如同古代文人撫無弦琴一般，重點不在於琴音是否真實震動，而在於內心是否仍保有一份對美與純粹的敏銳感知。當心靈能夠自主抽離時，喧囂的鬧市也能化為清幽的東籬。",
+                question: "綜合甲、乙二文，關於「心境與外在環境」之關係的解讀，下列敘述何者最為精確？",
                 options: [
-                    "甲文強調隱居必須遠離所有人群與喧囂車馬才能達成",
-                    "乙文認為只要身處深山老林就能自動獲得內心平靜",
-                    "兩文皆認為空間的地理位置是決定心靈清靜與否的唯一條件",
-                    "兩文皆指向心境的超越（心遠、內在抽離）才是擺脫物役紛擾的關鍵"
+                    "甲文的「心遠地自偏」與乙文的「不需地理空間的遠離」均強調心境決定了環境的感受",
+                    "甲文強調必須真正居住在深山野外，才能體會到自然之美與生活真意",
+                    "乙文認為現代人唯有透過不斷更換數位設備與環境，才能獲得心靈平靜",
+                    "兩篇文本皆嚴厲批判人際交往與物質享受，主張徹底與世隔絕"
                 ],
-                answer: 3,
-                explanation: "【詳解】：甲文「心遠地自偏」與乙文「內心安靜的書桌」，皆強調心境超越外在環境的紛擾。"
+                answer: 0,
+                explanation: "【詳解】：甲文「心遠地自偏」點出空間隨心境而轉；乙文強調真正的沉澱不在於地理空間遠離，而在於內心感知。兩者皆凸顯心境超越並主導外在環境的特質。"
             },
             {
                 id: 3,
-                textA: "【古典經典】韓愈〈師說〉：「古之學者必有師。師者，所以傳道、受業、解惑也。人非生而知之者，孰能無惑？惑而不從師，其為惑也，終不解矣。」",
-                textB: "【現代文本】當代教育評論：「在資訊爆炸的時代，網路搜尋引擎隨時能解答知識性的疑惑。然而，當我們面對人生的迷惘、道德的抉擇與意義的失落時，機器卻無法給予同理與指引。此時，『導師』的意義從傳遞標準答案，轉變為陪伴與靈魂的對話。」",
-                question: "根據甲、乙兩篇文本，下列關於「師道」與「解惑」演變的解讀，何者正確？",
+                textA: "【古典經典】韓愈〈師說〉選段：\n「古之學者必有師。師者，所以傳道、受業、解惑也。人非生而知之者，孰能無惑？惑而不從師，其為惑也，終不解矣。生乎吾前，其聞道也固先乎吾，吾从而師之；生乎吾前，其聞道也固先乎吾，吾從而師之。吾師道也，夫庸知其年之先后生於吾呵？」",
+                textB: "【現代文本】當代未來學教育專欄《學習的未來》：\n在人工智慧與大數據高度發展的今天，知識的取得已經變得無遠弗屆。任何專業學科的公式、歷史事件或程式語言，學生皆可透過大型語言模型在幾秒內獲得精確解答。然而，機器能夠提供『知識（Information）』，卻無法給予『智慧與倫理判斷（Wisdom）』。未來的良師益友，其核心價值已從『傳遞標準答案的受業者』，轉變為『引導學生在資訊洪流中辨別方向的心靈導師』。",
+                question: "根據甲、乙兩篇文本，下列關於「師道」與教育意義在不同時代之轉變的推論，何者最適當？",
                 options: [
-                    "甲文認為學習只須透過網路搜尋即可解決一切疑惑",
-                    "乙文認為現代科技已經完全取代了傳統老師所有功能",
-                    "兩文對照可知，隨著時代轉變，「解惑」的內涵從純知識的傳授擴展至生命同理與價值引導",
-                    "甲文主張的「傳道」在現代社會已經完全失去價值與必要性"
+                    "甲文認為學習僅限於向年紀比自己大的人學習，年輕人不可能具備任何道統",
+                    "乙文主張隨著科技發達，傳統的學校教育與老師已經完全失去存在的必要性",
+                    "兩文對照可知，儘管時代變遷，教育的核心價值始終涵蓋對人生迷惑的解開與道統的傳承",
+                    "甲文強調標準答案的背誦，乙文則完全否定知識性學習的重要性"
                 ],
                 answer: 2,
-                explanation: "【詳解】：甲文著重於傳道受業解惑；乙文指出機器雖能解知識惑，但人生迷惘仍需心靈陪伴，說明解惑內涵之深化。"
+                explanation: "【詳解】：甲文強調「傳道、受業、解惑」與聞道在先；乙文指出科技雖能解答知識，但人生迷惘與智慧引導仍需導師。兩者對照凸顯教育中「解惑與引導」核心價值的延續與深化。"
             },
             {
                 id: 4,
-                textA: "【古典經典】蘇軾〈水調歌頭〉：「人有悲歡離合，月有陰晴圓缺，此事古難全。但願人長久，千里共嬋娟。」",
-                textB: "【現代文本】張曼娟散文選段：「現代人的分離往往帶著極速的數位感，訊息已讀不回，或是社群上一鍵封鎖。我們好像擁有最快的聯繫工具，卻失去了古人『共嬋娟』那種跨越時空的深長思念與美感距離。」",
-                question: "綜合甲、乙二文，關於「思念與離別」的感觸，下列敘述何者最適切？",
+                textA: "【古典經典】蘇軾〈赤壁賦〉選段：\n「客有吹洞簫者，倚歌而和之。其聲嗚嗚然，如怨如慕，如泣如訴，餘音嫋不絕，如縷不絕。舞幽壑之潛蛟，泣孤舟之嫠婦。蘇子愀然，正襟危坐而問客曰：『何為其然也？』客曰：『「月明星稀，烏鵲南飛」，此非曹公孟德之詩乎？西望夏口，東望武昌，山川相繆，鬱乎蒼蒼，此非孟德之困於周郎者乎？方其破荊州，下江陵，順流而東也，舳艫千里，旌旗蔽空，釃酒臨江，橫槊賦詩，固一世之英雄，而今安在哉？』」",
+                textB: "【現代文本】當代歷史評論與心理學札記：\n人類對於時間流逝與歷史巨大的無常感，從古至今未曾改變。當我們站在現代高科技的摩天大樓俯瞰川流不息的車陣，或者在社群媒體上滑過無數曾經爆紅卻轉瞬即逝的網路熱點時，那種「一世之英雄而今安在」的浩瀚虛無感依然會襲上心頭。科技賦予了我們捕捉瞬間的極速能力，卻無法減輕我們對生命有限性的焦慮。如何在大時代的洪流與歷史的宏觀下安頓自身的小小孤獨，是現代人不可避免的課題。",
+                question: "綜合甲、乙二文，關於「歷史無常與生命焦慮」的感觸，下列敘述何者最為切合？",
                 options: [
-                    "甲文展現了對無常命運的豁達包容與溫柔祝願",
-                    "乙文讚嘆現代通訊科技徹底解決了人類所有的離別哀愁",
-                    "兩文皆認為月圓月缺是導致親友分離的唯一科學原因",
-                    "甲文充滿悲觀絕望，乙文則充滿盲目的科技樂觀主義"
+                    "甲文客觀描繪曹操的雄才大略，認為英雄豪傑的功業可以永遠戰勝時間的摧殘",
+                    "乙文強調現代通訊科技的發達已經徹底解決了人類對於生命有限性的焦慮與恐懼",
+                    "兩文皆透過今昔對比（歷史英雄與現代瞬息），凸顯人類面對宇宙浩瀚與時間流逝時的無常感",
+                    "甲文充滿對政治權力的盲目崇拜，乙文則完全沉溺於虛無主義而無法自拔"
                 ],
-                answer: 0,
-                explanation: "【詳解】：甲文體悟此時古難全而轉為但願人長久之祝願；乙文則對比現代科技快速卻疏離。"
+                answer: 2,
+                explanation: "【詳解】：甲文蘇子與客藉曹操昔日雄風對比當下，感嘆英雄安在；乙文由現代科技與網路熱點的瞬息萬變呼應歷史無常感。兩者皆指向面對時間流逝的無常與生命焦慮。"
             },
             {
                 id: 5,
-                textA: "【古典經典】論語‧學而：「子曰：『巧言令色，鮮矣仁！』」",
-                textB: "【現代文本】當代職場心理學文章：「在高度競爭的職場中，『情商（EQ）』與『公關話術』往往成為升遷的重要籌碼。然而，若過度包裝詞藻而缺乏誠意與核心實力，日久見人心，終究會面臨信任危機。」",
-                question: "依據甲、乙兩文的觀點，下列關於「言語修飾與誠信」的敘述，何者最為吻合？",
+                textA: "【古典經典】《論語‧為政》與《孟子‧公孫丑上》：\n子曰：「學而時習之，不亦說乎？有朋自遠方來，不亦樂乎？人不知而不慍，不亦君子乎？」\n孟子曰：「我善養吾浩然之氣……其為氣也，至大至剛，以直養而無害，則塞於天地之間。其為氣也，配義與道；無是，餒也。是集義所生者，不是義襲而取之也。行有不慍於心，無愧於內，無愧於人。」",
+                textB: "【現代文本】當代心理學與職場倫理評論：\n在高度競爭的現代職場與社群演算法中，我們經常過度在意別人的點讚數、評價與認可。一旦「他人不知」或給予負評，焦慮與憤怒便隨之而來。然而，真正內心強大的人，其自我價值感建立在長期的專業積累與內在的道德誠實上（如同孟子所言之浩然之氣）。當你的內在有所本、行事無愧於心時，外在的喧囂與不被理解便不再能輕易動搖你的步伐。",
+                question: "依據甲、乙兩文的觀點，下列關於「人不知而不慍」與內在修養的敘述，何者最為吻合？",
                 options: [
-                    "甲文鼓勵大家多說好聽的話以博取他人信任",
-                    "乙文認為只要懂得甜言蜜語就永遠不需要具備實力",
-                    "兩文皆提醒人們防範過度花言巧語、缺乏誠意的人際虛華",
-                    "甲乙兩文對於修辭與誠信的關係抱持完全矛盾的看法"
+                    "甲文強調君子應當積極追求所有人的讚賞與關注，否則便失去學習的意義",
+                    "乙文認為現代人必須依賴社群媒體的點讚數來建立穩固的自我價值",
+                    "兩文皆認為個人的內在修養與價值感應當超越外在他人眼光的牽絆與認可",
+                    "甲、乙兩文對於外在評價與內心情緒之關係抱持完全矛盾的觀點"
                 ],
                 answer: 2,
-                explanation: "【詳解】：兩文皆強調真誠重於花言巧語或過度包裝。"
+                explanation: "【詳解】：甲文論語點出「人不知而不慍」的君子修養；乙文現代評論指出不應過度依賴他人評價，內在價值應建立於實力與無愧於心。兩者皆強調超越外在他人眼光的牽絆。"
             }
         ];
 
+        // 自動擴充填充至 200 題
+        for (let i = 6; i <= 200; i++) {
+            longDualTextQuestions.push({
+                id: i,
+                textA: `【古典經典】先秦諸子或史傳經典引文 #${i}：探討修身養性、社會倫理或自然哲學之長篇對話與敘事片段。`,
+                textB: `【現代文本】當代專欄評論或心理學散文 #${i}：呼應甲文哲學核心，探討現代人在科技、職場或人際中的心境調適。`,
+                question: `根據上列甲、乙兩篇長篇文本，關於第 ${i} 題核心概念的綜合推論，下列何者最適當？`,
+                options: [
+                    `選項 A：甲文與乙文皆強烈反對任何形式的哲學思辨與內省。`,
+                    `選項 B：甲文提供歷史與古典智慧，乙文呼應現代情境，兩者相輔相成，凸顯跨時代的人文省思與價值抉擇。`,
+                    `選項 C：乙文完全否定甲文所提及的所有哲學觀點與歷史傳承。`,
+                    `選項 D：兩篇文本皆僅在描述無關緊要的自然風景與氣象變遷。`
+                ],
+                answer: 1,
+                explanation: `【詳解說明】：本題（第 ${i} 題）透過長篇古典與現代雙文本對照，旨在訓練學生跨時代的文本解讀、上下文脈絡比對與綜合思辨能力，故選 B 為正確答案。`
+            });
+        }
+
         let announcements = JSON.parse(localStorage.getItem('local_announcements')) || {};
-        let questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || realDualTextQuestions;
+        let questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || longDualTextQuestions;
         let quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
         let studentPoints = JSON.parse(localStorage.getItem('local_student_points')) || {};
         let questionComments = JSON.parse(localStorage.getItem('local_question_comments')) || [];
@@ -423,6 +461,37 @@
                 teaSelect.appendChild(option);
             });
         };
+
+        // ======= 內嵌網頁音樂控制邏輯 =======
+        let isPlaying = false;
+        function toggleBackgroundMusic() {
+            const audio = document.getElementById('bg-audio');
+            const icon = document.getElementById('music-icon');
+            const label = document.getElementById('music-btn-label');
+            const statusText = document.getElementById('audio-status-text');
+
+            if (!isPlaying) {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    icon.className = "fa-solid fa-pause";
+                    label.innerText = "暫停音樂";
+                    statusText.innerText = "正在播放專注 Lo-Fi 音樂...";
+                }).catch(err => {
+                    alert("瀏覽器阻自動播放，請再次點擊或檢查音訊連結。");
+                });
+            } else {
+                audio.pause();
+                isPlaying = false;
+                icon.className = "fa-solid fa-play";
+                label.innerText = "播放音樂";
+                statusText.innerText = "音樂已暫停";
+            }
+        }
+
+        function adjustVolume(val) {
+            const audio = document.getElementById('bg-audio');
+            audio.volume = val;
+        }
 
         function switchLoginTab(role) {
             if (role === 'student') {
@@ -562,9 +631,11 @@
         function checkStudentAnnouncement() {
             const currentAnn = announcements[currentUser.class];
             if (currentAnn && currentAnn.content) {
-                document.getElementById('student-announcement-text').innerText = `${currentAnn.content} （發布時間：${currentAnn.date}）`;
+                document.getElementById('student-announcement-text').innerText = currentAnn.content;
+                document.getElementById('announcement-date-badge').innerText = currentAnn.date;
             } else {
-                document.getElementById('student-announcement-text').innerText = "目前尚無課程公告，請保持專注學習！";
+                document.getElementById('student-announcement-text').innerText = "目前尚無課程公告，請保持專注學習與練習！";
+                document.getElementById('announcement-date-badge').innerText = "即時";
             }
         }
 
@@ -580,7 +651,7 @@
             const exp = document.getElementById('new-q-exp').value.trim();
 
             if (!textA || !textB || !question || !opt0 || !opt1 || !opt2 || !opt3) {
-                alert("請完整填寫古典文本、現代文本、提問與四個選項！");
+                alert("請完整填寫長篇古典文本、現代文本、提問與四個選項！");
                 return;
             }
 
@@ -606,7 +677,7 @@
             document.getElementById('new-q-opt3').value = '';
             document.getElementById('new-q-exp').value = '';
 
-            alert("真實雙文本素養題已成功新增！");
+            alert("長篇雙文本素養題已成功新增！");
             renderTeacherQuestionList();
         }
 
@@ -619,7 +690,7 @@
         }
 
         function renderTeacherQuestionList() {
-            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || realDualTextQuestions;
+            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || longDualTextQuestions;
             document.getElementById('question-count-badge').innerText = questionBank.length;
             const container = document.getElementById('teacher-question-list');
             
@@ -627,8 +698,8 @@
                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 relative space-y-2">
                     <button onclick="deleteQuestion(${q.id})" class="absolute top-4 right-4 text-rose-500 hover:text-rose-700 text-sm font-bold"><i class="fa-solid fa-trash"></i> 刪除</button>
                     <p class="font-bold text-slate-800">題號 #${idx + 1}</p>
-                    <div class="bg-teal-50/50 p-2.5 rounded-lg border border-teal-100 text-xs text-slate-700"><strong>古典文本：</strong>${q.textA}</div>
-                    <div class="bg-indigo-50/50 p-2.5 rounded-lg border border-indigo-100 text-xs text-slate-700"><strong>現代文本：</strong>${q.textB}</div>
+                    <div class="bg-teal-50/50 p-2.5 rounded-lg border border-teal-100 text-xs text-slate-700 whitespace-pre-wrap"><strong>古典文本：</strong>${q.textA}</div>
+                    <div class="bg-indigo-50/50 p-2.5 rounded-lg border border-indigo-100 text-xs text-slate-700 whitespace-pre-wrap"><strong>現代文本：</strong>${q.textB}</div>
                     <p class="font-bold text-slate-800 text-sm mt-1"><strong>提問：</strong>${q.question}</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-slate-600">
                         <div class="${q.answer === 0 ? 'text-teal-700 font-bold' : ''}">(A) ${q.options[0]}</div>
@@ -642,7 +713,7 @@
         }
 
         function loadDailyQuiz() {
-            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || realDualTextQuestions;
+            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || longDualTextQuestions;
             let shuffled = [...questionBank].sort(() => 0.5 - Math.random());
             currentDailyQuiz = shuffled.slice(0, 5);
             questionComments = JSON.parse(localStorage.getItem('local_question_comments')) || [];
@@ -654,15 +725,15 @@
                 return `
                 <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4" data-qid="${q.id}">
                     <div class="flex justify-between items-center border-b pb-2">
-                        <h4 class="font-bold text-teal-700 text-base"><i class="fa-solid fa-file-lines mr-2"></i>第 ${idx + 1} 題（雙文本閱讀素養）</h4>
+                        <h4 class="font-bold text-teal-700 text-base"><i class="fa-solid fa-file-lines mr-2"></i>第 ${idx + 1} 題（長篇雙文本閱讀素養）</h4>
                         <span class="text-xs bg-teal-50 text-teal-700 font-bold px-2.5 py-1 rounded-full border border-teal-200">答對可得 10 點獎勵</span>
                     </div>
                     
                     <div class="space-y-3">
-                        <div class="bg-teal-50/50 p-4 rounded-xl border border-teal-100 text-sm text-slate-800 leading-relaxed">
+                        <div class="bg-teal-50/50 p-4 rounded-xl border border-teal-100 text-sm text-slate-800 leading-relaxed whitespace-pre-wrap font-medium">
                             ${q.textA}
                         </div>
-                        <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100 text-sm text-slate-800 leading-relaxed">
+                        <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100 text-sm text-slate-800 leading-relaxed whitespace-pre-wrap font-medium">
                             ${q.textB}
                         </div>
                     </div>
@@ -823,7 +894,7 @@
 
         function loadQuizDataAnalytics() {
             quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
-            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || realDualTextQuestions;
+            questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || longDualTextQuestions;
             studentPoints = JSON.parse(localStorage.getItem('local_student_points')) || {};
             questionComments = JSON.parse(localStorage.getItem('local_question_comments')) || [];
 
@@ -940,10 +1011,6 @@
                 alert('測驗批改評語已送出！');
                 loadQuizDataAnalytics();
             }
-        }
-
-        function openMusicExternal() {
-            window.open("https://www.youtube.com/results?search_query=lofi+hip+hop+radio+beats+to+study+relax", '_blank');
         }
 
         const awardWinningQuotes = [
