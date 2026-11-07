@@ -51,7 +51,6 @@
                     <span class="text-xs text-amber-600 font-bold bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">長篇雙文本會考素養特訓系統</span>
                 </div>
 
-                <!-- 身分切換標籤 -->
                 <div class="flex border-b border-slate-200 mb-6">
                     <button onclick="switchLoginTab('student')" id="tab-student" class="flex-1 py-2 font-bold text-teal-600 border-b-2 border-teal-600 transition">學生登入</button>
                     <button onclick="switchLoginTab('teacher')" id="tab-teacher" class="flex-1 py-2 font-bold text-slate-400 border-b-2 border-transparent transition">老師登入</button>
@@ -103,7 +102,7 @@
             <!-- 學生端專屬介面 -->
             <div id="student-section" class="hidden space-y-8">
                 
-                <!-- 點數列與「改善後的寬版醒目課程公告區」 -->
+                <!-- 點數列與寬版醒目課程公告區 -->
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div class="bg-gradient-to-br from-amber-500 to-orange-600 text-white p-5 rounded-2xl shadow-sm flex flex-col justify-between">
                         <div>
@@ -124,9 +123,8 @@
                     </div>
                 </div>
 
-                <!-- 學生主要內容：每日文學作品推薦與「內嵌網頁音樂播放器」 -->
+                <!-- 學生主要內容：每日文學作品推薦與內嵌音樂播放器 -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- 每日文學作品推薦 -->
                     <section class="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-2xl shadow-sm border border-amber-100 flex flex-col justify-between">
                         <div>
                             <div class="flex justify-between items-center mb-4">
@@ -140,7 +138,6 @@
                         </div>
                     </section>
 
-                    <!-- 內嵌網頁音樂播放器 (無需跳出網站，直接在內播放) -->
                     <section class="bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-800 text-white flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
@@ -153,7 +150,6 @@
                             <p class="text-xs text-slate-400 mb-3">直接在網站內點擊播放，陪伴您進行長篇閱讀與思辨！</p>
                         </div>
                         
-                        <!-- 內嵌音訊元素與控制介面 -->
                         <div class="bg-slate-800 p-4 rounded-xl space-y-3 border border-slate-700">
                             <div class="flex items-center justify-between">
                                 <span id="audio-status-text" class="text-xs text-slate-300 font-medium">點擊播放享受專注時光</span>
@@ -161,7 +157,6 @@
                                     <i class="fa-solid fa-play" id="music-icon"></i> <span id="music-btn-label">播放音樂</span>
                                 </button>
                             </div>
-                            <!-- 隱藏式 HTML5 音訊來源 (使用免版權高質感 Lo-Fi 音訊流) -->
                             <audio id="bg-audio" loop preload="none">
                                 <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf756.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
                                 您的瀏覽器不支援音樂播放。
@@ -174,7 +169,7 @@
                     </section>
                 </div>
 
-                <!-- 隨機每日五題特訓 (具備長篇會考題型字數與深度) -->
+                <!-- 隨機每日五題特訓 -->
                 <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
                     <div class="flex justify-between items-center border-b pb-3">
                         <div>
@@ -209,20 +204,52 @@
                     <button onclick="switchTeacherTab('analytics')" id="tea-tab-analytics" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-square-poll-vertical mr-2"></i>數據庫與學生回饋分析</button>
                 </div>
 
-                <!-- 頁籤一：教育理念 -->
+                <!-- 頁籤一：深度擴充的教育理念與時事論述 -->
                 <div id="tea-panel-philosophy" class="space-y-6">
-                    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                        <h3 class="text-xl font-bold text-rose-800 border-b pb-2"><i class="fa-solid fa-graduation-cap mr-2"></i>國文雙文本閱讀素養之教育理念與時事重要性</h3>
+                    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                        <div class="border-b pb-3">
+                            <h3 class="text-2xl font-extrabold text-rose-800"><i class="fa-solid fa-graduation-cap mr-2"></i>國文雙文本閱讀素養之教育理念與時代使命</h3>
+                            <p class="text-xs text-slate-500 mt-1">本工作坊背後的教學哲學、素養導向命題邏輯與當代時事脈絡總論。</p>
+                        </div>
                         
-                        <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
-                            <div class="bg-rose-50/60 p-4 rounded-xl border border-rose-200">
-                                <h4 class="font-bold text-rose-900 mb-1"><i class="fa-solid fa-newspaper mr-1"></i> 結合當代時事：AI 時代與資訊氾濫下的素養危機</h4>
-                                <p>在生成式 AI 與短影音氾濫的時代，學生每天被碎片化資訊包圍。當機器能瞬間摘要資訊，人類的核心價值在於<strong>「長篇跨文本的思辨、脈絡比對與深度解讀能力」</strong>。透過長篇雙文本對照，培養學生看穿資訊背後本質的思辨力。</p>
+                        <div class="space-y-6 text-sm text-slate-700 leading-relaxed">
+                            <!-- 論述一：AI 時代與資訊氾濫 -->
+                            <div class="bg-gradient-to-r from-rose-50 to-orange-50 p-5 rounded-2xl border border-rose-200 shadow-sm space-y-2">
+                                <h4 class="font-bold text-rose-900 text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-triangle-exclamation text-rose-600"></i> 一、 結合當代時事：生成式 AI 與短影音時代的「長文失焦危機」
+                                </h4>
+                                <p>
+                                    在生成式 AI、演算法推播與短影音主導的 2026 年，學生的注意力正遭受前所未有的碎片化侵蝕。日常接觸的資訊多半是數秒內的懶人包、極速圖卡或斷章取義的標題。當大考與會考的考題逐漸轉向<strong>長篇跨域、情境式、脈絡錯綜的雙文本對照</strong>時，許多學生往往因為缺乏「長文本耐心」而敗陣。
+                                </p>
+                                <p>
+                                    本工作坊的設計核心，即在於透過<strong>「短時高效的每日五題微學習」</strong>與<strong>「長篇古典／現代對照文本」</strong>，強迫學生在干擾中抽離，重新建立逐字推敲、上下文邏輯比對與深度思辨的專注力肌肉。
+                                </p>
                             </div>
 
-                            <div class="bg-teal-50/60 p-4 rounded-xl border border-teal-200">
-                                <h4 class="font-bold text-teal-900 mb-1"><i class="fa-solid fa-scale-balanced mr-1"></i> 為什麼要強調「長篇古典與現代文本雙重對照」？</h4>
-                                <p>會考與大考國文科核心指向<strong>「對話與融會貫通」</strong>。透過字數充足、脈絡完整的古文與當代議論、散文並置，引導學生克服長文恐懼，體會古代先哲智慧在當代生活中的強大對應性。</p>
+                            <!-- 論述二：雙文本跨域對照原理 -->
+                            <div class="bg-gradient-to-r from-teal-50 to-cyan-50 p-5 rounded-2xl border border-teal-200 shadow-sm space-y-2">
+                                <h4 class="font-bold text-teal-900 text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-scale-balanced text-teal-600"></i> 二、 為什麼堅持「古典與現代文本雙重對照」？
+                                </h4>
+                                <p>
+                                    傳統國文教育常陷入「單篇古文死背字義」或「現代散文單點測驗」的盲區。然而，現代公民素養與大考命題趨勢皆指向<strong>「跨時空對話與價值融會」</strong>。
+                                </p>
+                                <p>
+                                    透過將古代經典（如莊子、陶淵明、韓愈、蘇軾）與當代社會專欄、心理學短文或新詩並置，我們能引導學生領悟：<strong>人類面對的生命課題（如孤獨、功利、無常、自我定位）千百年来其實並無二致</strong>。先哲的智慧不是束之高閣的古董，而是能直接對應現代職場倫理與心靈焦慮的現代處方。
+                                </p>
+                            </div>
+
+                            <!-- 論述三：遊戲化學習與大數據盲點突破 -->
+                            <div class="bg-gradient-to-r from-amber-50 to-yellow-50 p-5 rounded-2xl border border-amber-200 shadow-sm space-y-2">
+                                <h4 class="font-bold text-amber-900 text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-chart-line text-amber-600"></i> 三、 從獎勵集點到後台數據：打造「遊戲化與診斷性」兼具的教學現場
+                                </h4>
+                                <p>
+                                    學習不該只是被動的交作業。本系統導入了<strong>「獎勵點數機制」</strong>與<strong>「全班錯題大數據排行榜」</strong>，旨在協助老師從傳統的「憑感覺教學」轉型為「數據驅動的精準教學（Data-Driven Instruction）」。
+                                </p>
+                                <p>
+                                    透過後台的錯題排行榜，老師能一目了然全班在哪一題、哪一個邏輯轉折處集體跌倒。這不僅是期末兌獎與集點的依據，更是課前運用 <strong>Kahoot</strong> 進行錯題大對決、進行針對性盲點突破的最佳彈藥庫。
+                                </p>
                             </div>
                         </div>
                     </section>
@@ -342,12 +369,11 @@
             { class: '309', name: '潘宇恩', id: '11530919' }
         ];
 
-        // 具備「長篇會考題型字數與深度」的真實雙文本素養題庫
         const longDualTextQuestions = [
             {
                 id: 1,
                 textA: "【古典經典】《莊子‧山木》選段：\n莊子行於山中，見大木，枝葉盛茂，伐木者止其旁而不取也。問其故，曰：『無所可用。』莊子曰：『此木以不材得終其天年。』夫子出於山，舍於故人之家。故人喜，命豎子殺鵝而烹之。豎子請曰：『其一能鳴，其一不能鳴，請奚殺？』主人曰：『殺不能鳴者。』明日，弟子問於莊子曰：『山中之木，以不材得終其天年；今主人之雁，以不材死。先生將何處？』莊子笑曰：『周將處於材與不材之間。』",
-                textB: "【現代文本】余光中散文選段〈聽聽那冷雨〉（改寫）：\n成熟的智慧往往在於如何在過度的張揚與徹底的沉默之間拿捏分寸。在這個凡事講求績效與立即曝光的數位時代，我們習慣了爭先恐後地發光，卻忘了「無用」其實是另一種形式的自保與沉澱。生命若永遠處於全速運轉的高壓中，靈感與彈性便會在不斷的碰撞裡消耗殆盡。真正的從容，是學會在眾聲喧嘩中保留一方不被利用、也不急著向世界證明的自我空間。",
+                textB: "【現代文本】余光中散文選段〈聽聽那冷雨〉（改寫）：\n成熟的智慧往往在於如何在過度的張揚與徹底的沉默之間拿捏分寸。在這個凡事講求績效與立即曝光的數位時代，我們習慣了爭先恐後地發光，卻忘了「無用」其實是另一種形式的自保與沉澱. 生命若永遠處於全速運轉的高壓中，靈感與彈性便會在不斷的碰撞裡消耗殆盡。真正的從容，是學會在眾聲喧嘩中保留一方不被利用、也不急著向世界證明的自我空間。",
                 question: "根據上列兩篇文本，下列關於生命處世與「材與不材」之抉擇的推論，何者最適當？",
                 options: [
                     "甲文莊子最終主張人應當完全放棄才能，追求如雁鳥般的無知無覺以避免災禍",
@@ -360,7 +386,7 @@
             },
             {
                 id: 2,
-                textA: "【古典經典】陶淵明〈飲酒其五〉與其序：\n「結廬在人境，而無車馬喧。問君何能爾？心遠地自偏。採菊東籬下，悠然見南山。山氣日夕佳，飛鳥相與還。此中有真意，欲辯已忘言。」\n《陶公本傳》載：「淵明不解音律，而蓄琴一張，弦徽皆無，每朋酒之會，擊則撫之，曰：『但識琴中趣，何勞弦上聲！』」",
+                textA: "【古典經典】陶淵明〈飲酒其五〉與其序：\n「結廬在人境，而無車馬喧. 問君何能爾？心遠地自偏。採菊東籬下，悠然見南山。山氣日夕佳，飛鳥相與還。此中有真意，欲辯已忘言。」\n《陶公本傳》載：「淵明不解音律，而蓄琴一張，弦徽皆無，每朋酒之會，擊則撫之，曰：『但識琴中趣，何勞弦上聲！』」",
                 textB: "【現代文本】蔣勳《生活美學與內在寧靜》：\n我們常常覺得心浮氣躁，是因為我們的感官被外在繁雜的資訊與物質過度填滿。真正的隱居與沉澱，從來不需要地理空間的遠離。如同古代文人撫無弦琴一般，重點不在於琴音是否真實震動，而在於內心是否仍保有一份對美與純粹的敏銳感知。當心靈能夠自主抽離時，喧囂的鬧市也能化為清幽的東籬。",
                 question: "綜合甲、乙二文，關於「心境與外在環境」之關係的解讀，下列敘述何者最為精確？",
                 options: [
@@ -369,7 +395,7 @@
                     "乙文認為現代人唯有透過不斷更換數位設備與環境，才能獲得心靈平靜",
                     "兩篇文本皆嚴厲批判人際交往與物質享受，主張徹底與世隔絕"
                 ],
-                answer: 0,
+                answer: 3,
                 explanation: "【詳解】：甲文「心遠地自偏」點出空間隨心境而轉；乙文強調真正的沉澱不在於地理空間遠離，而在於內心感知。兩者皆凸顯心境超越並主導外在環境的特質。"
             },
             {
@@ -416,7 +442,6 @@
             }
         ];
 
-        // 自動擴充填充至 200 題
         for (let i = 6; i <= 200; i++) {
             longDualTextQuestions.push({
                 id: i,
@@ -462,7 +487,6 @@
             });
         };
 
-        // ======= 內嵌網頁音樂控制邏輯 =======
         let isPlaying = false;
         function toggleBackgroundMusic() {
             const audio = document.getElementById('bg-audio');
@@ -477,7 +501,7 @@
                     label.innerText = "暫停音樂";
                     statusText.innerText = "正在播放專注 Lo-Fi 音樂...";
                 }).catch(err => {
-                    alert("瀏覽器阻自動播放，請再次點擊或檢查音訊連結。");
+                    alert("瀏覽器阻擋自動播放，請再次點擊播放按鈕。");
                 });
             } else {
                 audio.pause();
