@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>國文素養與回饋工作坊</title>
+    <title>班級聯絡簿 × 國文素養大禮包</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js"></script>
@@ -15,7 +15,7 @@
         <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
             <div class="flex items-center gap-2">
                 <i class="fa-solid fa-feather-pointed text-amber-600 text-2xl"></i>
-                <span class="font-bold text-xl text-slate-700">國文素養與回饋工作坊</span>
+                <span class="font-bold text-lg sm:text-xl text-slate-700">班級聯絡簿 × 國文素養大禮包</span>
                 <span id="user-greeting" class="hidden text-sm font-bold text-slate-500 ml-4 border-l-2 border-slate-200 pl-4"></span>
                 <span id="role-badge" class="hidden text-xs font-bold text-white px-2 py-1 rounded-full ml-2"></span>
             </div>
@@ -30,7 +30,7 @@
     <!-- 全域提醒橫幅 -->
     <div id="logout-reminder" class="hidden bg-amber-100 text-amber-800 text-sm py-2 px-4 text-center sticky top-[56px] z-40 border-b border-amber-200 shadow-sm">
         <i class="fa-solid fa-triangle-exclamation mr-1"></i>
-        <strong>安全提醒：</strong> 本系統紀錄個人學習點數與作答表現，使用完畢請點擊右上角「安全登出」。
+        <strong>安全提醒：</strong> 本系統紀錄個人聯絡簿回覆、學習點數與作答表現，使用完畢請點擊右上角「安全登出」。
     </div>
 
     <main class="flex-1 relative w-full h-full flex flex-col items-center">
@@ -47,8 +47,8 @@
                     <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-4 shadow-sm">
                         <i class="fa-solid fa-book-open-reader"></i>
                     </div>
-                    <h2 class="text-2xl font-bold text-slate-800">國文素養與回饋工作坊</h2>
-                    <span class="text-xs text-amber-600 font-bold bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">歷屆會考題庫與純文本素養特訓系統</span>
+                    <h2 class="text-2xl font-bold text-slate-800">班級聯絡簿 × 國文素養大禮包</h2>
+                    <span class="text-xs text-amber-600 font-bold bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">數位聯絡簿・50題素養題庫・點數獎勵整合系統</span>
                 </div>
 
                 <div class="flex border-b border-slate-200 mb-6">
@@ -72,7 +72,7 @@
                         <label class="block text-sm font-bold text-slate-700 mb-1">3. 學號驗證</label>
                         <input type="text" id="login-stu-id" placeholder="請輸入學號" required class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-teal-400 focus:outline-none transition">
                     </div>
-                    <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 rounded-xl transition shadow">進入工作坊</button>
+                    <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 rounded-xl transition shadow">進入聯絡簿與工作坊</button>
                 </form>
 
                 <!-- 老師登入表單 -->
@@ -111,10 +111,14 @@
                     </div>
 
                     <div class="space-y-1 pt-1">
-                        <p class="text-xs font-bold text-slate-400 px-3 py-1 uppercase tracking-wider">學習專區清單</p>
+                        <p class="text-xs font-bold text-slate-400 px-3 py-1 uppercase tracking-wider">聯絡簿與國文大禮包</p>
                         <button onclick="switchStudentSection('overview')" id="stu-nav-overview" class="w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-sm bg-teal-50 text-teal-700 flex items-center gap-2.5 transition">
                             <i class="fa-solid fa-house w-4 text-center"></i>
                             <span>總覽與公告</span>
+                        </button>
+                        <button onclick="switchStudentSection('diary')" id="stu-nav-diary" class="w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-50 flex items-center gap-2.5 transition">
+                            <i class="fa-solid fa-book w-4 text-center"></i>
+                            <span>班級電子聯絡簿</span>
                         </button>
                         <button onclick="switchStudentSection('quiz')" id="stu-nav-quiz" class="w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-50 flex items-center gap-2.5 transition">
                             <i class="fa-solid fa-book-bookmark w-4 text-center"></i>
@@ -155,12 +159,26 @@
                             <p id="student-announcement-text" class="text-sm leading-relaxed whitespace-pre-wrap font-medium">目前尚無課程公告。</p>
                         </div>
 
+                        <!-- 聯絡簿今日作業快覽卡片 -->
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-teal-200 flex flex-wrap justify-between items-center gap-3">
+                            <div class="space-y-1">
+                                <p class="text-xs font-bold text-teal-700"><i class="fa-solid fa-clipboard-list mr-1"></i>今日聯絡簿快覽</p>
+                                <p id="overview-homework-preview" class="text-sm font-bold text-slate-800">尚無今日作業紀錄，點選左側「班級電子聯絡簿」查看詳情。</p>
+                            </div>
+                            <button onclick="switchStudentSection('diary')" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow">
+                                開啟聯絡簿
+                            </button>
+                        </div>
+
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <section class="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-2xl shadow-sm border border-amber-100 flex flex-col justify-between">
                                 <div>
                                     <div class="flex justify-between items-center mb-4">
-                                        <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full"><i class="fa-solid fa-book-open"></i> 每日文學作品推薦</span>
-                                        <a id="quote-source" href="#" target="_blank" class="text-xs text-slate-500 hover:text-amber-700 border-b border-slate-400 pb-0.5 transition font-medium"><i class="fa-solid fa-magnifying-glass"></i> 搜尋出處</a>
+                                        <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full"><i class="fa-solid fa-book-open"></i> 每日文學與勵志文本</span>
+                                        <div class="flex items-center gap-2">
+                                            <button onclick="fetchDailyQuote()" title="換下一則文本" class="text-xs text-amber-700 hover:text-amber-900 bg-white/80 px-2 py-0.5 rounded border border-amber-200 font-bold transition"><i class="fa-solid fa-shuffle"></i> 換一則</button>
+                                            <a id="quote-source" href="#" target="_blank" class="text-xs text-slate-500 hover:text-amber-700 border-b border-slate-400 pb-0.5 transition font-medium"><i class="fa-solid fa-magnifying-glass"></i> 搜尋出處</a>
+                                        </div>
                                     </div>
                                     <div id="quote-display">
                                         <p id="quote-content" class="text-slate-800 mt-2 leading-relaxed text-base font-bold">載入中...</p>
@@ -184,6 +202,37 @@
                             </section>
                         </div>
 
+                        <!-- 今日課程心得回饋區 -->
+                        <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                            <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-2">
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-message-heart text-teal-600 mr-2"></i>今日課程心得回饋區</h3>
+                                    <p class="text-xs text-slate-500 mt-0.5">分享今天上課的收穫、閱讀體會或想對老師說的話，老師會在後台看見喔！</p>
+                                </div>
+                                <span id="today-reflection-status" class="text-xs font-bold text-slate-400">尚未填寫今日心得</span>
+                            </div>
+
+                            <div class="space-y-3">
+                                <div class="flex flex-wrap items-center gap-2 text-xs">
+                                    <span class="font-bold text-slate-600">今天學習感受：</span>
+                                    <select id="today-reflection-mood" class="p-2 border rounded-xl bg-slate-50 font-bold text-slate-700">
+                                        <option value="收穫滿滿、很有啟發">收穫滿滿、很有啟發</option>
+                                        <option value="專心跟上、逐步理解">專心跟上、逐步理解</option>
+                                        <option value="部分內容需要再複習">部分內容需要再複習</option>
+                                        <option value="有問題想請教老師">有問題想請教老師</option>
+                                    </select>
+                                </div>
+                                <textarea id="today-reflection-input" rows="3" placeholder="寫下你對今天課程的心得、印象最深的句子或學習反思..." class="w-full p-3 border rounded-xl text-sm focus:ring-2 focus:ring-teal-400 focus:outline-none"></textarea>
+                                <div class="flex justify-end">
+                                    <button onclick="saveTodayReflection()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-5 py-2 rounded-xl text-xs transition shadow">
+                                        <i class="fa-solid fa-paper-plane mr-1"></i>送出今日課程心得
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="my-reflection-history" class="pt-3 border-t space-y-2"></div>
+                        </section>
+
                         <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                             <div class="flex flex-wrap justify-between items-center gap-2 mb-4 border-b pb-2">
                                 <h3 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-award text-amber-500 mr-2"></i>我的測驗歷史與老師回饋</h3>
@@ -195,7 +244,67 @@
                         </section>
                     </div>
 
-                    <!-- 區塊 2：老師出題測驗 -->
+                    <!-- 區塊 2：班級電子聯絡簿 -->
+                    <div id="stu-panel-diary" class="hidden space-y-6">
+                        <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                            <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-800"><i class="fa-solid fa-book text-teal-600 mr-2"></i>班級電子聯絡簿</h3>
+                                    <p id="diary-date-label" class="text-xs text-slate-500 mt-1">查看今日作業、明日提醒與老師交代事項，並勾選完成進度。</p>
+                                </div>
+                                <span id="diary-updated-badge" class="text-xs bg-teal-50 text-teal-700 font-bold px-3 py-1 rounded-full border border-teal-200">尚未發布</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-teal-50/50 p-4 rounded-2xl border border-teal-100 space-y-2">
+                                    <h4 class="font-bold text-teal-900 text-sm"><i class="fa-solid fa-list-check mr-1.5"></i>今日回家作業（勾選完成進度）</h4>
+                                    <div id="diary-homework-checklist" class="space-y-2 text-xs"></div>
+                                    <div class="pt-2">
+                                        <div class="flex justify-between text-[11px] font-bold text-teal-800 mb-1">
+                                            <span>作業完成率</span>
+                                            <span id="diary-hw-progress-text">0 / 0</span>
+                                        </div>
+                                        <div class="w-full bg-teal-100 rounded-full h-2 overflow-hidden">
+                                            <div id="diary-hw-progress-bar" class="bg-teal-600 h-2 rounded-full transition-all" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-100 space-y-3 text-xs">
+                                    <div>
+                                        <h4 class="font-bold text-amber-900 text-sm mb-1"><i class="fa-solid fa-backpack mr-1.5"></i>明日攜帶物品與準備</h4>
+                                        <p id="diary-tomorrow-items" class="text-slate-700 leading-relaxed whitespace-pre-wrap">目前尚無明日攜帶提醒。</p>
+                                    </div>
+                                    <div class="pt-2 border-t border-amber-200/70">
+                                        <h4 class="font-bold text-amber-900 text-sm mb-1"><i class="fa-solid fa-circle-exclamation mr-1.5"></i>導師叮嚀</h4>
+                                        <p id="diary-teacher-note" class="text-slate-700 leading-relaxed whitespace-pre-wrap">請準時完成作業並注意作息。</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 學生／家長聯絡簿簽名與留言區 -->
+                            <div class="pt-4 border-t space-y-3">
+                                <h4 class="font-bold text-slate-800 text-base"><i class="fa-solid fa-pen-fancy text-teal-600 mr-2"></i>聯絡簿簽名與家校／師生留言</h4>
+                                <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                                    <div class="flex flex-wrap gap-3 text-xs">
+                                        <label class="flex items-center gap-1.5 font-bold text-slate-700">
+                                            <input type="checkbox" id="diary-parent-signed" class="w-4 h-4 text-teal-600 rounded">
+                                            <span>今日聯絡簿已閱並簽名確認</span>
+                                        </label>
+                                    </div>
+                                    <textarea id="diary-student-msg-input" rows="2" placeholder="輸入想跟導師說的話、請假／身體狀況或家長留言..." class="w-full p-2.5 border rounded-xl text-xs bg-white focus:ring-2 focus:ring-teal-400 focus:outline-none"></textarea>
+                                    <div class="flex justify-end">
+                                        <button onclick="saveDiaryStudentReply()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow">
+                                            <i class="fa-solid fa-check mr-1"></i>儲存簽名與留言
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="diary-my-messages-list" class="space-y-2"></div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- 區塊 3：老師出題測驗 -->
                     <div id="stu-panel-quiz" class="hidden space-y-6">
                         <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
                             <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
@@ -233,7 +342,7 @@
                         </section>
                     </div>
 
-                    <!-- 區塊 3：答對率統整區 -->
+                    <!-- 區塊 4：答對率統整區 -->
                     <div id="stu-panel-accuracy" class="hidden space-y-6">
                         <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
                             <div class="border-b pb-3">
@@ -244,7 +353,7 @@
                         </section>
                     </div>
 
-                    <!-- 區塊 4：學生錯題整理 -->
+                    <!-- 區塊 5：學生錯題整理 -->
                     <div id="stu-panel-mistakes" class="hidden space-y-6">
                         <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
                             <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
@@ -264,7 +373,7 @@
                         </section>
                     </div>
 
-                    <!-- 區塊 5：國學錦囊與筆記 -->
+                    <!-- 區塊 6：國學錦囊與筆記 -->
                     <div id="stu-panel-notes" class="hidden space-y-6">
                         <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
                             <div class="border-b pb-3">
@@ -299,7 +408,7 @@
                         </section>
                     </div>
 
-                    <!-- 區塊 6：獎勵兌換區 -->
+                    <!-- 區塊 7：獎勵兌換區 -->
                     <div id="stu-panel-rewards" class="hidden space-y-6">
                         <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
                             <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
@@ -327,7 +436,7 @@
                 
                 <div class="flex flex-wrap border-b border-slate-200 bg-white p-2 rounded-2xl shadow-sm gap-1">
                     <button onclick="switchTeacherTab('philosophy')" id="tea-tab-philosophy" class="flex-1 py-3 px-2 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center text-sm"><i class="fa-solid fa-lightbulb mr-1.5"></i>教育理念與時事論述</button>
-                    <button onclick="switchTeacherTab('announcement')" id="tea-tab-announcement" class="flex-1 py-3 px-2 font-bold text-slate-500 rounded-xl transition text-center text-sm"><i class="fa-solid fa-bullhorn mr-1.5"></i>課程公告發布</button>
+                    <button onclick="switchTeacherTab('announcement')" id="tea-tab-announcement" class="flex-1 py-3 px-2 font-bold text-slate-500 rounded-xl transition text-center text-sm"><i class="fa-solid fa-book mr-1.5"></i>聯絡簿與公告發布</button>
                     <button onclick="switchTeacherTab('quizmgmt')" id="tea-tab-quizmgmt" class="flex-1 py-3 px-2 font-bold text-slate-500 rounded-xl transition text-center text-sm"><i class="fa-solid fa-book-quran mr-1.5"></i>文本閱讀與分析 (出題端)</button>
                     <button onclick="switchTeacherTab('rewardsmgmt')" id="tea-tab-rewardsmgmt" class="flex-1 py-3 px-2 font-bold text-slate-500 rounded-xl transition text-center text-sm"><i class="fa-solid fa-gift mr-1.5"></i>獎勵品項與兌換管理</button>
                     <button onclick="switchTeacherTab('analytics')" id="tea-tab-analytics" class="flex-1 py-3 px-2 font-bold text-slate-500 rounded-xl transition text-center text-sm"><i class="fa-solid fa-square-poll-vertical mr-1.5"></i>數據庫與學生回饋分析</button>
@@ -359,15 +468,46 @@
                     </section>
                 </div>
 
-                <!-- 頁籤二：公告 -->
+                <!-- 頁籤二：聯絡簿與公告發布 -->
                 <div id="tea-panel-announcement" class="hidden space-y-6">
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-book text-rose-500 mr-2"></i>發布今日班級聯絡簿內容</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">今日回家作業（每行一項，學生端可勾選完成）</label>
+                                <textarea id="teacher-diary-homework" rows="4" placeholder="例如：
+國文習作第 12-13 頁
+完成線上國文素養測驗 5 題
+背誦今日文學金句" class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-rose-400 focus:outline-none text-sm"></textarea>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">明日攜帶物品與準備</label>
+                                    <textarea id="teacher-diary-tomorrow" rows="2" placeholder="例如：國文課本、紅筆、便利貼" class="w-full p-2.5 border rounded-xl focus:ring-2 focus:ring-rose-400 focus:outline-none text-sm"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">導師叮嚀</label>
+                                    <input type="text" id="teacher-diary-note" placeholder="例如：早睡早起，準時到校！" class="w-full p-2.5 border rounded-xl focus:ring-2 focus:ring-rose-400 focus:outline-none text-sm">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button onclick="publishDiaryContent()" class="bg-rose-500 hover:bg-rose-600 text-white text-sm font-bold py-2 px-6 rounded-xl transition shadow">更新今日聯絡簿</button>
+                        </div>
+                    </section>
+
+                    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                         <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-bullhorn text-rose-500 mr-2"></i>發布班級課程公告與兌獎提醒</h3>
-                        <textarea id="teacher-announcement-input" rows="4" placeholder="例如：本週五將結算點數兌換獎品..." class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-rose-400 focus:outline-none text-sm"></textarea>
+                        <textarea id="teacher-announcement-input" rows="3" placeholder="例如：本週五將結算點數兌換獎品..." class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-rose-400 focus:outline-none text-sm"></textarea>
                         <div class="flex justify-end gap-3">
                             <button onclick="clearAnnouncement()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-bold py-2 px-4 rounded-xl transition">清除公告</button>
                             <button onclick="publishAnnouncement()" class="bg-rose-500 hover:bg-rose-600 text-white text-sm font-bold py-2 px-6 rounded-xl transition shadow">發布公告給全班</button>
                         </div>
+                    </section>
+
+                    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-inbox text-teal-600 mr-2"></i>學生／家長聯絡簿簽名與留言回覆</h3>
+                        <div id="teacher-diary-replies-list" class="space-y-3"></div>
                     </section>
                 </div>
 
@@ -452,7 +592,7 @@
                     <div class="bg-rose-50 p-6 rounded-2xl border border-rose-100 flex flex-wrap justify-between items-center gap-3">
                         <div>
                             <h2 class="text-2xl font-bold text-rose-800">📊 數據庫分析與學生回饋專區</h2>
-                            <p class="text-sm text-rose-600 mt-1">依據學生在此網站內的實際作答紀錄，統計各題答對比例、點數與學生回饋。</p>
+                            <p class="text-sm text-rose-600 mt-1">依據學生在此網站內的實際作答紀錄，統計各題答對比例、今日課程心得與學生回饋。</p>
                         </div>
                         <div class="flex items-center gap-2">
                             <button onclick="exportSubmissionsCsv()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-sm transition">
@@ -465,6 +605,11 @@
                     </div>
 
                     <div id="teacher-class-summary-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+
+                    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-message-heart text-teal-600 mr-2"></i>學生今日課程心得回饋一覽</h3>
+                        <div id="teacher-daily-reflections" class="space-y-3"></div>
+                    </section>
 
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                         <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-percent text-rose-500 mr-2"></i>站內各題答對比例統計</h3>
@@ -513,6 +658,70 @@
             { id: 'r2', title: '課堂加分券（＋5 分）', desc: '可於平時測驗或課堂表現加分一次。', cost: 50, icon: 'fa-star' },
             { id: 'r3', title: '免寫指定短篇練習一次', desc: '可折抵單次國文課後短篇練習作業（不含段考與重點複習）。', cost: 80, icon: 'fa-ticket' },
             { id: 'r4', title: '自選主題小禮物一份', desc: '集滿高點數兌換老師準備的驚喜小禮品。', cost: 120, icon: 'fa-gift' }
+        ];
+
+        // 12 則文學與勵志文本範例
+        const awardWinningQuotes = [
+            {
+                quote: "不管全世界所有人怎麼說，我都認為自己的感受才是正確的。不管別人怎麼看我，我絕不打亂自己的節奏。",
+                author: "村上春樹《海邊的卡夫卡》（世界奇幻獎得主）",
+                source: "https://www.google.com/search?q=村上春樹+海邊的卡夫卡"
+            },
+            {
+                quote: "穿過縣界長長的隧道，便是雪國。夜空下，大地一片白茫茫。",
+                author: "川端康成《雪國》（諾貝爾文學獎得主）",
+                source: "https://www.google.com/search?q=川端康成+雪國"
+            },
+            {
+                quote: "老驥伏櫪，志在千里。烈士暮年，壯心不已。",
+                author: "曹操《龜雖壽》（建安文學代表作品）",
+                source: "https://www.google.com/search?q=老驥伏櫪+志在千里"
+            },
+            {
+                quote: "莫聽穿林打葉聲，何妨吟嘯且徐行。竹杖芒鞋輕勝馬，誰怕？一蓑煙雨任平生。",
+                author: "蘇軾《定風波》（宋代文學名作）",
+                source: "https://www.google.com/search?q=蘇軾+定風波+莫聽穿林打葉聲"
+            },
+            {
+                quote: "不畏浮雲遮望眼，自緣身在最高層。",
+                author: "王安石《登飛來峰》（宋詩勵志名句）",
+                source: "https://www.google.com/search?q=不畏浮雲遮望眼+自緣身在最高層"
+            },
+            {
+                quote: "天將降大任於斯人也，必先苦其心志，勞其筋骨，餓其體膚，空乏其身，行拂亂其所為，所以動心忍性，曾益其所不能。",
+                author: "《孟子‧告子下》（先秦儒家勵志經典）",
+                source: "https://www.google.com/search?q=天將降大任於斯人也"
+            },
+            {
+                quote: "歲寒，然後知松柏之後彫也。",
+                author: "《論語‧子罕》（儒家堅毅品格名言）",
+                source: "https://www.google.com/search?q=歲寒然後知松柏之後彫也"
+            },
+            {
+                quote: "學而不思則罔，思而不學則殆。",
+                author: "《論語‧為政》（治學思辨經典）",
+                source: "https://www.google.com/search?q=學而不思則罔"
+            },
+            {
+                quote: "人生沒有白走的路，每一步都算數。",
+                author: "當代勵志隨筆格言",
+                source: "https://www.google.com/search?q=人生沒有白走的路"
+            },
+            {
+                quote: "黑夜給了我黑色的眼睛，我卻用它來尋找光明。",
+                author: "顧城《一代人》（現代詩經典）",
+                source: "https://www.google.com/search?q=黑夜給了我黑色的眼睛"
+            },
+            {
+                quote: "我們看清了生活的真相，卻依然熱愛生活。",
+                author: "羅曼‧羅蘭《米開朗基羅傳》（世界文學勵志名言）",
+                source: "https://www.google.com/search?q=看清了生活的真相依然熱愛生活"
+            },
+            {
+                quote: "路漫漫其修遠兮，吾將上下而求索。",
+                author: "屈原《離騷》（楚辭探索精神名句）",
+                source: "https://www.google.com/search?q=路漫漫其修遠兮+吾將上下而求索"
+            }
         ];
 
         // 內建精選 50 題各不相同的真實純文本會考題庫
@@ -570,6 +779,9 @@
         ];
 
         let announcements = JSON.parse(localStorage.getItem('local_announcements')) || {};
+        let diaryPosts = JSON.parse(localStorage.getItem('local_diary_posts')) || {};
+        let diaryChecklistState = JSON.parse(localStorage.getItem('local_diary_checklist')) || {};
+        let diaryReplies = JSON.parse(localStorage.getItem('local_diary_replies')) || [];
         let questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || base50Questions;
         let quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
         let studentPoints = JSON.parse(localStorage.getItem('local_student_points')) || {};
@@ -578,6 +790,7 @@
         let rewardCatalog = JSON.parse(localStorage.getItem('local_reward_catalog')) || defaultRewards;
         let masteredMistakes = JSON.parse(localStorage.getItem('local_mastered_mistakes')) || {};
         let studentNotes = JSON.parse(localStorage.getItem('local_student_notes')) || {};
+        let dailyReflections = JSON.parse(localStorage.getItem('local_daily_reflections')) || [];
 
         let currentUser = null;
         let currentDailyQuiz = [];
@@ -585,6 +798,7 @@
         let editingQuestionId = null;
         let quizTimerSeconds = 0;
         let quizTimerInterval = null;
+        let lastQuoteIndex = -1;
 
         window.onload = function() {
             localStorage.removeItem('app_current_user');
@@ -621,7 +835,7 @@
         }
 
         function switchStudentSection(sectionKey) {
-            const sections = ['overview', 'quiz', 'accuracy', 'mistakes', 'notes', 'rewards'];
+            const sections = ['overview', 'diary', 'quiz', 'accuracy', 'mistakes', 'notes', 'rewards'];
             sections.forEach(key => {
                 const navBtn = document.getElementById(`stu-nav-${key}`);
                 const panel = document.getElementById(`stu-panel-${key}`);
@@ -645,7 +859,11 @@
             if (sectionKey === 'overview') {
                 updateStudentPointsDisplay();
                 checkStudentAnnouncement();
+                updateOverviewDiaryPreview();
+                renderStudentReflections();
                 loadStudentQuizHistory();
+            } else if (sectionKey === 'diary') {
+                renderStudentDiarySection();
             } else if (sectionKey === 'quiz') {
                 loadTeacherQuiz();
             } else if (sectionKey === 'accuracy') {
@@ -672,7 +890,11 @@
             if (tab === 'quizmgmt') renderTeacherQuestionList();
             if (tab === 'rewardsmgmt') renderTeacherRewardsManagement();
             if (tab === 'analytics') loadQuizDataAnalytics();
-            if (tab === 'announcement') loadExistingAnnouncementInput();
+            if (tab === 'announcement') {
+                loadExistingAnnouncementInput();
+                loadExistingDiaryInput();
+                renderTeacherDiaryReplies();
+            }
         }
 
         function handleStudentLogin(e) {
@@ -727,7 +949,9 @@
                 
                 updateStudentPointsDisplay();
                 checkStudentAnnouncement();
+                updateOverviewDiaryPreview();
                 fetchDailyQuote();
+                renderStudentReflections();
                 loadStudentQuizHistory();
                 switchStudentSection('overview');
             } else {
@@ -746,6 +970,304 @@
             currentUser = null;
             localStorage.removeItem('app_current_user');
             window.location.reload(); 
+        }
+
+        function getTodayDateString() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        // ================= 聯絡簿功能 =================
+        function publishDiaryContent() {
+            const hwRaw = document.getElementById('teacher-diary-homework').value.trim();
+            const tomorrow = document.getElementById('teacher-diary-tomorrow').value.trim();
+            const note = document.getElementById('teacher-diary-note').value.trim();
+
+            if (!hwRaw && !tomorrow && !note) {
+                alert('請至少填寫一項聯絡簿內容喔！');
+                return;
+            }
+
+            const homeworkItems = hwRaw
+                ? hwRaw.split(/\r?\n/).map(line => line.trim()).filter(Boolean)
+                : [];
+
+            diaryPosts = JSON.parse(localStorage.getItem('local_diary_posts')) || {};
+            diaryPosts[currentUser.homeroom] = {
+                dateStr: getTodayDateString(),
+                updatedAt: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
+                homeworkItems,
+                tomorrowItems: tomorrow || '無特別攜帶物品',
+                teacherNote: note || '請準時完成作業並注意安全。'
+            };
+            localStorage.setItem('local_diary_posts', JSON.stringify(diaryPosts));
+            alert('已成功更新今日班級聯絡簿！');
+        }
+
+        function loadExistingDiaryInput() {
+            diaryPosts = JSON.parse(localStorage.getItem('local_diary_posts')) || {};
+            const post = diaryPosts[currentUser.homeroom];
+            if (post) {
+                document.getElementById('teacher-diary-homework').value = (post.homeworkItems || []).join('\n');
+                document.getElementById('teacher-diary-tomorrow').value = post.tomorrowItems || '';
+                document.getElementById('teacher-diary-note').value = post.teacherNote || '';
+            }
+        }
+
+        function updateOverviewDiaryPreview() {
+            diaryPosts = JSON.parse(localStorage.getItem('local_diary_posts')) || {};
+            const post = diaryPosts[currentUser.class];
+            const el = document.getElementById('overview-homework-preview');
+            if (!el) return;
+
+            if (post && post.homeworkItems && post.homeworkItems.length > 0) {
+                el.innerText = `今日作業（${post.dateStr}）：${post.homeworkItems.join('、')}`;
+            } else {
+                el.innerText = '目前尚無今日作業紀錄，點選左側「班級電子聯絡簿」查看詳情。';
+            }
+        }
+
+        function toggleDiaryHwCheck(idx) {
+            const key = `${currentUser.id}_${getTodayDateString()}`;
+            diaryChecklistState = JSON.parse(localStorage.getItem('local_diary_checklist')) || {};
+            if (!diaryChecklistState[key]) diaryChecklistState[key] = {};
+            diaryChecklistState[key][idx] = !diaryChecklistState[key][idx];
+            localStorage.setItem('local_diary_checklist', JSON.stringify(diaryChecklistState));
+            renderStudentDiarySection();
+        }
+
+        function renderStudentDiarySection() {
+            diaryPosts = JSON.parse(localStorage.getItem('local_diary_posts')) || {};
+            diaryChecklistState = JSON.parse(localStorage.getItem('local_diary_checklist')) || {};
+            diaryReplies = JSON.parse(localStorage.getItem('local_diary_replies')) || [];
+
+            const todayKey = getTodayDateString();
+            const post = diaryPosts[currentUser.class];
+            const dateLabel = document.getElementById('diary-date-label');
+            const badge = document.getElementById('diary-updated-badge');
+            const listEl = document.getElementById('diary-homework-checklist');
+            const tomorrowEl = document.getElementById('diary-tomorrow-items');
+            const noteEl = document.getElementById('diary-teacher-note');
+
+            if (dateLabel) dateLabel.innerText = `聯絡簿日期：${todayKey}（${currentUser.class} 班）`;
+
+            if (!post) {
+                if (badge) badge.innerText = '尚未發布';
+                if (listEl) listEl.innerHTML = '<p class="text-slate-400">老師尚未發布今日回家作業。</p>';
+                if (tomorrowEl) tomorrowEl.innerText = '目前尚無明日攜帶提醒。';
+                if (noteEl) noteEl.innerText = '請準時完成作業並注意作息。';
+                updateDiaryProgress(0, 0);
+            } else {
+                if (badge) badge.innerText = `更新於 ${post.updatedAt}`;
+                if (tomorrowEl) tomorrowEl.innerText = post.tomorrowItems;
+                if (noteEl) noteEl.innerText = post.teacherNote;
+
+                const items = post.homeworkItems || [];
+                const myCheck = diaryChecklistState[`${currentUser.id}_${todayKey}`] || {};
+                let checkedCount = 0;
+
+                if (items.length === 0) {
+                    listEl.innerHTML = '<p class="text-slate-400">今日無指定回家作業。</p>';
+                } else {
+                    listEl.innerHTML = items.map((item, idx) => {
+                        const isDone = !!myCheck[idx];
+                        if (isDone) checkedCount += 1;
+                        return `
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-teal-100 cursor-pointer">
+                                <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleDiaryHwCheck(${idx})" class="w-4 h-4 text-teal-600 rounded">
+                                <span class="${isDone ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">${item}</span>
+                            </label>
+                        `;
+                    }).join('');
+                }
+                updateDiaryProgress(checkedCount, items.length);
+            }
+
+            const myReplies = diaryReplies.filter(r => r.studentId === currentUser.id);
+            const todayReply = myReplies.find(r => r.dateKey === todayKey);
+            const signCheckbox = document.getElementById('diary-parent-signed');
+            const msgInput = document.getElementById('diary-student-msg-input');
+            if (signCheckbox) signCheckbox.checked = !!(todayReply && todayReply.signed);
+            if (msgInput && todayReply) msgInput.value = todayReply.message || '';
+
+            const myMsgContainer = document.getElementById('diary-my-messages-list');
+            if (myMsgContainer) {
+                if (myReplies.length === 0) {
+                    myMsgContainer.innerHTML = '<p class="text-xs text-slate-400">尚無聯絡簿留言紀錄。</p>';
+                } else {
+                    myMsgContainer.innerHTML = myReplies.slice(0, 5).map(r => `
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1.5">
+                            <div class="flex justify-between items-center font-bold text-slate-700">
+                                <span>${r.dateKey}・${r.signed ? '✅ 已簽名確認' : '尚未簽名'}</span>
+                                <span class="text-[11px] text-slate-400">${r.updatedAt}</span>
+                            </div>
+                            ${r.message ? `<p class="text-slate-700"><strong>留言：</strong>${r.message}</p>` : ''}
+                            ${r.teacherReply ? `<p class="text-rose-700 bg-rose-50 p-2 rounded-lg border border-rose-100"><strong>導師回覆：</strong>${r.teacherReply}</p>` : ''}
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function updateDiaryProgress(done, total) {
+            const textEl = document.getElementById('diary-hw-progress-text');
+            const barEl = document.getElementById('diary-hw-progress-bar');
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+            if (textEl) textEl.innerText = `${done} / ${total}（${pct}%）`;
+            if (barEl) barEl.style.width = `${pct}%`;
+        }
+
+        function saveDiaryStudentReply() {
+            const signed = document.getElementById('diary-parent-signed').checked;
+            const message = document.getElementById('diary-student-msg-input').value.trim();
+            if (!signed && !message) {
+                alert('請勾選簽名確認或輸入留言內容！');
+                return;
+            }
+
+            diaryReplies = JSON.parse(localStorage.getItem('local_diary_replies')) || [];
+            const todayKey = getTodayDateString();
+            const updatedAt = new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+            const idx = diaryReplies.findIndex(r => r.studentId === currentUser.id && r.dateKey === todayKey);
+
+            const record = {
+                id: idx !== -1 ? diaryReplies[idx].id : Date.now(),
+                dateKey: todayKey,
+                updatedAt,
+                studentId: currentUser.id,
+                studentName: currentUser.name,
+                studentClass: currentUser.class,
+                signed,
+                message,
+                teacherReply: idx !== -1 ? diaryReplies[idx].teacherReply : ''
+            };
+
+            if (idx !== -1) {
+                diaryReplies[idx] = record;
+            } else {
+                diaryReplies.unshift(record);
+            }
+
+            localStorage.setItem('local_diary_replies', JSON.stringify(diaryReplies));
+            alert('聯絡簿簽名與留言已儲存！');
+            renderStudentDiarySection();
+        }
+
+        function renderTeacherDiaryReplies() {
+            diaryReplies = JSON.parse(localStorage.getItem('local_diary_replies')) || [];
+            const container = document.getElementById('teacher-diary-replies-list');
+            if (!container) return;
+
+            const classReplies = diaryReplies.filter(r => r.studentClass === currentUser.homeroom);
+            if (classReplies.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-400 py-3 text-center">目前尚無本班學生或家長的聯絡簿簽名與留言。</p>';
+                return;
+            }
+
+            container.innerHTML = classReplies.map(r => `
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2 text-xs">
+                    <div class="flex flex-wrap justify-between items-center gap-2 font-bold text-slate-800">
+                        <span>${r.studentId} ${r.studentName}（${r.dateKey}）・${r.signed ? '<span class="text-teal-700">✅ 已簽名</span>' : '<span class="text-amber-600">未簽名</span>'}</span>
+                        <span class="text-[11px] text-slate-400">${r.updatedAt}</span>
+                    </div>
+                    <p class="text-slate-700 bg-white p-2.5 rounded-lg border"><strong>學生／家長留言：</strong>${r.message || '（僅簽名確認）'}</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="diary-tea-reply-${r.id}" value="${r.teacherReply || ''}" placeholder="輸入導師回覆..." class="flex-1 p-2 border rounded-xl bg-white text-xs">
+                        <button onclick="saveTeacherDiaryReply(${r.id})" class="bg-rose-500 hover:bg-rose-600 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs transition">回覆</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function saveTeacherDiaryReply(replyId) {
+            const input = document.getElementById(`diary-tea-reply-${replyId}`);
+            const text = input ? input.value.trim() : '';
+            if (!text) { alert('請輸入回覆內容！'); return; }
+
+            diaryReplies = JSON.parse(localStorage.getItem('local_diary_replies')) || [];
+            const target = diaryReplies.find(r => r.id === replyId);
+            if (target) {
+                target.teacherReply = text;
+                localStorage.setItem('local_diary_replies', JSON.stringify(diaryReplies));
+                alert('已儲存導師聯絡簿回覆！');
+                renderTeacherDiaryReplies();
+            }
+        }
+
+        // ================= 課程心得回饋區 =================
+        function saveTodayReflection() {
+            const content = document.getElementById('today-reflection-input').value.trim();
+            const mood = document.getElementById('today-reflection-mood').value;
+            if (!content) {
+                alert('請先輸入今天的課程心得喔！');
+                return;
+            }
+
+            dailyReflections = JSON.parse(localStorage.getItem('local_daily_reflections')) || [];
+            const todayStr = getTodayDateString();
+            const nowTime = new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+            const existingIdx = dailyReflections.findIndex(r => r.studentId === currentUser.id && r.dateKey === todayStr);
+            const record = {
+                id: existingIdx !== -1 ? dailyReflections[existingIdx].id : Date.now(),
+                dateKey: todayStr,
+                displayDate: nowTime,
+                studentId: currentUser.id,
+                studentName: currentUser.name,
+                studentClass: currentUser.class,
+                mood,
+                content
+            };
+
+            if (existingIdx !== -1) {
+                dailyReflections[existingIdx] = record;
+            } else {
+                dailyReflections.unshift(record);
+            }
+
+            localStorage.setItem('local_daily_reflections', JSON.stringify(dailyReflections));
+            alert('已送出今日課程心得回饋！');
+            renderStudentReflections();
+        }
+
+        function renderStudentReflections() {
+            dailyReflections = JSON.parse(localStorage.getItem('local_daily_reflections')) || [];
+            const todayStr = getTodayDateString();
+            const myRefs = dailyReflections.filter(r => r.studentId === currentUser.id);
+            const todayRef = myRefs.find(r => r.dateKey === todayStr);
+
+            const statusEl = document.getElementById('today-reflection-status');
+            const inputEl = document.getElementById('today-reflection-input');
+            const moodEl = document.getElementById('today-reflection-mood');
+
+            if (todayRef) {
+                if (statusEl) statusEl.innerText = `今日已送出（${todayRef.displayDate}）`;
+                if (inputEl) inputEl.value = todayRef.content;
+                if (moodEl) moodEl.value = todayRef.mood;
+            } else {
+                if (statusEl) statusEl.innerText = '尚未填寫今日心得';
+                if (inputEl) inputEl.value = '';
+            }
+
+            const historyEl = document.getElementById('my-reflection-history');
+            if (!historyEl) return;
+
+            if (myRefs.length === 0) {
+                historyEl.innerHTML = '<p class="text-xs text-slate-400">尚無歷史課程心得紀錄。</p>';
+            } else {
+                historyEl.innerHTML = myRefs.slice(0, 5).map(r => `
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1">
+                        <div class="flex justify-between items-center font-bold text-slate-700">
+                            <span><i class="fa-solid fa-tag text-teal-600 mr-1"></i>感受：${r.mood}</span>
+                            <span class="text-slate-400 text-[11px]">${r.displayDate}</span>
+                        </div>
+                        <p class="text-slate-600 whitespace-pre-wrap">${r.content}</p>
+                    </div>
+                `).join('');
+            }
         }
 
         function updateStudentPointsDisplay() {
@@ -1517,7 +2039,7 @@
             const rate = totalQ > 0 ? Math.round((totalC / totalQ) * 100) : 0;
 
             const lines = [
-                `國文素養與回饋工作坊 — 個人學習歷程摘要`,
+                `班級聯絡簿 × 國文素養大禮包 — 個人學習歷程摘要`,
                 `姓名：${currentUser.name}（${currentUser.class}班／學號：${currentUser.id}）`,
                 `目前可用點數：${pts} 點`,
                 `累計作答題數：${totalQ} 題｜答對：${totalC} 題｜整體答對率：${rate}%`,
@@ -1539,6 +2061,7 @@
             questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || base50Questions;
             studentPoints = JSON.parse(localStorage.getItem('local_student_points')) || {};
             questionComments = JSON.parse(localStorage.getItem('local_question_comments')) || [];
+            dailyReflections = JSON.parse(localStorage.getItem('local_daily_reflections')) || [];
 
             const classSubs = quizSubmissions.filter(sub => sub.studentClass === currentUser.homeroom);
             let classTotalQ = 0;
@@ -1567,6 +2090,24 @@
                         <p class="text-2xl font-extrabold text-rose-600 mt-1">${classAccuracy}%</p>
                     </div>
                 `;
+            }
+
+            const reflectionsContainer = document.getElementById('teacher-daily-reflections');
+            const classRefs = dailyReflections.filter(r => r.studentClass === currentUser.homeroom);
+            if (reflectionsContainer) {
+                if (classRefs.length === 0) {
+                    reflectionsContainer.innerHTML = '<p class="text-sm text-slate-400 text-center py-3">目前尚無本班學生填寫課程心得。</p>';
+                } else {
+                    reflectionsContainer.innerHTML = classRefs.map(r => `
+                        <div class="bg-teal-50/40 p-3.5 rounded-xl border border-teal-200 text-xs space-y-1">
+                            <div class="flex flex-wrap justify-between items-center gap-2 font-bold text-slate-800 border-b border-teal-100 pb-1">
+                                <span><i class="fa-solid fa-user-check text-teal-600 mr-1"></i>${r.studentId} ${r.studentName}（感受：${r.mood}）</span>
+                                <span class="text-slate-400 text-[11px]">${r.displayDate}</span>
+                            </div>
+                            <p class="text-slate-700 whitespace-pre-wrap pt-1">${r.content}</p>
+                        </div>
+                    `).join('');
+                }
             }
 
             const pointsContainer = document.getElementById('teacher-points-ranking');
@@ -1604,7 +2145,6 @@
                 `).join('');
             }
 
-            // 依據學生在此網站內實際作答紀錄計算各題答對比例
             let qStatsMap = {};
             classSubs.forEach(sub => {
                 sub.details.forEach(d => {
@@ -1734,21 +2274,13 @@
             }
         }
 
-        const awardWinningQuotes = [
-            {
-                quote: "不管全世界所有人怎麼說，我都認為自己的感受才是正確的。不管別人怎麼看我，我絕不打亂自己的節奏。",
-                author: "村上春樹《海邊的卡夫卡》（世界奇幻獎得主）",
-                source: "https://www.google.com/search?q=村上春樹+海邊的卡夫卡"
-            },
-            {
-                quote: "穿過縣界長長的隧道，便是雪國。夜空下，大地一片白茫茫。",
-                author: "川端康成《雪國》（諾貝爾文學獎得主）",
-                source: "https://www.google.com/search?q=川端康成+雪國"
-            }
-        ];
-
         function fetchDailyQuote() {
-            const randomIndex = Math.floor(Math.random() * awardWinningQuotes.length);
+            if (awardWinningQuotes.length === 0) return;
+            let randomIndex = Math.floor(Math.random() * awardWinningQuotes.length);
+            if (awardWinningQuotes.length > 1 && randomIndex === lastQuoteIndex) {
+                randomIndex = (randomIndex + 1) % awardWinningQuotes.length;
+            }
+            lastQuoteIndex = randomIndex;
             const item = awardWinningQuotes[randomIndex];
             document.getElementById('quote-content').innerText = `「${item.quote}」`;
             document.getElementById('quote-author').innerText = `— ${item.author}`;
