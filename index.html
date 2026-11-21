@@ -128,6 +128,10 @@
                             <i class="fa-solid fa-circle-xmark w-4 text-center"></i>
                             <span>學生錯題整理</span>
                         </button>
+                        <button onclick="switchStudentSection('notes')" id="stu-nav-notes" class="w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-50 flex items-center gap-2.5 transition">
+                            <i class="fa-solid fa-pen-to-square w-4 text-center"></i>
+                            <span>國學錦囊與筆記</span>
+                        </button>
                         <button onclick="switchStudentSection('rewards')" id="stu-nav-rewards" class="w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-50 flex items-center gap-2.5 transition">
                             <i class="fa-solid fa-gift w-4 text-center"></i>
                             <span>獎勵兌換區</span>
@@ -181,7 +185,12 @@
                         </div>
 
                         <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                            <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2"><i class="fa-solid fa-award text-amber-500 mr-2"></i>我的測驗歷史與老師回饋</h3>
+                            <div class="flex flex-wrap justify-between items-center gap-2 mb-4 border-b pb-2">
+                                <h3 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-award text-amber-500 mr-2"></i>我的測驗歷史與老師回饋</h3>
+                                <button onclick="exportStudentSummaryTxt()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-lg border transition">
+                                    <i class="fa-solid fa-download mr-1"></i>下載學習歷程摘要
+                                </button>
+                            </div>
                             <div id="student-quiz-history" class="space-y-4"></div>
                         </section>
                     </div>
@@ -195,8 +204,22 @@
                                     <p id="quiz-mode-desc" class="text-xs text-slate-500 mt-1">依照老師在「文本閱讀與分析（出題端）」設定的題目出題。作答完畢並繳交測驗後，即可解鎖並展開各題的詳細解析！每答對一題得 10 點。</p>
                                 </div>
                                 <div class="flex items-center gap-2">
+                                    <span class="bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-lg text-xs font-bold">
+                                        <i class="fa-solid fa-stopwatch mr-1"></i>計時：<span id="quiz-timer-display">00:00</span>
+                                    </span>
                                     <button onclick="toggleAllTeacherQuestions()" id="toggle-all-q-btn" class="bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-slate-200 transition">顯示全部題目</button>
                                     <button onclick="loadTeacherQuiz()" class="bg-teal-50 text-teal-700 border border-teal-200 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-teal-100 transition"><i class="fa-solid fa-rotate-right mr-1"></i>重新載入老師題目</button>
+                                </div>
+                            </div>
+
+                            <!-- 作答進度條 -->
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+                                <div class="flex justify-between text-xs font-bold text-slate-700">
+                                    <span>作答完成進度</span>
+                                    <span id="quiz-progress-text">0 / 0 題已作答</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                                    <div id="quiz-progress-bar" class="bg-teal-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
                                 </div>
                             </div>
                             
@@ -224,15 +247,59 @@
                     <!-- 區塊 4：學生錯題整理 -->
                     <div id="stu-panel-mistakes" class="hidden space-y-6">
                         <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
-                            <div class="border-b pb-3">
-                                <h3 class="text-xl font-bold text-slate-800"><i class="fa-solid fa-circle-xmark text-rose-500 mr-2"></i>學生錯題整理</h3>
-                                <p class="text-xs text-slate-500 mt-1">自動收集您作答錯誤的題目、閱讀文本與詳細解析，方便考前重點複習。</p>
+                            <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-800"><i class="fa-solid fa-circle-xmark text-rose-500 mr-2"></i>學生錯題整理</h3>
+                                    <p class="text-xs text-slate-500 mt-1">自動收集您作答錯誤的題目、閱讀文本與詳細解析，並可標記複習狀態。</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <select id="mistake-filter-select" onchange="renderStudentMistakesList()" class="p-2 border rounded-xl text-xs font-bold bg-white text-slate-700">
+                                        <option value="all">顯示全部錯題</option>
+                                        <option value="pending">只看待加強錯題</option>
+                                        <option value="mastered">只看已弄懂錯題</option>
+                                    </select>
+                                </div>
                             </div>
                             <div id="student-mistakes-list" class="space-y-4"></div>
                         </section>
                     </div>
 
-                    <!-- 區塊 5：獎勵兌換區 -->
+                    <!-- 區塊 5：國學錦囊與筆記 -->
+                    <div id="stu-panel-notes" class="hidden space-y-6">
+                        <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                            <div class="border-b pb-3">
+                                <h3 class="text-xl font-bold text-slate-800"><i class="fa-solid fa-pen-to-square text-teal-600 mr-2"></i>國學錦囊與個人隨堂筆記</h3>
+                                <p class="text-xs text-slate-500 mt-1">快速查閱常見修辭與閱讀解題策略，並記錄您的專屬國文讀書筆記。</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-teal-50/60 p-4 rounded-2xl border border-teal-100 space-y-2 text-xs">
+                                    <h4 class="font-bold text-teal-900 text-sm"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>常見修辭速查</h4>
+                                    <p><strong>譬喻：</strong>利用「像、彷彿、宛如」將喻體與喻依連結，凸顯事物特質。</p>
+                                    <p><strong>擬人／轉化：</strong>將無生命或抽象事物賦予人的動作、情感或另一種形態。</p>
+                                    <p><strong>誇飾／映襯：</strong>放大或縮小事物特徵以強化語氣；透過正反對比凸顯核心意涵。</p>
+                                </div>
+                                <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-100 space-y-2 text-xs">
+                                    <h4 class="font-bold text-amber-900 text-sm"><i class="fa-solid fa-compass mr-1"></i>長文閱讀三步驟</h4>
+                                    <p><strong>1. 抓主旨：</strong>先看首尾段與關鍵轉折詞（然而、但是、其實、因此）。</p>
+                                    <p><strong>2. 找依據：</strong>選項推論必須能回到文本找到語句支持，切忌過度腦補。</p>
+                                    <p><strong>3. 辨態度：</strong>留意作者對事件、人物或現象是讚賞、批判、反思或客觀陳述。</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2 pt-2">
+                                <label class="block text-sm font-bold text-slate-800">我的個人國文筆記本（自動儲存至瀏覽器）</label>
+                                <textarea id="student-personal-notes" rows="6" placeholder="在這裡寫下您的成語累積、文言詞彙整理或閱讀心得..." class="w-full p-3.5 border rounded-xl text-sm focus:ring-2 focus:ring-teal-400 focus:outline-none"></textarea>
+                                <div class="flex justify-end">
+                                    <button onclick="saveStudentPersonalNotes()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-5 py-2 rounded-xl text-xs transition shadow">
+                                        <i class="fa-solid fa-floppy-disk mr-1"></i>儲存個人筆記
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- 區塊 6：獎勵兌換區 -->
                     <div id="stu-panel-rewards" class="hidden space-y-6">
                         <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
                             <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
@@ -258,15 +325,16 @@
             <!-- 老師端專屬介面 -->
             <div id="teacher-section" class="hidden space-y-6">
                 
-                <div class="flex border-b border-slate-200 bg-white p-2 rounded-2xl shadow-sm">
-                    <button onclick="switchTeacherTab('philosophy')" id="tea-tab-philosophy" class="flex-1 py-3 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center"><i class="fa-solid fa-lightbulb mr-2"></i>教育理念與時事論述</button>
-                    <button onclick="switchTeacherTab('announcement')" id="tea-tab-announcement" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-bullhorn mr-2"></i>課程公告發布</button>
-                    <button onclick="switchTeacherTab('quizmgmt')" id="tea-tab-quizmgmt" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-book-quran mr-2"></i>文本閱讀與分析 (出題端)</button>
-                    <button onclick="switchTeacherTab('analytics')" id="tea-tab-analytics" class="flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center"><i class="fa-solid fa-square-poll-vertical mr-2"></i>數據庫與學生回饋分析</button>
+                <div class="flex flex-wrap border-b border-slate-200 bg-white p-2 rounded-2xl shadow-sm gap-1">
+                    <button onclick="switchTeacherTab('philosophy')" id="tea-tab-philosophy" class="flex-1 py-3 px-2 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center text-sm"><i class="fa-solid fa-lightbulb mr-1.5"></i>教育理念與時事論述</button>
+                    <button onclick="switchTeacherTab('announcement')" id="tea-tab-announcement" class="flex-1 py-3 px-2 font-bold text-slate-500 rounded-xl transition text-center text-sm"><i class="fa-solid fa-bullhorn mr-1.5"></i>課程公告發布</button>
+                    <button onclick="switchTeacherTab('quizmgmt')" id="tea-tab-quizmgmt" class="flex-1 py-3 px-2 font-bold text-slate-500 rounded-xl transition text-center text-sm"><i class="fa-solid fa-book-quran mr-1.5"></i>文本閱讀與分析 (出題端)</button>
+                    <button onclick="switchTeacherTab('rewardsmgmt')" id="tea-tab-rewardsmgmt" class="flex-1 py-3 px-2 font-bold text-slate-500 rounded-xl transition text-center text-sm"><i class="fa-solid fa-gift mr-1.5"></i>獎勵品項與兌換管理</button>
+                    <button onclick="switchTeacherTab('analytics')" id="tea-tab-analytics" class="flex-1 py-3 px-2 font-bold text-slate-500 rounded-xl transition text-center text-sm"><i class="fa-solid fa-square-poll-vertical mr-1.5"></i>數據庫與學生回饋分析</button>
                 </div>
 
                 <!-- 頁籤一：教育理念 -->
-                <div id="tea-panel-philosophy" class="space-y-6">
+                <div id="tea-panel-philosophy" class="hidden space-y-6">
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
                         <div class="border-b pb-3">
                             <h3 class="text-2xl font-extrabold text-rose-800"><i class="fa-solid fa-graduation-cap mr-2"></i>國文閱讀素養與純文本題庫之教育使命</h3>
@@ -306,8 +374,11 @@
                 <!-- 頁籤三：出題端 (文本閱讀與分析) -->
                 <div id="tea-panel-quizmgmt" class="hidden space-y-6">
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-circle-plus text-rose-500 mr-2"></i>文本閱讀與分析 (出題端)</h3>
-                        <p class="text-xs text-slate-500">在此由老師自行出題，新增的題目會直接收錄至題庫並依照出題順序提供學生作答！</p>
+                        <div class="flex justify-between items-center border-b pb-2">
+                            <h3 id="q-form-title" class="text-lg font-bold text-slate-800"><i class="fa-solid fa-circle-plus text-rose-500 mr-2"></i>文本閱讀與分析 (出題端)</h3>
+                            <button id="cancel-edit-q-btn" onclick="cancelEditQuestion()" class="hidden text-xs font-bold text-slate-500 hover:text-slate-800 bg-slate-100 px-3 py-1 rounded-lg">取消編輯</button>
+                        </div>
+                        <p class="text-xs text-slate-500">在此由老師自行出題、編輯或調整順序，學生端會依照此清單順序進行作答！</p>
                         
                         <div class="space-y-3">
                             <div>
@@ -341,7 +412,7 @@
                             </div>
                         </div>
                         <div class="flex justify-end pt-2">
-                            <button onclick="addNewQuestion()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 px-6 rounded-xl transition shadow text-sm">確認新增題目</button>
+                            <button id="save-q-btn" onclick="saveQuestionForm()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 px-6 rounded-xl transition shadow text-sm">確認新增題目</button>
                         </div>
                     </section>
 
@@ -351,15 +422,49 @@
                     </section>
                 </div>
 
-                <!-- 頁籤四：數據庫與回饋分析 -->
+                <!-- 頁籤四：獎勵品項與兌換管理 -->
+                <div id="tea-panel-rewardsmgmt" class="hidden space-y-6">
+                    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-plus-circle text-amber-500 mr-2"></i>新增獎勵兌換品項</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <input type="text" id="new-reward-title" placeholder="獎勵名稱（如：免寫作業券）" class="p-2.5 border rounded-xl text-sm">
+                            <input type="number" id="new-reward-cost" min="1" placeholder="所需點數（如：60）" class="p-2.5 border rounded-xl text-sm">
+                            <input type="text" id="new-reward-desc" placeholder="兌換說明" class="p-2.5 border rounded-xl text-sm">
+                        </div>
+                        <div class="flex justify-end">
+                            <button onclick="addCustomReward()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-5 py-2 rounded-xl text-xs transition shadow">新增獎勵品項</button>
+                        </div>
+                    </section>
+
+                    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-list text-slate-600 mr-2"></i>目前獎勵品項清單</h3>
+                        <div id="teacher-reward-catalog" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                    </section>
+
+                    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+                        <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-clipboard-check text-rose-500 mr-2"></i>本班學生獎勵兌換紀錄</h3>
+                        <div id="teacher-redemption-list" class="space-y-2"></div>
+                    </section>
+                </div>
+
+                <!-- 頁籤五：數據庫與回饋分析 -->
                 <div id="tea-panel-analytics" class="hidden space-y-6">
-                    <div class="bg-rose-50 p-6 rounded-2xl border border-rose-100 flex justify-between items-center">
+                    <div class="bg-rose-50 p-6 rounded-2xl border border-rose-100 flex flex-wrap justify-between items-center gap-3">
                         <div>
                             <h2 class="text-2xl font-bold text-rose-800">📊 數據庫分析與學生回饋專區</h2>
                             <p class="text-sm text-rose-600 mt-1">依據學生在此網站內的實際作答紀錄，統計各題答對比例、點數與學生回饋。</p>
                         </div>
-                        <button onclick="loadQuizDataAnalytics()" class="bg-white text-rose-600 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm hover:bg-rose-100 transition"><i class="fa-solid fa-rotate-right"></i> 重新整理</button>
+                        <div class="flex items-center gap-2">
+                            <button onclick="exportSubmissionsCsv()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-sm transition">
+                                <i class="fa-solid fa-file-csv mr-1"></i>匯出作答 CSV
+                            </button>
+                            <button onclick="loadQuizDataAnalytics()" class="bg-white text-rose-600 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm hover:bg-rose-100 transition">
+                                <i class="fa-solid fa-rotate-right"></i> 重新整理
+                            </button>
+                        </div>
                     </div>
+
+                    <div id="teacher-class-summary-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
 
                     <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                         <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-percent text-rose-500 mr-2"></i>站內各題答對比例統計</h3>
@@ -403,7 +508,7 @@
             { class: '309', name: '潘宇恩', id: '11530919' }
         ];
 
-        const rewardCatalog = [
+        const defaultRewards = [
             { id: 'r1', title: '精選文具組（中性筆＋便利貼）', desc: '實用國文筆記文具一份，向老師出示兌換紀錄領取。', cost: 30, icon: 'fa-pen-nib' },
             { id: 'r2', title: '課堂加分券（＋5 分）', desc: '可於平時測驗或課堂表現加分一次。', cost: 50, icon: 'fa-star' },
             { id: 'r3', title: '免寫指定短篇練習一次', desc: '可折抵單次國文課後短篇練習作業（不含段考與重點複習）。', cost: 80, icon: 'fa-ticket' },
@@ -470,10 +575,16 @@
         let studentPoints = JSON.parse(localStorage.getItem('local_student_points')) || {};
         let questionComments = JSON.parse(localStorage.getItem('local_question_comments')) || [];
         let rewardRedemptions = JSON.parse(localStorage.getItem('local_reward_redemptions')) || [];
+        let rewardCatalog = JSON.parse(localStorage.getItem('local_reward_catalog')) || defaultRewards;
+        let masteredMistakes = JSON.parse(localStorage.getItem('local_mastered_mistakes')) || {};
+        let studentNotes = JSON.parse(localStorage.getItem('local_student_notes')) || {};
+
         let currentUser = null;
         let currentDailyQuiz = [];
         let showAllTeacherQuestions = false;
-        let hasSubmittedCurrentQuiz = false;
+        let editingQuestionId = null;
+        let quizTimerSeconds = 0;
+        let quizTimerInterval = null;
 
         window.onload = function() {
             localStorage.removeItem('app_current_user');
@@ -510,7 +621,7 @@
         }
 
         function switchStudentSection(sectionKey) {
-            const sections = ['overview', 'quiz', 'accuracy', 'mistakes', 'rewards'];
+            const sections = ['overview', 'quiz', 'accuracy', 'mistakes', 'notes', 'rewards'];
             sections.forEach(key => {
                 const navBtn = document.getElementById(`stu-nav-${key}`);
                 const panel = document.getElementById(`stu-panel-${key}`);
@@ -541,22 +652,25 @@
                 renderStudentAccuracyStats();
             } else if (sectionKey === 'mistakes') {
                 renderStudentMistakesList();
+            } else if (sectionKey === 'notes') {
+                loadStudentPersonalNotes();
             } else if (sectionKey === 'rewards') {
                 renderRewardShop();
             }
         }
 
         function switchTeacherTab(tab) {
-            const tabs = ['philosophy', 'announcement', 'quizmgmt', 'analytics'];
+            const tabs = ['philosophy', 'announcement', 'quizmgmt', 'rewardsmgmt', 'analytics'];
             tabs.forEach(t => {
-                document.getElementById(`tea-tab-${t}`).className = 'flex-1 py-3 font-bold text-slate-500 rounded-xl transition text-center';
+                document.getElementById(`tea-tab-${t}`).className = 'flex-1 py-3 px-2 font-bold text-slate-500 rounded-xl transition text-center text-sm';
                 document.getElementById(`tea-panel-${t}`).classList.add('hidden');
             });
 
-            document.getElementById(`tea-tab-${tab}`).className = 'flex-1 py-3 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center';
+            document.getElementById(`tea-tab-${tab}`).className = 'flex-1 py-3 px-2 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center text-sm';
             document.getElementById(`tea-panel-${tab}`).classList.remove('hidden');
 
             if (tab === 'quizmgmt') renderTeacherQuestionList();
+            if (tab === 'rewardsmgmt') renderTeacherRewardsManagement();
             if (tab === 'analytics') loadQuizDataAnalytics();
             if (tab === 'announcement') loadExistingAnnouncementInput();
         }
@@ -614,7 +728,6 @@
                 updateStudentPointsDisplay();
                 checkStudentAnnouncement();
                 fetchDailyQuote();
-                loadTeacherQuiz();
                 loadStudentQuizHistory();
                 switchStudentSection('overview');
             } else {
@@ -629,6 +742,7 @@
         }
 
         function logout() {
+            if (quizTimerInterval) clearInterval(quizTimerInterval);
             currentUser = null;
             localStorage.removeItem('app_current_user');
             window.location.reload(); 
@@ -681,7 +795,7 @@
             }
         }
 
-        function addNewQuestion() {
+        function saveQuestionForm() {
             const text = document.getElementById('new-q-text').value.trim();
             const question = document.getElementById('new-q-question').value.trim();
             const opt0 = document.getElementById('new-q-opt0').value.trim();
@@ -696,18 +810,40 @@
                 return;
             }
 
-            const newQ = {
-                id: Date.now(),
-                text: text,
-                question: question,
-                options: [opt0, opt1, opt2, opt3],
-                answer: ans,
-                explanation: exp || "【詳細解析】：無特定解析"
-            };
+            if (editingQuestionId !== null) {
+                const idx = questionBank.findIndex(q => q.id === editingQuestionId);
+                if (idx !== -1) {
+                    questionBank[idx] = {
+                        ...questionBank[idx],
+                        text,
+                        question,
+                        options: [opt0, opt1, opt2, opt3],
+                        answer: ans,
+                        explanation: exp || "【詳細解析】：無特定解析"
+                    };
+                }
+                localStorage.setItem('local_question_bank', JSON.stringify(questionBank));
+                alert("題目已成功更新！");
+                cancelEditQuestion();
+            } else {
+                const newQ = {
+                    id: Date.now(),
+                    text: text,
+                    question: question,
+                    options: [opt0, opt1, opt2, opt3],
+                    answer: ans,
+                    explanation: exp || "【詳細解析】：無特定解析"
+                };
+                questionBank.push(newQ);
+                localStorage.setItem('local_question_bank', JSON.stringify(questionBank));
+                alert("純文本素養題已成功新增至老師出題清單！");
+                clearQuestionInputs();
+            }
 
-            questionBank.push(newQ);
-            localStorage.setItem('local_question_bank', JSON.stringify(questionBank));
+            renderTeacherQuestionList();
+        }
 
+        function clearQuestionInputs() {
             document.getElementById('new-q-text').value = '';
             document.getElementById('new-q-question').value = '';
             document.getElementById('new-q-opt0').value = '';
@@ -715,8 +851,44 @@
             document.getElementById('new-q-opt2').value = '';
             document.getElementById('new-q-opt3').value = '';
             document.getElementById('new-q-exp').value = '';
+            document.getElementById('new-q-ans').value = '0';
+        }
 
-            alert("純文本素養題已成功新增至老師出題清單！");
+        function startEditQuestion(qId) {
+            const q = questionBank.find(item => item.id === qId);
+            if (!q) return;
+
+            editingQuestionId = qId;
+            document.getElementById('new-q-text').value = q.text;
+            document.getElementById('new-q-question').value = q.question;
+            document.getElementById('new-q-opt0').value = q.options[0] || '';
+            document.getElementById('new-q-opt1').value = q.options[1] || '';
+            document.getElementById('new-q-opt2').value = q.options[2] || '';
+            document.getElementById('new-q-opt3').value = q.options[3] || '';
+            document.getElementById('new-q-ans').value = String(q.answer);
+            document.getElementById('new-q-exp').value = q.explanation || '';
+
+            document.getElementById('q-form-title').innerHTML = '<i class="fa-solid fa-pen text-amber-500 mr-2"></i>編輯現有題目';
+            document.getElementById('save-q-btn').innerText = '儲存題目修改';
+            document.getElementById('cancel-edit-q-btn').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelEditQuestion() {
+            editingQuestionId = null;
+            clearQuestionInputs();
+            document.getElementById('q-form-title').innerHTML = '<i class="fa-solid fa-circle-plus text-rose-500 mr-2"></i>文本閱讀與分析 (出題端)';
+            document.getElementById('save-q-btn').innerText = '確認新增題目';
+            document.getElementById('cancel-edit-q-btn').classList.add('hidden');
+        }
+
+        function moveQuestionOrder(index, direction) {
+            const targetIndex = index + direction;
+            if (targetIndex < 0 || targetIndex >= questionBank.length) return;
+            const temp = questionBank[index];
+            questionBank[index] = questionBank[targetIndex];
+            questionBank[targetIndex] = temp;
+            localStorage.setItem('local_question_bank', JSON.stringify(questionBank));
             renderTeacherQuestionList();
         }
 
@@ -724,6 +896,7 @@
             if (confirm("確定要刪除這道題目嗎？")) {
                 questionBank = questionBank.filter(q => q.id !== qId);
                 localStorage.setItem('local_question_bank', JSON.stringify(questionBank));
+                if (editingQuestionId === qId) cancelEditQuestion();
                 renderTeacherQuestionList();
             }
         }
@@ -735,8 +908,15 @@
             
             container.innerHTML = questionBank.map((q, idx) => `
                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 relative space-y-2">
-                    <button onclick="deleteQuestion(${q.id})" class="absolute top-4 right-4 text-rose-500 hover:text-rose-700 text-sm font-bold"><i class="fa-solid fa-trash"></i> 刪除</button>
-                    <p class="font-bold text-slate-800">出題順序 #${idx + 1}</p>
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <p class="font-bold text-slate-800">出題順序 #${idx + 1}</p>
+                        <div class="flex items-center gap-2 text-xs">
+                            <button onclick="moveQuestionOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded border bg-white hover:bg-slate-100 disabled:opacity-30 font-bold">上移</button>
+                            <button onclick="moveQuestionOrder(${idx}, 1)" ${idx === questionBank.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded border bg-white hover:bg-slate-100 disabled:opacity-30 font-bold">下移</button>
+                            <button onclick="startEditQuestion(${q.id})" class="text-amber-600 hover:text-amber-800 font-bold px-2 py-1"><i class="fa-solid fa-pen"></i> 編輯</button>
+                            <button onclick="deleteQuestion(${q.id})" class="text-rose-500 hover:text-rose-700 font-bold px-2 py-1"><i class="fa-solid fa-trash"></i> 刪除</button>
+                        </div>
+                    </div>
                     <div class="bg-teal-50/50 p-3 rounded-lg border border-teal-100 text-xs text-slate-700 whitespace-pre-wrap"><strong>閱讀文本：</strong>${q.text}</div>
                     <p class="font-bold text-slate-800 text-sm mt-1"><strong>提問：</strong>${q.question}</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-slate-600">
@@ -748,6 +928,41 @@
                     <p class="text-xs text-amber-700 bg-amber-50 p-2 rounded border border-amber-200 mt-1"><strong>解析：</strong>${q.explanation}</p>
                 </div>
             `).join('');
+        }
+
+        function startQuizTimer() {
+            if (quizTimerInterval) clearInterval(quizTimerInterval);
+            quizTimerSeconds = 0;
+            updateQuizTimerLabel();
+            quizTimerInterval = setInterval(() => {
+                quizTimerSeconds += 1;
+                updateQuizTimerLabel();
+            }, 1000);
+        }
+
+        function updateQuizTimerLabel() {
+            const mins = String(Math.floor(quizTimerSeconds / 60)).padStart(2, '0');
+            const secs = String(quizTimerSeconds % 60).padStart(2, '0');
+            const el = document.getElementById('quiz-timer-display');
+            if (el) el.innerText = `${mins}:${secs}`;
+        }
+
+        function updateQuizProgressBar() {
+            const total = currentDailyQuiz.length;
+            if (total === 0) {
+                document.getElementById('quiz-progress-text').innerText = '0 / 0 題已作答';
+                document.getElementById('quiz-progress-bar').style.width = '0%';
+                return;
+            }
+            let answered = 0;
+            currentDailyQuiz.forEach(q => {
+                if (document.querySelector(`input[name="daily_q_${q.id}"]:checked`)) {
+                    answered += 1;
+                }
+            });
+            const pct = Math.round((answered / total) * 100);
+            document.getElementById('quiz-progress-text').innerText = `${answered} / ${total} 題已作答`;
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
         }
 
         function toggleAllTeacherQuestions() {
@@ -768,17 +983,17 @@
                 currentDailyQuiz = [];
                 if (desc) desc.innerText = "老師尚未建立題目，請至教師端「文本閱讀與分析 (出題端)」新增題目。";
                 container.innerHTML = '<p class="text-sm text-slate-400 text-center py-6">目前尚無老師設定的測驗題目。</p>';
+                updateQuizProgressBar();
                 return;
             }
 
-            // 依照老師設定的題庫順序出題（不再隨機抽題）
             currentDailyQuiz = showAllTeacherQuestions ? [...questionBank] : questionBank.slice(0, 5);
             if (desc) {
                 desc.innerText = `目前依老師出題順序呈現 ${currentDailyQuiz.length} 題（題庫共 ${questionBank.length} 題）。作答完畢並繳交測驗後，即可解鎖並展開各題的詳細解析！每答對一題得 10 點。`;
             }
 
             questionComments = JSON.parse(localStorage.getItem('local_question_comments')) || [];
-            hasSubmittedCurrentQuiz = false;
+            startQuizTimer();
 
             container.innerHTML = currentDailyQuiz.map((q, idx) => {
                 const qComments = questionComments.filter(c => c.questionId === q.id);
@@ -799,7 +1014,7 @@
                     <div class="space-y-2 pl-2">
                         ${q.options.map((opt, optIdx) => `
                             <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-teal-50 transition cursor-pointer text-sm">
-                                <input type="radio" name="daily_q_${q.id}" value="${optIdx}" class="text-teal-600 focus:ring-teal-500 w-4 h-4">
+                                <input type="radio" name="daily_q_${q.id}" value="${optIdx}" onchange="updateQuizProgressBar()" class="text-teal-600 focus:ring-teal-500 w-4 h-4">
                                 <span class="font-bold text-slate-600">${['A', 'B', 'C', 'D'][optIdx]}.</span>
                                 <span class="text-slate-700">${opt}</span>
                             </label>
@@ -835,6 +1050,8 @@
                 </div>
             `;
             }).join('');
+
+            updateQuizProgressBar();
         }
 
         function postQuestionComment(qId, qText) {
@@ -891,7 +1108,7 @@
                 if (expBox) expBox.classList.remove('hidden');
             });
 
-            hasSubmittedCurrentQuiz = true;
+            if (quizTimerInterval) clearInterval(quizTimerInterval);
 
             const earnedPoints = correctCount * 10;
             studentPoints = JSON.parse(localStorage.getItem('local_student_points')) || {};
@@ -903,6 +1120,7 @@
             const submission = {
                 id: Date.now(),
                 date: new Date().toLocaleString('zh-TW'),
+                elapsedSeconds: quizTimerSeconds,
                 studentId: currentUser.id,
                 studentName: currentUser.name,
                 studentClass: currentUser.class,
@@ -916,7 +1134,7 @@
             quizSubmissions.unshift(submission);
             localStorage.setItem('local_quiz_submissions', JSON.stringify(quizSubmissions));
 
-            alert(`測驗繳交成功！您的得分：${Math.round(score)} 分\n🎉 恭喜獲得獎勵點數 +${earnedPoints} 點！各題詳細解析已為您解鎖展開。`);
+            alert(`測驗繳交成功！您的得分：${Math.round(score)} 分（用時 ${quizTimerSeconds} 秒）\n🎉 恭喜獲得獎勵點數 +${earnedPoints} 點！各題詳細解析已為您解鎖展開。`);
             loadStudentQuizHistory();
             renderStudentAccuracyStats();
             renderStudentMistakesList();
@@ -971,11 +1189,12 @@
                         const subTotal = sub.details.length;
                         const subCorrect = sub.details.filter(d => d.isCorrect).length;
                         const subRate = subTotal > 0 ? Math.round((subCorrect / subTotal) * 100) : 0;
+                        const timeText = typeof sub.elapsedSeconds === 'number' ? `・用時 ${sub.elapsedSeconds} 秒` : '';
                         return `
                             <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-wrap justify-between items-center gap-2 text-xs">
                                 <div>
                                     <span class="font-bold text-slate-800">第 ${mySubs.length - idx} 次測驗</span>
-                                    <span class="text-slate-400 ml-2">${sub.date}</span>
+                                    <span class="text-slate-400 ml-2">${sub.date}${timeText}</span>
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <span class="text-teal-700 font-bold">答對 ${subCorrect}/${subTotal} 題（${subRate}%）</span>
@@ -988,18 +1207,34 @@
             `;
         }
 
+        function toggleMistakeMastered(mistakeKey) {
+            masteredMistakes = JSON.parse(localStorage.getItem('local_mastered_mistakes')) || {};
+            if (!masteredMistakes[currentUser.id]) masteredMistakes[currentUser.id] = {};
+            masteredMistakes[currentUser.id][mistakeKey] = !masteredMistakes[currentUser.id][mistakeKey];
+            localStorage.setItem('local_mastered_mistakes', JSON.stringify(masteredMistakes));
+            renderStudentMistakesList();
+        }
+
         function renderStudentMistakesList() {
             quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
             questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || base50Questions;
+            masteredMistakes = JSON.parse(localStorage.getItem('local_mastered_mistakes')) || {};
+            const myMastered = masteredMistakes[currentUser.id] || {};
+            const filterVal = document.getElementById('mistake-filter-select') ? document.getElementById('mistake-filter-select').value : 'all';
+
             const mySubs = quizSubmissions.filter(s => s.studentId === currentUser.id);
             const container = document.getElementById('student-mistakes-list');
 
             const mistakes = [];
             mySubs.forEach(sub => {
-                sub.details.forEach(d => {
+                sub.details.forEach((d, dIdx) => {
                     if (!d.isCorrect) {
                         const bankItem = questionBank.find(q => q.id === d.questionId);
+                        const mistakeKey = `${sub.id}_${d.questionId}_${dIdx}`;
+                        const isMastered = !!myMastered[mistakeKey];
                         mistakes.push({
+                            key: mistakeKey,
+                            isMastered,
                             date: sub.date,
                             text: d.text || (bankItem ? bankItem.text : ''),
                             question: d.question,
@@ -1012,13 +1247,19 @@
                 });
             });
 
-            if (mistakes.length === 0) {
-                container.innerHTML = '<p class="text-sm text-slate-400 text-center py-6">太棒了！目前沒有錯題紀錄，繼續保持！</p>';
+            const filtered = mistakes.filter(m => {
+                if (filterVal === 'pending') return !m.isMastered;
+                if (filterVal === 'mastered') return m.isMastered;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<p class="text-sm text-slate-400 text-center py-6">目前此篩選條件下沒有錯題紀錄！</p>';
                 return;
             }
 
             const labels = ['A', 'B', 'C', 'D'];
-            container.innerHTML = mistakes.map((m, idx) => {
+            container.innerHTML = filtered.map((m, idx) => {
                 const stuChoiceText = m.userAnswer >= 0 && m.options[m.userAnswer]
                     ? `${labels[m.userAnswer]}. ${m.options[m.userAnswer]}`
                     : '未作答';
@@ -1028,9 +1269,19 @@
 
                 return `
                     <div class="bg-rose-50/40 p-5 rounded-2xl border border-rose-200 space-y-3">
-                        <div class="flex justify-between items-center text-xs text-slate-500 border-b border-rose-100 pb-2">
-                            <span class="font-bold text-rose-700"><i class="fa-solid fa-bookmark mr-1"></i>錯題 #${idx + 1}</span>
-                            <span>作答時間：${m.date}</span>
+                        <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-500 border-b border-rose-100 pb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-rose-700"><i class="fa-solid fa-bookmark mr-1"></i>錯題 #${idx + 1}</span>
+                                <span class="px-2 py-0.5 rounded-full font-bold ${m.isMastered ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                    ${m.isMastered ? '已弄懂' : '待加強'}
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span>作答時間：${m.date}</span>
+                                <button onclick="toggleMistakeMastered('${m.key}')" class="bg-white hover:bg-slate-100 text-slate-700 border px-2.5 py-1 rounded-lg font-bold transition">
+                                    ${m.isMastered ? '標記為待加強' : '標記為已弄懂'}
+                                </button>
+                            </div>
                         </div>
                         ${m.text ? `<div class="bg-white p-3.5 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed whitespace-pre-wrap">${m.text}</div>` : ''}
                         <p class="font-bold text-slate-800 text-sm">${m.question}</p>
@@ -1046,9 +1297,24 @@
             }).join('');
         }
 
+        function loadStudentPersonalNotes() {
+            studentNotes = JSON.parse(localStorage.getItem('local_student_notes')) || {};
+            const area = document.getElementById('student-personal-notes');
+            if (area) area.value = studentNotes[currentUser.id] || '';
+        }
+
+        function saveStudentPersonalNotes() {
+            studentNotes = JSON.parse(localStorage.getItem('local_student_notes')) || {};
+            const area = document.getElementById('student-personal-notes');
+            studentNotes[currentUser.id] = area ? area.value : '';
+            localStorage.setItem('local_student_notes', JSON.stringify(studentNotes));
+            alert('個人國文筆記已儲存！');
+        }
+
         function renderRewardShop() {
             studentPoints = JSON.parse(localStorage.getItem('local_student_points')) || {};
             rewardRedemptions = JSON.parse(localStorage.getItem('local_reward_redemptions')) || [];
+            rewardCatalog = JSON.parse(localStorage.getItem('local_reward_catalog')) || defaultRewards;
             const currentPts = studentPoints[currentUser.id] || 0;
             updateStudentPointsDisplay();
 
@@ -1060,7 +1326,7 @@
                         <div class="space-y-1.5">
                             <div class="flex justify-between items-start gap-2">
                                 <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
-                                    <i class="fa-solid ${item.icon} text-amber-500"></i>
+                                    <i class="fa-solid ${item.icon || 'fa-gift'} text-amber-500"></i>
                                     <span>${item.title}</span>
                                 </h4>
                                 <span class="bg-amber-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shrink-0">${item.cost} 點</span>
@@ -1092,6 +1358,7 @@
         }
 
         function redeemReward(rewardId) {
+            rewardCatalog = JSON.parse(localStorage.getItem('local_reward_catalog')) || defaultRewards;
             const reward = rewardCatalog.find(r => r.id === rewardId);
             if (!reward) return;
 
@@ -1121,6 +1388,76 @@
 
             alert(`兌換成功！「${reward.title}」已扣除 ${reward.cost} 點，可至兌換紀錄查看。`);
             renderRewardShop();
+        }
+
+        function addCustomReward() {
+            const title = document.getElementById('new-reward-title').value.trim();
+            const cost = parseInt(document.getElementById('new-reward-cost').value, 10);
+            const desc = document.getElementById('new-reward-desc').value.trim() || '憑兌換紀錄向老師領取。';
+
+            if (!title || isNaN(cost) || cost <= 0) {
+                alert('請輸入有效的獎勵名稱與正整數點數！');
+                return;
+            }
+
+            rewardCatalog = JSON.parse(localStorage.getItem('local_reward_catalog')) || defaultRewards;
+            rewardCatalog.push({
+                id: 'r_' + Date.now(),
+                title,
+                cost,
+                desc,
+                icon: 'fa-award'
+            });
+            localStorage.setItem('local_reward_catalog', JSON.stringify(rewardCatalog));
+
+            document.getElementById('new-reward-title').value = '';
+            document.getElementById('new-reward-cost').value = '';
+            document.getElementById('new-reward-desc').value = '';
+            alert('已新增獎勵品項！');
+            renderTeacherRewardsManagement();
+        }
+
+        function deleteRewardItem(rewardId) {
+            if (!confirm('確定要移除這個獎勵品項嗎？')) return;
+            rewardCatalog = JSON.parse(localStorage.getItem('local_reward_catalog')) || defaultRewards;
+            rewardCatalog = rewardCatalog.filter(r => r.id !== rewardId);
+            localStorage.setItem('local_reward_catalog', JSON.stringify(rewardCatalog));
+            renderTeacherRewardsManagement();
+        }
+
+        function renderTeacherRewardsManagement() {
+            rewardCatalog = JSON.parse(localStorage.getItem('local_reward_catalog')) || defaultRewards;
+            rewardRedemptions = JSON.parse(localStorage.getItem('local_reward_redemptions')) || [];
+
+            const catalogContainer = document.getElementById('teacher-reward-catalog');
+            catalogContainer.innerHTML = rewardCatalog.map(item => `
+                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex justify-between items-start gap-2 text-xs">
+                    <div>
+                        <p class="font-bold text-slate-800 text-sm">${item.title} <span class="text-amber-600 ml-1">(${item.cost} 點)</span></p>
+                        <p class="text-slate-600 mt-1">${item.desc}</p>
+                    </div>
+                    <button onclick="deleteRewardItem('${item.id}')" class="text-rose-500 hover:text-rose-700 font-bold shrink-0"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
+
+            const redListContainer = document.getElementById('teacher-redemption-list');
+            const classRedemptions = rewardRedemptions.filter(r => r.studentClass === currentUser.homeroom);
+            if (classRedemptions.length === 0) {
+                redListContainer.innerHTML = '<p class="text-xs text-slate-400 py-3 text-center">本班目前尚無學生兌換獎勵紀錄。</p>';
+            } else {
+                redListContainer.innerHTML = classRedemptions.map(r => `
+                    <div class="bg-amber-50/50 p-3 rounded-xl border border-amber-200 flex flex-wrap justify-between items-center gap-2 text-xs">
+                        <div>
+                            <span class="font-bold text-slate-800">${r.studentId} ${r.studentName}</span>
+                            <span class="text-slate-600 ml-2">兌換「${r.rewardTitle}」</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-rose-600 font-bold">-${r.cost} 點</span>
+                            <span class="text-slate-400">${r.date}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
         }
 
         function loadStudentQuizHistory() {
@@ -1165,11 +1502,72 @@
             `).join('');
         }
 
+        function exportStudentSummaryTxt() {
+            quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
+            studentPoints = JSON.parse(localStorage.getItem('local_student_points')) || {};
+            const mySubs = quizSubmissions.filter(s => s.studentId === currentUser.id);
+            const pts = studentPoints[currentUser.id] || 0;
+
+            let totalQ = 0;
+            let totalC = 0;
+            mySubs.forEach(s => s.details.forEach(d => {
+                totalQ += 1;
+                if (d.isCorrect) totalC += 1;
+            }));
+            const rate = totalQ > 0 ? Math.round((totalC / totalQ) * 100) : 0;
+
+            const lines = [
+                `國文素養與回饋工作坊 — 個人學習歷程摘要`,
+                `姓名：${currentUser.name}（${currentUser.class}班／學號：${currentUser.id}）`,
+                `目前可用點數：${pts} 點`,
+                `累計作答題數：${totalQ} 題｜答對：${totalC} 題｜整體答對率：${rate}%`,
+                `========================================`,
+                ...mySubs.map((s, i) => `【第 ${mySubs.length - i} 次測驗】${s.date}｜得分：${s.score} 分｜獲得：+${s.earnedPoints} 點${s.teacherComment ? `\n老師評語：${s.teacherComment}` : ''}`)
+            ];
+
+            const blob = new Blob([lines.join('\n\n')], { type: 'text/plain;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${currentUser.id}_${currentUser.name}_學習摘要.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
         function loadQuizDataAnalytics() {
             quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
             questionBank = JSON.parse(localStorage.getItem('local_question_bank')) || base50Questions;
             studentPoints = JSON.parse(localStorage.getItem('local_student_points')) || {};
             questionComments = JSON.parse(localStorage.getItem('local_question_comments')) || [];
+
+            const classSubs = quizSubmissions.filter(sub => sub.studentClass === currentUser.homeroom);
+            let classTotalQ = 0;
+            let classCorrectQ = 0;
+            classSubs.forEach(sub => {
+                sub.details.forEach(d => {
+                    classTotalQ += 1;
+                    if (d.isCorrect) classCorrectQ += 1;
+                });
+            });
+            const classAccuracy = classTotalQ > 0 ? Math.round((classCorrectQ / classTotalQ) * 100) : 0;
+
+            const summaryCards = document.getElementById('teacher-class-summary-cards');
+            if (summaryCards) {
+                summaryCards.innerHTML = `
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <p class="text-xs font-bold text-slate-500">本班繳交測驗次數</p>
+                        <p class="text-2xl font-extrabold text-slate-800 mt-1">${classSubs.length} 次</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <p class="text-xs font-bold text-slate-500">本班累計作答題數</p>
+                        <p class="text-2xl font-extrabold text-teal-700 mt-1">${classTotalQ} 題</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <p class="text-xs font-bold text-slate-500">本班整體答對比例</p>
+                        <p class="text-2xl font-extrabold text-rose-600 mt-1">${classAccuracy}%</p>
+                    </div>
+                `;
+            }
 
             const pointsContainer = document.getElementById('teacher-points-ranking');
             const homeroomStudents = dbStudents.filter(s => s.class === currentUser.homeroom);
@@ -1208,7 +1606,6 @@
 
             // 依據學生在此網站內實際作答紀錄計算各題答對比例
             let qStatsMap = {};
-            const classSubs = quizSubmissions.filter(sub => sub.studentClass === currentUser.homeroom);
             classSubs.forEach(sub => {
                 sub.details.forEach(d => {
                     const key = d.question;
@@ -1286,6 +1683,41 @@
                     </div>
                 </div>
             `).join('');
+        }
+
+        function exportSubmissionsCsv() {
+            quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
+            const classSubs = quizSubmissions.filter(s => s.studentClass === currentUser.homeroom);
+            if (classSubs.length === 0) {
+                alert('目前沒有本班學生的作答紀錄可匯出！');
+                return;
+            }
+
+            const rows = [['班級', '學號', '姓名', '繳交時間', '得分', '獲得點數', '答對題數', '作答總題數', '老師評語']];
+            classSubs.forEach(s => {
+                const totalQ = s.details.length;
+                const correctQ = s.details.filter(d => d.isCorrect).length;
+                rows.push([
+                    s.studentClass,
+                    s.studentId,
+                    s.studentName,
+                    s.date,
+                    s.score,
+                    s.earnedPoints || 0,
+                    correctQ,
+                    totalQ,
+                    (s.teacherComment || '').replace(/[\r\n,]+/g, ' ')
+                ]);
+            });
+
+            const csvContent = '\uFEFF' + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${currentUser.homeroom}班_作答紀錄統計.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
         }
 
         function submitQuizComment(subId, btnElement) {
