@@ -29,7 +29,7 @@
             </div>
             <nav class="flex items-center gap-2 sm:gap-3">
                 <button onclick="openSyncModal()" class="text-xs sm:text-sm bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2.5 py-1.5 rounded-lg font-bold transition shrink-0">
-                    <i class="fa-solid fa-arrows-rotate mr-1"></i>跨裝置同步
+                    <i class="fa-solid fa-key mr-1"></i>跨裝置繼承
                 </button>
                 <button id="logout-btn" onclick="logout()" class="hidden text-xs sm:text-sm text-slate-600 hover:text-rose-600 font-bold transition shrink-0">
                     <i class="fa-solid fa-right-from-bracket"></i> 安全登出
@@ -41,34 +41,32 @@
     <!-- 全域提醒橫幅 -->
     <div id="logout-reminder" class="hidden bg-gradient-to-r from-amber-100 via-rose-100 to-teal-100 text-slate-800 text-xs sm:text-sm py-1.5 sm:py-2 px-3 sm:px-4 text-center border-b border-amber-200/80">
         <i class="fa-solid fa-wand-magic-sparkles mr-1 text-rose-500"></i>
-        <strong>翻轉教室小提醒：</strong> 跨裝置（電腦／手機／平板）請使用上方「跨裝置同步」轉移資料；使用完畢請點擊「安全登出」。
+        <strong>翻轉教室小提醒：</strong> 切換電腦、平板或手機時，可使用上方「跨裝置繼承」輸入簡短繼承碼；離開座位請點擊「安全登出」。
     </div>
 
-    <!-- 跨裝置同步視窗 -->
-    <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-5 sm:p-6 border border-indigo-100 space-y-4 max-h-[90vh] overflow-y-auto">
+    <!-- 跨裝置繼承視窗（簡化版繼承碼） -->
+    <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-4 sm:p-6 border border-indigo-100 space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b pb-2.5">
-                <h3 class="font-extrabold text-base sm:text-lg text-indigo-900"><i class="fa-solid fa-arrows-rotate text-indigo-600 mr-2"></i>跨裝置資料同步（電腦 ↔ 手機／平板）</h3>
+                <h3 class="font-extrabold text-base sm:text-lg text-indigo-900"><i class="fa-solid fa-key text-indigo-600 mr-2"></i>跨裝置繼承碼</h3>
                 <button onclick="closeSyncModal()" class="text-slate-400 hover:text-slate-700 text-lg"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <p class="text-xs text-slate-600 leading-relaxed">
-                網頁資料預設存於各裝置瀏覽器中。若您在<strong>電腦端</strong>新增了題目、活動、問卷或作答紀錄，想在<strong>手機／平板</strong>上看到相同內容：
-                <br>1. 在電腦端點選「產生同步碼」並複製。
-                <br>2. 在手機或平板開啟本網站，點選「跨裝置同步」貼上同步碼並按「套用同步碼」。
+                在目前裝置按「產生繼承碼」並複製；在另一台裝置貼上繼承碼後按「立即繼承」，即可帶入題庫、公告、作答、點數、獎勵與批改紀錄。
             </p>
             <div class="space-y-2">
-                <div class="flex justify-between items-center">
-                    <label class="text-xs font-bold text-slate-700">同步碼（JSON 資料）</label>
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <label class="text-xs font-bold text-slate-700">繼承碼</label>
                     <div class="flex gap-2">
-                        <button onclick="generateSyncCode()" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1 rounded-lg">產生同步碼</button>
-                        <button onclick="copySyncCode()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1 rounded-lg border">複製</button>
+                        <button onclick="generateSyncCode()" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1.5 rounded-lg transition">產生繼承碼</button>
+                        <button onclick="copySyncCode()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-lg border transition">複製</button>
                     </div>
                 </div>
-                <textarea id="sync-code-textarea" rows="6" placeholder="按「產生同步碼」匯出本機資料，或將其他裝置的同步碼貼在這裡後按「套用同步碼」..." class="w-full p-2.5 border rounded-xl text-xs font-mono bg-slate-50 focus:ring-2 focus:ring-indigo-400 focus:outline-none"></textarea>
+                <textarea id="sync-code-textarea" rows="3" placeholder="點選「產生繼承碼」或在此貼上繼承碼..." class="w-full p-2.5 border rounded-xl text-xs font-mono bg-slate-50 focus:ring-2 focus:ring-indigo-400 focus:outline-none break-all"></textarea>
             </div>
             <div class="flex flex-wrap justify-end gap-2 pt-2 border-t">
-                <button onclick="closeSyncModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">關閉</button>
-                <button onclick="applySyncCode()" class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white shadow">套用同步碼並更新畫面</button>
+                <button onclick="closeSyncModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">關閉</button>
+                <button onclick="applySyncCode()" class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white shadow transition">立即繼承</button>
             </div>
         </div>
     </div>
@@ -89,7 +87,7 @@
                     </div>
                     <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">國文素養與回饋工作坊</h2>
                     <span class="inline-block mt-2 text-[11px] sm:text-xs text-rose-700 font-bold bg-gradient-to-r from-amber-100 to-rose-100 px-3 py-1 rounded-full border border-rose-200">
-                        306班翻轉教學示範・電腦／平板／手機自適應
+                        306班翻轉教學示範・全裝置自適應
                     </span>
                 </div>
 
@@ -98,7 +96,6 @@
                     <button onclick="switchLoginTab('teacher')" id="tab-teacher" class="flex-1 py-2 text-sm sm:text-base font-bold text-slate-400 border-b-2 border-transparent transition">老師登入</button>
                 </div>
 
-                <!-- 學生登入表單 -->
                 <form id="form-student" class="space-y-3.5" onsubmit="handleStudentLogin(event)">
                     <div>
                         <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">1. 選擇 306 班學生</label>
@@ -117,7 +114,6 @@
                     <button type="submit" class="w-full bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-bold py-3 rounded-xl text-sm sm:text-base transition shadow-md">進入國文互動工作坊</button>
                 </form>
 
-                <!-- 老師登入表單 -->
                 <form id="form-teacher" class="space-y-3.5 hidden" onsubmit="handleTeacherLogin(event)">
                     <div>
                         <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">1. 選擇 306 班導師</label>
@@ -141,10 +137,8 @@
         <!-- ================= 系統主畫面區 ================= -->
         <div id="app-content" class="hidden max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-7">
             
-            <!-- 學生端專屬介面 -->
+            <!-- 學生端介面 -->
             <div id="student-section" class="hidden flex flex-col md:grid md:grid-cols-12 gap-4 sm:gap-6 items-start">
-                
-                <!-- 手機／平板橫向分類列（不遮擋輸入與點擊） -->
                 <div class="w-full md:hidden bg-white/95 p-2.5 rounded-2xl shadow-sm border border-amber-100 space-y-2">
                     <div class="flex items-center justify-between px-2 py-1 bg-gradient-to-r from-amber-500 to-rose-500 text-white rounded-xl text-xs font-bold">
                         <span><i class="fa-solid fa-coins mr-1"></i>持有點數：<span id="student-points-display-mobile">0 點</span></span>
@@ -152,33 +146,26 @@
                     </div>
                     <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
                         <button onclick="switchStudentSection('overview')" id="stu-mnav-overview" class="px-3 py-2 rounded-xl font-bold text-xs bg-teal-600 text-white shrink-0">總覽公告</button>
-                        <button onclick="switchStudentSection('activities')" id="stu-mnav-activities" class="px-3 py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 shrink-0">課程活動</button>
                         <button onclick="switchStudentSection('quiz')" id="stu-mnav-quiz" class="px-3 py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 shrink-0">測驗挑戰</button>
                         <button onclick="switchStudentSection('leaderboard')" id="stu-mnav-leaderboard" class="px-3 py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 shrink-0">點數排行</button>
-                        <button onclick="switchStudentSection('survey')" id="stu-mnav-survey" class="px-3 py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 shrink-0">量化問卷</button>
+                        <button onclick="switchStudentSection('survey')" id="stu-mnav-survey" class="px-3 py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 shrink-0">課後問卷</button>
                         <button onclick="switchStudentSection('reflection')" id="stu-mnav-reflection" class="px-3 py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 shrink-0">課程心得</button>
-                        <button onclick="switchStudentSection('accuracy')" id="stu-mnav-accuracy" class="px-3 py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 shrink-0">答對率</button>
                         <button onclick="switchStudentSection('mistakes')" id="stu-mnav-mistakes" class="px-3 py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 shrink-0">錯題整理</button>
                         <button onclick="switchStudentSection('notes')" id="stu-mnav-notes" class="px-3 py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 shrink-0">國學筆記</button>
                         <button onclick="switchStudentSection('rewards')" id="stu-mnav-rewards" class="px-3 py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 shrink-0">獎勵兌換</button>
                     </div>
                 </div>
 
-                <!-- 桌機左側分類清單 -->
                 <aside class="hidden md:block md:col-span-3 bg-white/95 p-4 rounded-2xl shadow-sm border border-amber-100 space-y-3 md:sticky md:top-[76px]">
                     <div class="bg-gradient-to-br from-amber-500 via-rose-500 to-pink-500 text-white p-4 rounded-xl shadow">
                         <p class="text-[11px] text-amber-100 font-bold uppercase tracking-wider">目前持有點數</p>
                         <h3 id="student-points-display" class="text-2xl font-extrabold mt-0.5">0 點</h3>
                         <p class="text-[11px] text-amber-100 mt-1">答對 +5 點（全對再 +15）・問卷／心得各 +5 點</p>
                     </div>
-
                     <div class="space-y-1 pt-1">
-                        <p class="text-xs font-bold text-slate-400 px-3 py-1 uppercase tracking-wider">互動學習清單</p>
+                        <p class="text-xs font-bold text-slate-400 px-3 py-1 uppercase tracking-wider">學生學習清單</p>
                         <button onclick="switchStudentSection('overview')" id="stu-nav-overview" class="w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-sm bg-teal-50 text-teal-700 flex items-center gap-2.5 transition">
                             <i class="fa-solid fa-house w-4 text-center"></i><span>總覽與公告</span>
-                        </button>
-                        <button onclick="switchStudentSection('activities')" id="stu-nav-activities" class="w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-indigo-50/70 flex items-center gap-2.5 transition">
-                            <i class="fa-solid fa-rocket w-4 text-center"></i><span>課程活動區</span>
                         </button>
                         <button onclick="switchStudentSection('quiz')" id="stu-nav-quiz" class="w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-amber-50/60 flex items-center gap-2.5 transition">
                             <i class="fa-solid fa-book-bookmark w-4 text-center"></i><span>老師出題／期末測驗</span>
@@ -192,9 +179,6 @@
                         <button onclick="switchStudentSection('reflection')" id="stu-nav-reflection" class="w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-rose-50/70 flex items-center gap-2.5 transition">
                             <i class="fa-solid fa-feather w-4 text-center"></i><span>課程心得撰寫</span>
                         </button>
-                        <button onclick="switchStudentSection('accuracy')" id="stu-nav-accuracy" class="w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-sky-50/70 flex items-center gap-2.5 transition">
-                            <i class="fa-solid fa-chart-line w-4 text-center"></i><span>答對率統整區</span>
-                        </button>
                         <button onclick="switchStudentSection('mistakes')" id="stu-nav-mistakes" class="w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-rose-50/60 flex items-center gap-2.5 transition">
                             <i class="fa-solid fa-circle-xmark w-4 text-center"></i><span>學生錯題整理</span>
                         </button>
@@ -207,10 +191,7 @@
                     </div>
                 </aside>
 
-                <!-- 右側獨立內容區塊 -->
                 <div class="w-full md:col-span-9 space-y-4 sm:space-y-6">
-
-                    <!-- 區塊 1：總覽與公告 -->
                     <div id="stu-panel-overview" class="space-y-4 sm:space-y-6">
                         <div class="bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 text-white p-4 sm:p-6 rounded-2xl shadow-md border border-rose-300 space-y-2">
                             <div class="flex items-center justify-between gap-2">
@@ -223,90 +204,36 @@
                             <p id="student-announcement-text" class="text-xs sm:text-sm leading-relaxed whitespace-pre-wrap font-medium">目前尚無課程公告。</p>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-                            <button onclick="switchStudentSection('activities')" class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white p-4 rounded-2xl shadow-sm hover:shadow-md transition text-left space-y-1">
-                                <p class="text-xs text-indigo-100 font-bold"><i class="fa-solid fa-rocket mr-1"></i>課前準備與互動</p>
-                                <p class="text-sm sm:text-base font-extrabold">課程活動／Slido／Kahoot</p>
-                            </button>
-                            <button onclick="switchStudentSection('quiz')" class="bg-gradient-to-br from-teal-500 to-emerald-600 text-white p-4 rounded-2xl shadow-sm hover:shadow-md transition text-left space-y-1">
-                                <p class="text-xs text-teal-100 font-bold"><i class="fa-solid fa-bolt mr-1"></i>測驗挑戰</p>
-                                <p class="text-sm sm:text-base font-extrabold">老師出題／期末測驗</p>
-                            </button>
-                            <button onclick="switchStudentSection('leaderboard')" class="bg-gradient-to-br from-amber-500 to-rose-500 text-white p-4 rounded-2xl shadow-sm hover:shadow-md transition text-left space-y-1">
-                                <p class="text-xs text-amber-100 font-bold"><i class="fa-solid fa-trophy mr-1"></i>競技挑戰</p>
-                                <p class="text-sm sm:text-base font-extrabold">查看持有點數排行榜</p>
-                            </button>
-                        </div>
-
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-                            <section class="bg-gradient-to-br from-amber-50 to-orange-100/70 p-4 sm:p-6 rounded-2xl shadow-sm border border-amber-200 flex flex-col justify-between">
-                                <div>
-                                    <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-                                        <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/80 px-3 py-1 rounded-full"><i class="fa-solid fa-book-open"></i> 每日文學與勵志文本</span>
-                                        <div class="flex items-center gap-2">
-                                            <button onclick="fetchDailyQuote()" class="text-xs text-amber-800 hover:text-amber-950 bg-white/90 px-2 py-0.5 rounded border border-amber-200 font-bold transition"><i class="fa-solid fa-shuffle"></i> 換一則</button>
-                                            <a id="quote-source" href="#" target="_blank" class="text-xs text-slate-600 hover:text-amber-800 border-b border-slate-400 pb-0.5 transition font-medium"><i class="fa-solid fa-magnifying-glass"></i> 搜尋出處</a>
-                                        </div>
-                                    </div>
-                                    <div id="quote-display">
-                                        <p id="quote-content" class="text-slate-800 mt-2 leading-relaxed text-sm sm:text-base font-bold">載入中...</p>
-                                        <p id="quote-author" class="text-slate-600 mt-2 text-xs sm:text-sm font-medium"></p>
-                                    </div>
+                        <section class="bg-gradient-to-br from-amber-50 to-orange-100/70 p-4 sm:p-6 rounded-2xl shadow-sm border border-amber-200">
+                            <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/80 px-3 py-1 rounded-full"><i class="fa-solid fa-book-open"></i> 每日文學與勵志文本</span>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="fetchDailyQuote()" class="text-xs text-amber-800 hover:text-amber-950 bg-white/90 px-2 py-0.5 rounded border border-amber-200 font-bold transition"><i class="fa-solid fa-shuffle"></i> 換一則</button>
+                                    <a id="quote-source" href="#" target="_blank" class="text-xs text-slate-600 hover:text-amber-800 border-b border-slate-400 pb-0.5 transition font-medium"><i class="fa-solid fa-magnifying-glass"></i> 搜尋出處</a>
                                 </div>
-                            </section>
-
-                            <section class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-4 sm:p-6 rounded-2xl shadow-sm border border-indigo-800/50 text-white flex flex-col justify-between">
-                                <div>
-                                    <div class="flex items-center gap-2 text-emerald-400 mb-2">
-                                        <i class="fa-brands fa-spotify text-xl sm:text-2xl"></i>
-                                        <span class="font-bold text-sm text-white">Spotify 專注讀書音樂專區</span>
-                                    </div>
-                                    <p class="text-xs text-slate-300 mb-4">點擊下方按鈕，直接在 Spotify 開啟專注放鬆音樂播放清單，搭配翻轉閱讀更專心！</p>
-                                </div>
-                                <a href="https://open.spotify.com/artist/1eDIWVJt7ZWKsrXw5WVNsN" target="_blank" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold py-2.5 sm:py-3 px-4 rounded-xl transition shadow flex items-center justify-center gap-2 text-xs sm:text-sm">
-                                    <i class="fa-solid fa-headphones"></i>
-                                    <span>前往 Spotify 聆聽專注音樂</span>
-                                </a>
-                            </section>
-                        </div>
+                            </div>
+                            <p id="quote-content" class="text-slate-800 mt-2 leading-relaxed text-sm sm:text-base font-bold">載入中...</p>
+                            <p id="quote-author" class="text-slate-600 mt-2 text-xs sm:text-sm font-medium"></p>
+                        </section>
 
                         <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200">
-                            <div class="flex flex-wrap justify-between items-center gap-2 mb-4 border-b pb-2">
-                                <h3 class="text-base sm:text-lg font-bold text-slate-800"><i class="fa-solid fa-award text-amber-500 mr-2"></i>我的測驗歷史與老師回饋</h3>
-                                <button onclick="exportStudentSummaryTxt()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-lg border transition">
-                                    <i class="fa-solid fa-download mr-1"></i>下載學習歷程摘要
-                                </button>
-                            </div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-800 mb-4 border-b pb-2"><i class="fa-solid fa-award text-amber-500 mr-2"></i>我的測驗歷史與老師評語批改</h3>
                             <div id="student-quiz-history" class="space-y-3"></div>
                         </section>
                     </div>
 
-                    <!-- 區塊 2：課程活動區 -->
-                    <div id="stu-panel-activities" class="hidden space-y-6">
-                        <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-indigo-200 space-y-4">
-                            <div class="border-b pb-3">
-                                <h3 class="text-lg sm:text-xl font-bold text-indigo-900"><i class="fa-solid fa-rocket text-indigo-600 mr-2"></i>課程活動區（課前檔案與 Slido／Kahoot）</h3>
-                                <p class="text-xs text-slate-500 mt-1">每次課前可在此下載老師上傳的補充檔案，並直接點選 Slido 或 Kahoot! 參與課堂互動。</p>
-                            </div>
-                            <div id="student-activities-list" class="space-y-3"></div>
-                        </section>
-                    </div>
-
-                    <!-- 區塊 3：測驗區 -->
                     <div id="stu-panel-quiz" class="hidden space-y-6">
                         <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5">
                             <div class="flex flex-wrap justify-between items-start gap-2 border-b pb-3">
                                 <div>
                                     <div class="flex flex-wrap items-center gap-2">
                                         <h3 class="text-lg sm:text-xl font-bold text-slate-800"><i class="fa-solid fa-book-bookmark text-teal-600 mr-2"></i>國文素養測驗區</h3>
-                                        <span id="student-quiz-mode-badge" class="text-xs font-bold px-3 py-0.5 rounded-full bg-teal-100 text-teal-800">一般出題模式</span>
+                                        <span id="student-quiz-mode-badge" class="text-xs font-bold px-3 py-0.5 rounded-full bg-teal-100 text-teal-800">出題模式</span>
                                     </div>
-                                    <p id="quiz-mode-desc" class="text-xs text-slate-500 mt-1">依照老師設定的題目作答。答對一題得 5 點，若全對額外加碼 +15 點！</p>
+                                    <p class="text-xs text-slate-500 mt-1">依照老師設定的題目作答。答對一題得 5 點，全對再加碼 +15 點！</p>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1.5 rounded-lg text-xs font-bold">
-                                        <i class="fa-solid fa-stopwatch mr-1"></i><span id="quiz-timer-display">00:00</span>
-                                    </span>
+                                    <span class="bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-stopwatch mr-1"></i><span id="quiz-timer-display">00:00</span></span>
                                     <button onclick="toggleAllTeacherQuestions()" id="toggle-all-q-btn" class="bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-1.5 rounded-lg text-xs font-bold hover:bg-slate-200 transition">顯示全部題目</button>
                                     <button onclick="loadTeacherQuiz()" class="bg-teal-50 text-teal-700 border border-teal-200 px-2.5 py-1.5 rounded-lg text-xs font-bold hover:bg-teal-100 transition"><i class="fa-solid fa-rotate-right mr-1"></i>重新載入</button>
                                 </div>
@@ -321,298 +248,136 @@
                                     <div id="quiz-progress-bar" class="bg-gradient-to-r from-teal-500 to-amber-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
                                 </div>
                             </div>
-                            
+
                             <div id="quiz-container" class="space-y-4 sm:space-y-6"></div>
 
                             <div class="pt-4 border-t flex justify-end">
                                 <button onclick="submitQuiz()" class="w-full sm:w-auto bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-bold py-3 px-6 rounded-xl transition shadow-md text-sm sm:text-base">
-                                    <i class="fa-solid fa-paper-plane mr-2"></i>繳交測驗、領取點數並解鎖詳解
+                                    <i class="fa-solid fa-paper-plane mr-2"></i>繳交測驗並解鎖詳解
                                 </button>
                             </div>
                         </section>
                     </div>
 
-                    <!-- 區塊 4：持有點數排行榜 -->
                     <div id="stu-panel-leaderboard" class="hidden space-y-6">
                         <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-amber-200 space-y-4">
                             <div class="border-b pb-3">
                                 <h3 class="text-lg sm:text-xl font-bold text-amber-900"><i class="fa-solid fa-trophy text-amber-500 mr-2"></i>306 班持有點數排行榜</h3>
-                                <p class="text-xs text-slate-500 mt-1">看看誰是目前翻轉教室的點數王！累積點數可前往獎勵兌換區兌換專屬獎勵。</p>
+                                <p class="text-xs text-slate-500 mt-1">累積點數可向老師設定的獎勵品項進行兌換。</p>
                             </div>
                             <div id="student-leaderboard-list" class="space-y-3"></div>
                         </section>
                     </div>
 
-                    <!-- 區塊 5：課後量化問卷 -->
                     <div id="stu-panel-survey" class="hidden space-y-6">
                         <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-purple-200 space-y-5">
                             <div class="border-b pb-3">
-                                <h3 class="text-lg sm:text-xl font-bold text-purple-900"><i class="fa-solid fa-poll text-purple-600 mr-2"></i>課後量化問卷（興趣與理解程度）</h3>
-                                <p class="text-xs text-slate-500 mt-1">請以 1～5 分量化評估今天的課程興趣與理解程度（填寫可得 +5 點）！</p>
+                                <h3 class="text-lg sm:text-xl font-bold text-purple-900"><i class="fa-solid fa-poll text-purple-600 mr-2"></i>課後量化問卷</h3>
                             </div>
-
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-4 rounded-2xl border border-purple-200 space-y-3">
-                                    <div class="flex justify-between items-center">
-                                        <label class="text-xs sm:text-sm font-bold text-purple-900">1. 本次課程／閱讀興趣程度</label>
-                                        <span id="stu-interest-val" class="bg-purple-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">4 分</span>
-                                    </div>
-                                    <input type="range" id="stu-interest-range" min="1" max="5" value="4" oninput="document.getElementById('stu-interest-val').innerText = this.value + ' 分'" class="w-full accent-purple-600 cursor-pointer">
-                                    <div class="flex justify-between text-[11px] text-purple-700 font-bold">
-                                        <span>1分 興趣不高</span><span>3分 普通</span><span>5分 非常感興趣</span>
-                                    </div>
+                                <div class="bg-purple-50/60 p-4 rounded-2xl border border-purple-200 space-y-2">
+                                    <div class="flex justify-between items-center"><label class="text-xs sm:text-sm font-bold text-purple-900">1. 課程興趣程度</label><span id="stu-interest-val" class="bg-purple-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">4 分</span></div>
+                                    <input type="range" id="stu-interest-range" min="1" max="5" value="4" oninput="document.getElementById('stu-interest-val').innerText = this.value + ' 分'" class="w-full accent-purple-600">
                                 </div>
-
-                                <div class="bg-gradient-to-br from-teal-50 to-cyan-50 p-4 rounded-2xl border border-teal-200 space-y-3">
-                                    <div class="flex justify-between items-center">
-                                        <label class="text-xs sm:text-sm font-bold text-teal-900">2. 文本與核心概念理解程度</label>
-                                        <span id="stu-understanding-val" class="bg-teal-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">4 分</span>
-                                    </div>
-                                    <input type="range" id="stu-understanding-range" min="1" max="5" value="4" oninput="document.getElementById('stu-understanding-val').innerText = this.value + ' 分'" class="w-full accent-teal-600 cursor-pointer">
-                                    <div class="flex justify-between text-[11px] text-teal-700 font-bold">
-                                        <span>1分 聽不懂</span><span>3分 部分懂</span><span>5分 完全掌握</span>
-                                    </div>
+                                <div class="bg-teal-50/60 p-4 rounded-2xl border border-teal-200 space-y-2">
+                                    <div class="flex justify-between items-center"><label class="text-xs sm:text-sm font-bold text-teal-900">2. 內容理解程度</label><span id="stu-understanding-val" class="bg-teal-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">4 分</span></div>
+                                    <input type="range" id="stu-understanding-range" min="1" max="5" value="4" oninput="document.getElementById('stu-understanding-val').innerText = this.value + ' 分'" class="w-full accent-teal-600">
                                 </div>
                             </div>
-
                             <div id="student-custom-survey-questions" class="space-y-3"></div>
-
                             <div class="pt-3 border-t flex justify-end">
-                                <button onclick="submitCourseSurvey()" class="w-full sm:w-auto bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold px-6 py-2.5 rounded-xl text-xs sm:text-sm transition shadow">
-                                    <i class="fa-solid fa-check-circle mr-1.5"></i>送出課後量化問卷（+5 點）
-                                </button>
+                                <button onclick="submitCourseSurvey()" class="w-full sm:w-auto bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold px-6 py-2.5 rounded-xl text-xs sm:text-sm transition shadow">送出課後量化問卷（+5 點）</button>
                             </div>
-
-                            <div class="pt-4 border-t space-y-2">
-                                <h4 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-clock-rotate-left text-purple-600 mr-1.5"></i>我的問卷填寫紀錄</h4>
-                                <div id="student-survey-history" class="space-y-2"></div>
-                            </div>
+                            <div id="student-survey-history" class="space-y-2 pt-2 border-t"></div>
                         </section>
                     </div>
 
-                    <!-- 區塊 6：課程心得撰寫區 -->
                     <div id="stu-panel-reflection" class="hidden space-y-6">
                         <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-rose-200 space-y-5">
                             <div class="border-b pb-3">
                                 <h3 class="text-lg sm:text-xl font-bold text-rose-900"><i class="fa-solid fa-feather text-rose-500 mr-2"></i>課程心得撰寫區</h3>
-                                <p class="text-xs text-slate-500 mt-1">寫下今天的翻轉閱讀心得或想法，老師會在後台批改回覆（送出可得 +5 點）！</p>
                             </div>
-
-                            <div class="bg-rose-50/40 p-3.5 sm:p-4 rounded-2xl border border-rose-100 space-y-3">
-                                <div class="flex flex-wrap items-center gap-2 text-xs">
-                                    <span class="font-bold text-slate-700">心得主題／心情標籤：</span>
-                                    <select id="stu-reflection-tag" class="p-2 border rounded-xl bg-white font-bold text-rose-700">
-                                        <option value="閱讀啟發">💡 閱讀啟發</option>
-                                        <option value="思辨挑戰">🧠 思辨挑戰</option>
-                                        <option value="生活聯想">🌱 生活聯想</option>
-                                        <option value="疑問請教">❓ 疑問請教</option>
-                                    </select>
-                                </div>
-                                <textarea id="stu-reflection-textarea" rows="4" placeholder="請撰寫您的課程心得..." class="w-full p-3 border rounded-xl text-sm bg-white focus:ring-2 focus:ring-rose-400 focus:outline-none"></textarea>
-                                <div class="flex justify-end">
-                                    <button onclick="submitStudentReflection()" class="w-full sm:w-auto bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white font-bold px-6 py-2.5 rounded-xl text-xs sm:text-sm transition shadow">
-                                        <i class="fa-solid fa-paper-plane mr-1.5"></i>送出課程心得（+5 點）
-                                    </button>
-                                </div>
+                            <div class="bg-rose-50/40 p-4 rounded-2xl border border-rose-100 space-y-3">
+                                <select id="stu-reflection-tag" class="p-2 border rounded-xl bg-white font-bold text-rose-700 text-xs">
+                                    <option value="閱讀啟發">💡 閱讀啟發</option>
+                                    <option value="思辨挑戰">🧠 思辨挑戰</option>
+                                    <option value="生活聯想">🌱 生活聯想</option>
+                                    <option value="疑問請教">❓ 疑問請教</option>
+                                </select>
+                                <textarea id="stu-reflection-textarea" rows="4" placeholder="請撰寫您的課程心得..." class="w-full p-3 border rounded-xl text-sm bg-white"></textarea>
+                                <div class="flex justify-end"><button onclick="submitStudentReflection()" class="w-full sm:w-auto bg-gradient-to-r from-rose-500 to-amber-500 text-white font-bold px-6 py-2.5 rounded-xl text-xs sm:text-sm transition shadow">送出課程心得（+5 點）</button></div>
                             </div>
-
-                            <div class="space-y-3 pt-2">
-                                <h4 class="font-bold text-slate-800 text-sm sm:text-base"><i class="fa-solid fa-comments-dollar text-rose-500 mr-2"></i>我的課程心得與老師批改紀錄</h4>
-                                <div id="student-reflection-list" class="space-y-3"></div>
-                            </div>
+                            <div id="student-reflection-list" class="space-y-3"></div>
                         </section>
                     </div>
 
-                    <!-- 區塊 7：答對率統整區 -->
-                    <div id="stu-panel-accuracy" class="hidden space-y-6">
-                        <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5">
-                            <div class="border-b pb-3">
-                                <h3 class="text-lg sm:text-xl font-bold text-slate-800"><i class="fa-solid fa-chart-line text-teal-600 mr-2"></i>答對率統整區（依出題數量統整・上限 30 題）</h3>
-                                <p class="text-xs text-slate-500 mt-1">依據目前設定的出題數量（最多 30 題）統整您的作答表現與答對率。</p>
-                            </div>
-                            <div id="student-accuracy-stats"></div>
-                        </section>
-                    </div>
-
-                    <!-- 區塊 8：學生錯題整理 -->
                     <div id="stu-panel-mistakes" class="hidden space-y-6">
-                        <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5">
-                            <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
-                                <div>
-                                    <h3 class="text-lg sm:text-xl font-bold text-slate-800"><i class="fa-solid fa-circle-xmark text-rose-500 mr-2"></i>學生錯題整理</h3>
-                                    <p class="text-xs text-slate-500 mt-1">自動收集作答錯誤題目與解析，並可標記複習狀態。</p>
-                                </div>
-                                <select id="mistake-filter-select" onchange="renderStudentMistakesList()" class="p-2 border rounded-xl text-xs font-bold bg-white text-slate-700">
+                        <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                            <div class="flex justify-between items-center border-b pb-3">
+                                <h3 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-circle-xmark text-rose-500 mr-2"></i>學生錯題整理</h3>
+                                <select id="mistake-filter-select" onchange="renderStudentMistakesList()" class="p-2 border rounded-xl text-xs font-bold bg-white">
                                     <option value="all">顯示全部錯題</option>
                                     <option value="pending">只看待加強錯題</option>
                                     <option value="mastered">只看已弄懂錯題</option>
                                 </select>
                             </div>
-                            <div id="student-mistakes-list" class="space-y-4"></div>
+                            <div id="student-mistakes-list" class="space-y-3"></div>
                         </section>
                     </div>
 
-                    <!-- 區塊 9：國學錦囊與筆記 -->
                     <div id="stu-panel-notes" class="hidden space-y-6">
-                        <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5">
-                            <div class="border-b pb-3">
-                                <h3 class="text-lg sm:text-xl font-bold text-slate-800"><i class="fa-solid fa-pen-to-square text-teal-600 mr-2"></i>國學錦囊與個人隨堂筆記</h3>
-                            </div>
-
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div class="bg-teal-50/70 p-4 rounded-2xl border border-teal-200 space-y-2 text-xs">
-                                    <h4 class="font-bold text-teal-900 text-sm"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>常見修辭速查</h4>
-                                    <p><strong>譬喻：</strong>利用「像、彷彿、宛如」連結喻體與喻依，凸顯特質。</p>
-                                    <p><strong>擬人／轉化：</strong>賦予無生命或抽象事物人的動作或另一種形態。</p>
-                                    <p><strong>誇飾／映襯：</strong>放大或縮小特徵強化語氣；透過正反對比凸顯意涵。</p>
-                                </div>
-                                <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200 space-y-2 text-xs">
-                                    <h4 class="font-bold text-amber-900 text-sm"><i class="fa-solid fa-compass mr-1"></i>長文閱讀三步驟</h4>
-                                    <p><strong>1. 抓主旨：</strong>先看首尾段與轉折詞（然而、但是、其實、因此）。</p>
-                                    <p><strong>2. 找依據：</strong>選項推論必須能回到文本找到語句支持。</p>
-                                    <p><strong>3. 辨態度：</strong>留意作者對事件或現象是讚賞、批判、反思或客觀陳述。</p>
-                                </div>
-                            </div>
-
-                            <div class="space-y-2 pt-2">
-                                <label class="block text-sm font-bold text-slate-800">我的個人國文筆記本</label>
-                                <textarea id="student-personal-notes" rows="6" placeholder="在這裡寫下您的成語累積、文言詞彙整理或閱讀心得..." class="w-full p-3.5 border rounded-xl text-sm focus:ring-2 focus:ring-teal-400 focus:outline-none"></textarea>
-                                <div class="flex justify-end">
-                                    <button onclick="saveStudentPersonalNotes()" class="w-full sm:w-auto bg-teal-600 hover:bg-teal-700 text-white font-bold px-5 py-2 rounded-xl text-xs transition shadow">
-                                        <i class="fa-solid fa-floppy-disk mr-1"></i>儲存個人筆記
-                                    </button>
-                                </div>
-                            </div>
+                        <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                            <h3 class="text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-pen-to-square text-teal-600 mr-2"></i>國學錦囊與個人筆記</h3>
+                            <textarea id="student-personal-notes" rows="6" placeholder="整理修辭、文言詞彙或閱讀心得..." class="w-full p-3.5 border rounded-xl text-sm"></textarea>
+                            <div class="flex justify-end"><button onclick="saveStudentPersonalNotes()" class="w-full sm:w-auto bg-teal-600 text-white font-bold px-5 py-2 rounded-xl text-xs">儲存個人筆記</button></div>
                         </section>
                     </div>
 
-                    <!-- 區塊 10：獎勵兌換區 -->
                     <div id="stu-panel-rewards" class="hidden space-y-6">
                         <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5">
                             <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
                                 <div>
                                     <h3 class="text-lg sm:text-xl font-bold text-slate-800"><i class="fa-solid fa-gift text-amber-500 mr-2"></i>獎勵兌換區</h3>
-                                    <p class="text-xs text-slate-500 mt-1">使用累積的持有點數兌換專屬小獎勵。</p>
+                                    <p class="text-xs text-slate-500 mt-1">兌換老師設定的獎勵品項，憑紀錄向老師領取。</p>
                                 </div>
                                 <span id="rewards-balance-badge" class="bg-amber-100 text-amber-800 font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-full border border-amber-200">可用點數：0 點</span>
                             </div>
-
                             <div id="reward-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-
-                            <div class="pt-4 border-t space-y-3">
-                                <h4 class="font-bold text-slate-800 text-sm sm:text-base"><i class="fa-solid fa-clock-rotate-left text-teal-600 mr-2"></i>我的兌換紀錄</h4>
+                            <div class="pt-4 border-t space-y-2">
+                                <h4 class="font-bold text-slate-800 text-sm">我的兌換紀錄</h4>
                                 <div id="student-redemption-history" class="space-y-2"></div>
                             </div>
                         </section>
                     </div>
-
                 </div>
             </div>
 
-            <!-- 老師端專屬介面 -->
+            <!-- ================= 老師端介面（已移除多餘的學生版本視窗） ================= -->
             <div id="teacher-section" class="hidden space-y-4 sm:space-y-6">
                 
                 <div class="flex gap-1.5 overflow-x-auto no-scrollbar border-b border-slate-200 bg-white/95 p-2 rounded-2xl shadow-sm">
-                    <button onclick="switchTeacherTab('philosophy')" id="tea-tab-philosophy" class="px-3.5 py-2.5 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-lightbulb mr-1"></i>教育理念</button>
+                    <button onclick="switchTeacherTab('quizmgmt')" id="tea-tab-quizmgmt" class="px-3.5 py-2.5 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-book-quran mr-1"></i>出題與選題</button>
                     <button onclick="switchTeacherTab('announcement')" id="tea-tab-announcement" class="px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-bullhorn mr-1"></i>課程公告</button>
-                    <button onclick="switchTeacherTab('activitiesmgmt')" id="tea-tab-activitiesmgmt" class="px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-rocket mr-1"></i>課程活動區</button>
-                    <button onclick="switchTeacherTab('quizmgmt')" id="tea-tab-quizmgmt" class="px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-book-quran mr-1"></i>出題與選題</button>
-                    <button onclick="switchTeacherTab('surveymgmt')" id="tea-tab-surveymgmt" class="px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-poll mr-1"></i>問卷與心得批改</button>
-                    <button onclick="switchTeacherTab('rewardsmgmt')" id="tea-tab-rewardsmgmt" class="px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-gift mr-1"></i>獎勵管理</button>
-                    <button onclick="switchTeacherTab('analytics')" id="tea-tab-analytics" class="px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-chart-column mr-1"></i>數據圖表與分析</button>
+                    <button onclick="switchTeacherTab('surveymgmt')" id="tea-tab-surveymgmt" class="px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-pen-nib mr-1"></i>問卷與心得批改</button>
+                    <button onclick="switchTeacherTab('rewardsmgmt')" id="tea-tab-rewardsmgmt" class="px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-gift mr-1"></i>獎勵決定與兌換</button>
+                    <button onclick="switchTeacherTab('analytics')" id="tea-tab-analytics" class="px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-trophy mr-1"></i>排行榜與作答統計</button>
                 </div>
 
-                <!-- 頁籤一：教育理念 -->
-                <div id="tea-panel-philosophy" class="hidden space-y-6">
-                    <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5">
-                        <div class="border-b pb-3">
-                            <h3 class="text-xl sm:text-2xl font-extrabold bg-gradient-to-r from-rose-600 to-amber-600 bg-clip-text text-transparent"><i class="fa-solid fa-graduation-cap text-rose-600 mr-2"></i>306 班翻轉國文素養與互動回饋</h3>
-                            <p class="text-xs text-slate-500 mt-1">結合課前檔案與 Slido／Kahoot 互動、教師自主命題、點數排行榜與量化問卷心得批改。</p>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                            <div class="bg-gradient-to-br from-rose-50 to-orange-50 p-4 sm:p-5 rounded-2xl border border-rose-200 space-y-2">
-                                <h4 class="font-bold text-rose-900 text-sm sm:text-base"><i class="fa-solid fa-fire text-rose-500 mr-1"></i>課前預習＋課中互動工具整合</h4>
-                                <p>課前上傳講義或閱讀檔案，搭配 Slido 提問與 Kahoot 搶答，讓學生帶著準備進入教室。</p>
-                            </div>
-                            <div class="bg-gradient-to-br from-teal-50 to-cyan-50 p-4 sm:p-5 rounded-2xl border border-teal-200 space-y-2">
-                                <h4 class="font-bold text-teal-900 text-sm sm:text-base"><i class="fa-solid fa-trophy text-teal-600 mr-1"></i>多層級點數獎勵與雙軌回饋</h4>
-                                <p>搭配課後量化問卷與心得批改，兼顧課堂趣味挑戰與深度閱讀反思。</p>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-
-                <!-- 頁籤二：課程公告 -->
-                <div id="tea-panel-announcement" class="hidden space-y-6">
-                    <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                        <h3 class="text-base sm:text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-bullhorn text-rose-500 mr-2"></i>發布 306 班課程公告</h3>
-                        <textarea id="teacher-announcement-input" rows="4" placeholder="例如：本週課前已上傳閱讀檔案，請先下載預習並於課堂使用 Slido／Kahoot 互動..." class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-rose-400 focus:outline-none text-sm"></textarea>
-                        <div class="flex flex-wrap justify-end gap-2">
-                            <button onclick="clearAnnouncement()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs sm:text-sm font-bold py-2 px-4 rounded-xl transition">清除公告</button>
-                            <button onclick="publishAnnouncement()" class="bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white text-xs sm:text-sm font-bold py-2 px-6 rounded-xl transition shadow">發布公告給全班</button>
-                        </div>
-                    </section>
-                </div>
-
-                <!-- 頁籤三：課程活動區 -->
-                <div id="tea-panel-activitiesmgmt" class="hidden space-y-6">
-                    <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-indigo-200 space-y-4">
-                        <h3 class="text-base sm:text-lg font-bold text-indigo-900 border-b pb-2"><i class="fa-solid fa-cloud-arrow-up text-indigo-600 mr-2"></i>新增課前課程活動（上傳檔案＋Slido／Kahoot 連結）</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">活動／單元名稱</label>
-                                <input type="text" id="new-act-title" placeholder="例如：第三週課前文本導讀與 Kahoot 暖身" class="w-full p-2.5 border rounded-xl text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">課前上傳檔案</label>
-                                <input type="file" id="new-act-file" class="w-full p-2 border rounded-xl text-xs bg-slate-50">
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-bold text-purple-800 mb-1"><i class="fa-solid fa-link mr-1"></i>Slido 互動連結（選填）</label>
-                                <input type="url" id="new-act-slido" placeholder="https://app.sli.do/..." class="w-full p-2.5 border rounded-xl text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-rose-800 mb-1"><i class="fa-solid fa-gamepad mr-1"></i>Kahoot! 遊戲連結（選填）</label>
-                                <input type="url" id="new-act-kahoot" placeholder="https://kahoot.it/..." class="w-full p-2.5 border rounded-xl text-sm">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">課前活動說明／任務提示</label>
-                            <textarea id="new-act-desc" rows="2" placeholder="輸入課前預習重點或課堂互動說明..." class="w-full p-2.5 border rounded-xl text-sm"></textarea>
-                        </div>
-                        <div class="flex justify-end">
-                            <button onclick="addCourseActivity()" class="w-full sm:w-auto bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold px-6 py-2.5 rounded-xl text-xs transition shadow">
-                                <i class="fa-solid fa-plus mr-1"></i>發布課程活動
-                            </button>
-                        </div>
-                    </section>
-
-                    <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
-                        <h3 class="text-base sm:text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-folder-open text-indigo-600 mr-2"></i>已發布的課程活動清單</h3>
-                        <div id="teacher-activities-list" class="space-y-3"></div>
-                    </section>
-                </div>
-
-                <!-- 頁籤四：出題與選題 -->
+                <!-- 頁籤一：出題與選題 -->
                 <div id="tea-panel-quizmgmt" class="hidden space-y-6">
                     <section class="bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 p-4 sm:p-5 rounded-2xl border border-purple-200 flex flex-wrap justify-between items-center gap-3">
                         <div class="space-y-1">
                             <h4 class="font-extrabold text-indigo-900 text-sm sm:text-base"><i class="fa-solid fa-shuffle text-purple-600 mr-2"></i>學期末測驗模式（隨機分配 30 題）</h4>
-                            <p class="text-xs text-slate-600">開啟後，學生進入測驗區會自動從題庫隨機抽取最多 30 題作答。</p>
+                            <p class="text-xs text-slate-600">開啟後，學生作答會自動從題庫隨機抽取最多 30 題。</p>
                         </div>
-                        <button onclick="toggleFinalExam30Mode()" id="final-30-toggle-btn" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition shadow">
-                            目前狀態：載入中
-                        </button>
+                        <button onclick="toggleFinalExam30Mode()" id="final-30-toggle-btn" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition shadow">目前狀態：載入中</button>
                     </section>
 
                     <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                         <div class="flex justify-between items-center border-b pb-2">
-                            <h3 id="q-form-title" class="text-base sm:text-lg font-bold text-slate-800"><i class="fa-solid fa-circle-plus text-rose-500 mr-2"></i>文本閱讀與分析 (出題端)</h3>
+                            <h3 id="q-form-title" class="text-base sm:text-lg font-bold text-slate-800"><i class="fa-solid fa-circle-plus text-rose-500 mr-2"></i>文本閱讀與分析（出題端）</h3>
                             <button id="cancel-edit-q-btn" onclick="cancelEditQuestion()" class="hidden text-xs font-bold text-slate-500 hover:text-slate-800 bg-slate-100 px-3 py-1 rounded-lg">取消編輯</button>
                         </div>
-                        
                         <div class="space-y-3">
                             <div>
                                 <label class="block text-xs sm:text-sm font-bold text-teal-700 mb-1">純閱讀文本 / 題幹內容：</label>
@@ -651,18 +416,30 @@
 
                     <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                         <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
-                            <h3 class="text-sm sm:text-lg font-bold text-slate-800">自訂題庫與指定出題勾選（總題數：<span id="question-count-badge">0</span> 題｜已勾選：<span id="selected-q-count-badge" class="text-rose-600">0</span> 題）</h3>
+                            <h3 class="text-sm sm:text-lg font-bold text-slate-800">題庫與勾選（總題數：<span id="question-count-badge">0</span> 題｜已勾選：<span id="selected-q-count-badge" class="text-rose-600">0</span> 題）</h3>
                             <div class="flex flex-wrap items-center gap-2 text-xs">
                                 <button onclick="setAllSelectedQuestions(true)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-lg border">全選</button>
                                 <button onclick="setAllSelectedQuestions(false)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-lg border">全不選</button>
-                                <button onclick="saveSelectedQuestions()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-4 py-1.5 rounded-lg shadow transition">儲存勾選</button>
+                                <button onclick="saveSelectedQuestions()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-4 py-1.5 rounded-lg shadow transition">儲存勾選題目</button>
                             </div>
                         </div>
                         <div id="teacher-question-list" class="space-y-4 max-h-[520px] overflow-y-auto pr-1"></div>
                     </section>
                 </div>
 
-                <!-- 頁籤五：問卷與心得批改 -->
+                <!-- 頁籤二：課程公告 -->
+                <div id="tea-panel-announcement" class="hidden space-y-6">
+                    <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-bullhorn text-rose-500 mr-2"></i>發布 306 班課程公告</h3>
+                        <textarea id="teacher-announcement-input" rows="4" placeholder="輸入公告內容..." class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-rose-400 focus:outline-none text-sm"></textarea>
+                        <div class="flex flex-wrap justify-end gap-2">
+                            <button onclick="clearAnnouncement()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs sm:text-sm font-bold py-2 px-4 rounded-xl transition">清除公告</button>
+                            <button onclick="publishAnnouncement()" class="bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white text-xs sm:text-sm font-bold py-2 px-6 rounded-xl transition shadow">發布公告給全班</button>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 頁籤三：問卷與心得批改 -->
                 <div id="tea-panel-surveymgmt" class="hidden space-y-6">
                     <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-purple-200 space-y-4">
                         <h3 class="text-base sm:text-lg font-bold text-purple-900 border-b pb-2"><i class="fa-solid fa-clipboard-question text-purple-600 mr-2"></i>設計課後問卷問題</h3>
@@ -674,9 +451,7 @@
                             </select>
                         </div>
                         <div class="flex justify-end">
-                            <button onclick="addCustomSurveyQuestion()" class="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 text-white font-bold px-5 py-2 rounded-xl text-xs transition shadow">
-                                <i class="fa-solid fa-plus mr-1"></i>新增問卷問題
-                            </button>
+                            <button onclick="addCustomSurveyQuestion()" class="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 text-white font-bold px-5 py-2 rounded-xl text-xs transition shadow"><i class="fa-solid fa-plus mr-1"></i>新增問卷問題</button>
                         </div>
                         <div id="teacher-survey-questions-list" class="space-y-2 pt-2"></div>
                     </section>
@@ -687,10 +462,10 @@
                     </section>
                 </div>
 
-                <!-- 頁籤六：獎勵管理 -->
+                <!-- 頁籤四：老師決定獎勵與查看兌換 -->
                 <div id="tea-panel-rewardsmgmt" class="hidden space-y-6">
-                    <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                        <h3 class="text-base sm:text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-plus-circle text-amber-500 mr-2"></i>新增獎勵兌換品項</h3>
+                    <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-amber-200 space-y-4">
+                        <h3 class="text-base sm:text-lg font-bold text-amber-900 border-b pb-2"><i class="fa-solid fa-plus-circle text-amber-500 mr-2"></i>設定／新增獎勵品項（由老師決定獎勵內容與點數）</h3>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                             <input type="text" id="new-reward-title" placeholder="獎勵名稱" class="p-2.5 border rounded-xl text-sm">
                             <input type="number" id="new-reward-cost" min="1" placeholder="所需點數" class="p-2.5 border rounded-xl text-sm">
@@ -712,22 +487,23 @@
                     </section>
                 </div>
 
-                <!-- 頁籤七：數據圖表與分析 -->
+                <!-- 頁籤五：學生排行榜、作答批改與統計 -->
                 <div id="tea-panel-analytics" class="hidden space-y-6">
                     <div class="bg-gradient-to-r from-rose-50 via-amber-50 to-teal-50 p-4 sm:p-6 rounded-2xl border border-rose-200 flex flex-wrap justify-between items-center gap-3">
                         <div>
-                            <h2 class="text-lg sm:text-2xl font-extrabold text-slate-800">📊 306 班翻轉教學數據圖表與回饋分析</h2>
-                            <p class="text-xs sm:text-sm text-slate-600 mt-1">彩色長條圖呈現各題答對比例、課後量化問卷平均分數與作答紀錄。</p>
+                            <h2 class="text-lg sm:text-2xl font-extrabold text-slate-800">🏆 306 班學生排行榜、作答批改與統計</h2>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">查看學生持有點數排行榜、各題答對率長條圖、量化問卷平均與批改評語。</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="exportSubmissionsCsv()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-sm transition">
-                                <i class="fa-solid fa-file-csv mr-1"></i>匯出 CSV
-                            </button>
-                            <button onclick="loadQuizDataAnalytics()" class="bg-white text-rose-600 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm hover:bg-rose-100 transition">
-                                <i class="fa-solid fa-rotate-right"></i> 重新整理
-                            </button>
+                            <button onclick="exportSubmissionsCsv()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-sm transition"><i class="fa-solid fa-file-csv mr-1"></i>匯出 CSV</button>
+                            <button onclick="loadQuizDataAnalytics()" class="bg-white text-rose-600 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm hover:bg-rose-100 transition"><i class="fa-solid fa-rotate-right"></i> 重新整理</button>
                         </div>
                     </div>
+
+                    <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-amber-200 space-y-3">
+                        <h3 class="text-base sm:text-lg font-bold text-amber-900 border-b pb-2"><i class="fa-solid fa-trophy text-amber-500 mr-2"></i>306 班學生持有點數排行榜</h3>
+                        <div id="teacher-points-ranking" class="space-y-2.5"></div>
+                    </section>
 
                     <div id="teacher-class-summary-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
 
@@ -736,32 +512,11 @@
                             <h3 class="text-sm sm:text-base font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-chart-bar text-teal-600 mr-2"></i>各題答對率長條圖（%）</h3>
                             <div class="h-60 sm:h-64"><canvas id="quizAccuracyBarChart"></canvas></div>
                         </section>
-
                         <section class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 space-y-3">
-                            <h3 class="text-sm sm:text-base font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-chart-column text-purple-600 mr-2"></i>課後量化問卷平均分數長條圖（1～5分）</h3>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-chart-column text-purple-600 mr-2"></i>課後量化問卷平均分數（1～5分）</h3>
                             <div class="h-60 sm:h-64"><canvas id="surveyScoreBarChart"></canvas></div>
                         </section>
                     </div>
-
-                    <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                        <h3 class="text-base sm:text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-poll text-purple-600 mr-2"></i>課後量化問卷填寫明細</h3>
-                        <div id="teacher-survey-responses-list" class="space-y-3"></div>
-                    </section>
-
-                    <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                        <h3 class="text-base sm:text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-percent text-rose-500 mr-2"></i>站內各題答對比例統計</h3>
-                        <div id="analytics-error-ranking" class="space-y-3"></div>
-                    </section>
-
-                    <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                        <h3 class="text-base sm:text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-coins text-amber-500 mr-2"></i>306 班獎勵點數排行榜</h3>
-                        <div id="teacher-points-ranking" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-                    </section>
-
-                    <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                        <h3 class="text-base sm:text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-comments text-rose-500 mr-2"></i>學生題目疑問與回饋留言板</h3>
-                        <div id="teacher-student-comments" class="space-y-3"></div>
-                    </section>
 
                     <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                         <h3 class="text-base sm:text-lg font-bold text-slate-800 border-b pb-2"><i class="fa-solid fa-user-check text-rose-500 mr-2"></i>學生個人作答紀錄與老師評語批改</h3>
@@ -770,7 +525,6 @@
                 </div>
 
             </div>
-
         </div>
     </main>
 
@@ -789,11 +543,9 @@
             'local_student_notes',
             'local_survey_questions',
             'local_survey_responses',
-            'local_course_reflections',
-            'local_course_activities'
+            'local_course_reflections'
         ];
 
-        // 僅保留劉碩倫老師（306班）與全體學生納入 306 班
         const dbTeachers = [
             { class: '306', name: '劉碩倫', id: '30006' }
         ];
@@ -806,14 +558,10 @@
         ];
 
         const defaultRewards = [
-            { id: 'r1', title: '精選文具組（中性筆＋便利貼）', desc: '實用國文筆記文具一份，向老師出示兌換紀錄領取。', cost: 45, icon: 'fa-pen-nib' },
+            { id: 'r1', title: '精選文具組（中性筆＋便利貼）', desc: '由老師提供之國文筆記文具一份。', cost: 45, icon: 'fa-pen-nib' },
             { id: 'r2', title: '課堂加分券（＋3 分）', desc: '可於平時測驗或課堂表現加分一次。', cost: 65, icon: 'fa-star' },
             { id: 'r3', title: '翻轉小達人徽章一枚', desc: '專屬國文翻轉教室榮譽徽章。', cost: 90, icon: 'fa-medal' },
-            { id: 'r4', title: '課堂加分券（＋5 分）', desc: '較高門檻的平時表現加分券。', cost: 110, icon: 'fa-bolt' },
-            { id: 'r5', title: '免寫單次課後短篇練習券', desc: '可折抵單次國文課後短篇練習作業。', cost: 140, icon: 'fa-ticket' },
-            { id: 'r6', title: '自選主題小禮物一份', desc: '集滿點數兌換老師準備的精選小禮品。', cost: 180, icon: 'fa-gift' },
-            { id: 'r7', title: '指定閱讀書單／文具大禮包', desc: '高階獎勵：精選閱讀物或質感文具組合。', cost: 240, icon: 'fa-book' },
-            { id: 'r8', title: '翻轉國文王尊榮特權卡', desc: '最高階挑戰獎勵：與老師預約專屬回饋與榮譽表揚。', cost: 320, icon: 'fa-crown' }
+            { id: 'r4', title: '課堂加分券（＋5 分）', desc: '較高門檻的平時表現加分券。', cost: 110, icon: 'fa-bolt' }
         ];
 
         const defaultSurveyQuestions = [
@@ -825,11 +573,7 @@
             { quote: "不管全世界所有人怎麼說，我都認為自己的感受才是正確的。不管別人怎麼看我，我絕不打亂自己的節奏。", author: "村上春樹《海邊的卡夫卡》", source: "https://www.google.com/search?q=村上春樹+海邊的卡夫卡" },
             { quote: "穿過縣界長長的隧道，便是雪國。夜空下，大地一片白茫茫。", author: "川端康成《雪國》", source: "https://www.google.com/search?q=川端康成+雪國" },
             { quote: "老驥伏櫪，志在千里。烈士暮年，壯心不已。", author: "曹操《龜雖壽》", source: "https://www.google.com/search?q=老驥伏櫪+志在千里" },
-            { quote: "莫聽穿林打葉聲，何妨吟嘯且徐行。竹杖芒鞋輕勝馬，誰怕？一蓑煙雨任平生。", author: "蘇軾《定風波》", source: "https://www.google.com/search?q=蘇軾+定風波" },
-            { quote: "不畏浮雲遮望眼，自緣身在最高層。", author: "王安石《登飛來峰》", source: "https://www.google.com/search?q=不畏浮雲遮望眼" },
-            { quote: "學而不思則罔，思而不學則殆。", author: "《論語‧為政》", source: "https://www.google.com/search?q=學而不思則罔" },
-            { quote: "知之者不如好之者，好之者不如樂之者。", author: "《論語‧雍也》", source: "https://www.google.com/search?q=知之者不如好之者" },
-            { quote: "路漫漫其修遠兮，吾將上下而求索。", author: "屈原《離騷》", source: "https://www.google.com/search?q=路漫漫其修遠兮" }
+            { quote: "不畏浮雲遮望眼，自緣身在最高層。", author: "王安石《登飛來峰》", source: "https://www.google.com/search?q=不畏浮雲遮望眼" }
         ];
 
         let questionBank = [];
@@ -846,7 +590,6 @@
         let surveyQuestions = defaultSurveyQuestions;
         let surveyResponses = [];
         let courseReflections = [];
-        let courseActivities = [];
 
         let currentUser = null;
         let currentDailyQuiz = [];
@@ -873,7 +616,6 @@
             surveyQuestions = JSON.parse(localStorage.getItem('local_survey_questions')) || defaultSurveyQuestions;
             surveyResponses = JSON.parse(localStorage.getItem('local_survey_responses')) || [];
             courseReflections = JSON.parse(localStorage.getItem('local_course_reflections')) || [];
-            courseActivities = JSON.parse(localStorage.getItem('local_course_activities')) || [];
         }
 
         window.onload = function() {
@@ -894,24 +636,32 @@
                 option.text = `${tea.class} 班導師 - ${tea.name}`;
                 teaSelect.appendChild(option);
             });
-
-            window.addEventListener('storage', () => {
-                reloadStateFromStorage();
-                if (currentUser && currentUser.role === 'student') {
-                    updateStudentPointsDisplay();
-                    checkStudentAnnouncement();
-                }
-            });
         };
 
-        // ================= 跨裝置同步碼工具 =================
-        function openSyncModal() {
-            document.getElementById('sync-modal').classList.remove('hidden');
+        // ================= 簡化版跨裝置繼承碼（Base64 UTF-8） =================
+        function encodeInheritanceCode(obj) {
+            const jsonStr = JSON.stringify(obj);
+            const bytes = new TextEncoder().encode(jsonStr);
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return '306-' + btoa(binary);
         }
 
-        function closeSyncModal() {
-            document.getElementById('sync-modal').classList.add('hidden');
+        function decodeInheritanceCode(codeStr) {
+            const clean = codeStr.trim().replace(/^306-/, '');
+            const binary = atob(clean);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            const jsonStr = new TextDecoder().decode(bytes);
+            return JSON.parse(jsonStr);
         }
+
+        function openSyncModal() { document.getElementById('sync-modal').classList.remove('hidden'); }
+        function closeSyncModal() { document.getElementById('sync-modal').classList.add('hidden'); }
 
         function generateSyncCode() {
             const payload = {};
@@ -919,8 +669,8 @@
                 const raw = localStorage.getItem(k);
                 if (raw !== null) payload[k] = JSON.parse(raw);
             });
-            document.getElementById('sync-code-textarea').value = JSON.stringify(payload);
-            alert('已產生本裝置同步碼！請按「複製」後傳送到手機或平板貼上套用。');
+            document.getElementById('sync-code-textarea').value = encodeInheritanceCode(payload);
+            alert('已產生簡化繼承碼！按「複製」即可帶到其他裝置使用。');
         }
 
         function copySyncCode() {
@@ -928,17 +678,14 @@
             if (!area.value.trim()) generateSyncCode();
             area.select();
             navigator.clipboard?.writeText(area.value).catch(() => document.execCommand('copy'));
-            alert('同步碼已複製到剪貼簿！');
+            alert('繼承碼已複製！');
         }
 
         function applySyncCode() {
             const rawText = document.getElementById('sync-code-textarea').value.trim();
-            if (!rawText) {
-                alert('請先貼上同步碼！');
-                return;
-            }
+            if (!rawText) { alert('請先貼上繼承碼！'); return; }
             try {
-                const parsed = JSON.parse(rawText);
+                const parsed = decodeInheritanceCode(rawText);
                 SYNC_KEYS.forEach(k => {
                     if (Object.prototype.hasOwnProperty.call(parsed, k)) {
                         localStorage.setItem(k, JSON.stringify(parsed[k]));
@@ -946,18 +693,20 @@
                 });
                 reloadStateFromStorage();
                 closeSyncModal();
-                alert('跨裝置資料同步完成！');
-                if (currentUser && currentUser.role === 'student') {
+                alert('跨裝置繼承完成！');
+                if (currentUser?.role === 'teacher') {
+                    renderTeacherQuestionList();
+                    renderTeacherRewardsManagement();
+                    loadQuizDataAnalytics();
+                } else if (currentUser?.role === 'student') {
                     updateStudentPointsDisplay();
                     checkStudentAnnouncement();
                     loadStudentQuizHistory();
-                } else if (currentUser && currentUser.role === 'teacher') {
-                    renderTeacherQuestionList();
-                    renderTeacherActivities();
-                    loadQuizDataAnalytics();
+                    renderStudentLeaderboard();
+                    renderRewardShop();
                 }
-            } catch (err) {
-                alert('同步碼格式不正確，請確認是否完整複製 JSON 內容。');
+            } catch (e) {
+                alert('繼承碼無效，請確認是否完整貼上。');
             }
         }
 
@@ -976,7 +725,7 @@
         }
 
         function switchStudentSection(sectionKey) {
-            const sections = ['overview', 'activities', 'quiz', 'leaderboard', 'survey', 'reflection', 'accuracy', 'mistakes', 'notes', 'rewards'];
+            const sections = ['overview', 'quiz', 'leaderboard', 'survey', 'reflection', 'mistakes', 'notes', 'rewards'];
             sections.forEach(key => {
                 const navBtn = document.getElementById(`stu-nav-${key}`);
                 const mNavBtn = document.getElementById(`stu-mnav-${key}`);
@@ -985,45 +734,42 @@
                 if (mNavBtn) mNavBtn.className = 'px-3 py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 shrink-0';
                 if (panel) panel.classList.add('hidden');
             });
+            if (document.getElementById(`stu-nav-${sectionKey}`)) document.getElementById(`stu-nav-${sectionKey}`).className = 'w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-sm bg-teal-50 text-teal-700 flex items-center gap-2.5 transition';
+            if (document.getElementById(`stu-mnav-${sectionKey}`)) document.getElementById(`stu-mnav-${sectionKey}`).className = 'px-3 py-2 rounded-xl font-bold text-xs bg-teal-600 text-white shrink-0';
+            document.getElementById(`stu-panel-${sectionKey}`)?.classList.remove('hidden');
 
-            const activeBtn = document.getElementById(`stu-nav-${sectionKey}`);
-            const activeMBtn = document.getElementById(`stu-mnav-${sectionKey}`);
-            const activePanel = document.getElementById(`stu-panel-${sectionKey}`);
-            if (activeBtn) activeBtn.className = 'w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-sm bg-teal-50 text-teal-700 flex items-center gap-2.5 transition';
-            if (activeMBtn) activeMBtn.className = 'px-3 py-2 rounded-xl font-bold text-xs bg-teal-600 text-white shrink-0';
-            if (activePanel) activePanel.classList.remove('hidden');
-
-            if (sectionKey === 'overview') {
-                updateStudentPointsDisplay();
-                checkStudentAnnouncement();
-                loadStudentQuizHistory();
-            } else if (sectionKey === 'activities') renderStudentActivities();
+            if (sectionKey === 'overview') { updateStudentPointsDisplay(); checkStudentAnnouncement(); loadStudentQuizHistory(); }
             else if (sectionKey === 'quiz') loadTeacherQuiz();
             else if (sectionKey === 'leaderboard') renderStudentLeaderboard();
             else if (sectionKey === 'survey') renderStudentSurveySection();
             else if (sectionKey === 'reflection') renderStudentReflections();
-            else if (sectionKey === 'accuracy') renderStudentAccuracyStats();
             else if (sectionKey === 'mistakes') renderStudentMistakesList();
             else if (sectionKey === 'notes') loadStudentPersonalNotes();
             else if (sectionKey === 'rewards') renderRewardShop();
         }
 
         function switchTeacherTab(tab) {
-            const tabs = ['philosophy', 'announcement', 'activitiesmgmt', 'quizmgmt', 'surveymgmt', 'rewardsmgmt', 'analytics'];
+            const tabs = ['quizmgmt', 'announcement', 'surveymgmt', 'rewardsmgmt', 'analytics'];
             tabs.forEach(t => {
                 document.getElementById(`tea-tab-${t}`).className = 'px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0';
                 document.getElementById(`tea-panel-${t}`).classList.add('hidden');
             });
-
             document.getElementById(`tea-tab-${tab}`).className = 'px-3.5 py-2.5 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center text-xs sm:text-sm shrink-0';
             document.getElementById(`tea-panel-${tab}`).classList.remove('hidden');
 
-            if (tab === 'activitiesmgmt') renderTeacherActivities();
-            if (tab === 'quizmgmt') { updateFinal30ToggleButton(); renderTeacherQuestionList(); }
-            if (tab === 'surveymgmt') { renderTeacherSurveyManagement(); renderTeacherReflectionGrading(); }
-            if (tab === 'rewardsmgmt') renderTeacherRewardsManagement();
-            if (tab === 'analytics') loadQuizDataAnalytics();
-            if (tab === 'announcement') loadExistingAnnouncementInput();
+            if (tab === 'quizmgmt') {
+                updateFinal30ToggleButton();
+                renderTeacherQuestionList();
+            } else if (tab === 'announcement') {
+                loadExistingAnnouncementInput();
+            } else if (tab === 'surveymgmt') {
+                renderTeacherSurveyManagement();
+                renderTeacherReflectionGrading();
+            } else if (tab === 'rewardsmgmt') {
+                renderTeacherRewardsManagement();
+            } else if (tab === 'analytics') {
+                loadQuizDataAnalytics();
+            }
         }
 
         function handleStudentLogin(e) {
@@ -1031,13 +777,9 @@
             const selectIndex = document.getElementById('login-stu-select').value;
             const inputName = document.getElementById('login-stu-name').value.trim();
             const inputId = document.getElementById('login-stu-id').value.trim();
-
             if (selectIndex === "") { alert("請先選擇您的身分！"); return; }
             const dbData = dbStudents[selectIndex];
-            if (inputName !== dbData.name || inputId !== dbData.id) {
-                alert("【登入失敗】\n請確認班級、姓名與學號是否完全正確！"); return;
-            }
-
+            if (inputName !== dbData.name || inputId !== dbData.id) { alert("【登入失敗】請確認姓名與學號是否正確！"); return; }
             currentUser = { role: 'student', id: dbData.id, name: dbData.name, class: '306' };
             executeLogin();
         }
@@ -1047,13 +789,9 @@
             const selectIndex = document.getElementById('login-tea-select').value;
             const inputName = document.getElementById('login-tea-name').value.trim();
             const inputId = document.getElementById('login-tea-id').value.trim();
-
-            if (selectIndex === "") { alert("請先選擇您的導師身分！"); return; }
+            if (selectIndex === "") { alert("請先選擇導師身分！"); return; }
             const dbData = dbTeachers[selectIndex];
-            if (inputName !== dbData.name || inputId !== dbData.id) {
-                alert("【登入失敗】\n請確認班級、姓名與編號是否完全正確！"); return;
-            }
-
+            if (inputName !== dbData.name || inputId !== dbData.id) { alert("【登入失敗】請確認姓名與編號是否正確！"); return; }
             currentUser = { role: 'teacher', homeroom: '306', name: dbData.name };
             executeLogin();
         }
@@ -1063,7 +801,7 @@
             document.getElementById('app-content').classList.remove('hidden');
             document.getElementById('logout-btn').classList.remove('hidden');
             document.getElementById('logout-reminder').classList.remove('hidden');
-            
+
             const badge = document.getElementById('role-badge');
             const greeting = document.getElementById('user-greeting');
             badge.classList.remove('hidden');
@@ -1075,11 +813,7 @@
                 badge.innerText = '學生端';
                 badge.className = 'text-[11px] sm:text-xs font-bold text-white px-2.5 py-0.5 rounded-full bg-teal-500 shrink-0';
                 greeting.innerText = `306班 ${currentUser.name}`;
-                
-                updateStudentPointsDisplay();
-                checkStudentAnnouncement();
                 fetchDailyQuote();
-                loadStudentQuizHistory();
                 switchStudentSection('overview');
             } else {
                 document.getElementById('teacher-section').classList.remove('hidden');
@@ -1087,14 +821,14 @@
                 badge.innerText = '教師端';
                 badge.className = 'text-[11px] sm:text-xs font-bold text-white px-2.5 py-0.5 rounded-full bg-rose-500 shrink-0';
                 greeting.innerText = `306班 ${currentUser.name} 老師`;
-                switchTeacherTab('philosophy');
+                switchTeacherTab('quizmgmt');
             }
         }
 
         function logout() {
             if (quizTimerInterval) clearInterval(quizTimerInterval);
             currentUser = null;
-            window.location.reload(); 
+            window.location.reload();
         }
 
         function addPointsToStudent(studentId, pts) {
@@ -1110,171 +844,44 @@
             const currentPts = studentPoints[currentUser.id] || 0;
             const dEl = document.getElementById('student-points-display');
             const mEl = document.getElementById('student-points-display-mobile');
+            const rEl = document.getElementById('rewards-balance-badge');
             if (dEl) dEl.innerText = `${currentPts} 點`;
             if (mEl) mEl.innerText = `${currentPts} 點`;
-            const rewardBadge = document.getElementById('rewards-balance-badge');
-            if (rewardBadge) rewardBadge.innerText = `可用點數：${currentPts} 點`;
+            if (rEl) rEl.innerText = `可用點數：${currentPts} 點`;
         }
 
-        // ================= 課程活動區 =================
-        function addCourseActivity() {
-            const title = document.getElementById('new-act-title').value.trim();
-            const slidoUrl = document.getElementById('new-act-slido').value.trim();
-            const kahootUrl = document.getElementById('new-act-kahoot').value.trim();
-            const desc = document.getElementById('new-act-desc').value.trim();
-            const fileInput = document.getElementById('new-act-file');
-            const file = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
-
-            if (!title) { alert('請輸入課程活動名稱！'); return; }
-
-            const saveActivityRecord = (fileDataUrl) => {
-                courseActivities = JSON.parse(localStorage.getItem('local_course_activities')) || [];
-                courseActivities.unshift({
-                    id: Date.now(),
-                    homeroom: '306',
-                    teacherName: currentUser.name,
-                    date: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
-                    title, slidoUrl, kahootUrl, desc,
-                    fileName: file ? file.name : '',
-                    fileDataUrl: fileDataUrl || ''
-                });
-                localStorage.setItem('local_course_activities', JSON.stringify(courseActivities));
-                document.getElementById('new-act-title').value = '';
-                document.getElementById('new-act-slido').value = '';
-                document.getElementById('new-act-kahoot').value = '';
-                document.getElementById('new-act-desc').value = '';
-                if (fileInput) fileInput.value = '';
-                alert('已成功發布課程活動！');
-                renderTeacherActivities();
-            };
-
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (evt) => saveActivityRecord(evt.target.result);
-                reader.readAsDataURL(file);
-            } else {
-                saveActivityRecord('');
-            }
-        }
-
-        function deleteCourseActivity(actId) {
-            if (!confirm('確定要刪除這筆課程活動嗎？')) return;
-            courseActivities = JSON.parse(localStorage.getItem('local_course_activities')) || [];
-            courseActivities = courseActivities.filter(a => a.id !== actId);
-            localStorage.setItem('local_course_activities', JSON.stringify(courseActivities));
-            renderTeacherActivities();
-        }
-
-        function renderActivityCardHtml(act, isTeacher) {
-            return `
-                <div class="bg-gradient-to-br from-indigo-50/60 via-white to-purple-50/50 p-4 rounded-2xl border border-indigo-200 space-y-3">
-                    <div class="flex flex-wrap justify-between items-start gap-2">
-                        <div>
-                            <h4 class="font-extrabold text-slate-800 text-sm sm:text-base">${act.title}</h4>
-                            <p class="text-xs text-slate-500">306班・${act.teacherName} 老師｜${act.date}</p>
-                        </div>
-                        ${isTeacher ? `<button onclick="deleteCourseActivity(${act.id})" class="text-rose-500 hover:text-rose-700 text-xs font-bold"><i class="fa-solid fa-trash"></i> 刪除</button>` : ''}
-                    </div>
-                    ${act.desc ? `<p class="text-xs text-slate-700 leading-relaxed whitespace-pre-wrap">${act.desc}</p>` : ''}
-                    <div class="flex flex-wrap gap-2 pt-1">
-                        ${act.fileName && act.fileDataUrl ? `<a href="${act.fileDataUrl}" download="${act.fileName}" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition inline-flex items-center gap-1.5"><i class="fa-solid fa-file-arrow-down"></i><span>${act.fileName}</span></a>` : ''}
-                        ${act.slidoUrl ? `<a href="${act.slidoUrl}" target="_blank" rel="noopener noreferrer" class="bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition inline-flex items-center gap-1.5"><i class="fa-solid fa-comments"></i><span>Slido 互動</span></a>` : ''}
-                        ${act.kahootUrl ? `<a href="${act.kahootUrl}" target="_blank" rel="noopener noreferrer" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition inline-flex items-center gap-1.5"><i class="fa-solid fa-gamepad"></i><span>Kahoot! 遊戲</span></a>` : ''}
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderTeacherActivities() {
-            courseActivities = JSON.parse(localStorage.getItem('local_course_activities')) || [];
-            const container = document.getElementById('teacher-activities-list');
-            if (!container) return;
-            container.innerHTML = courseActivities.length === 0
-                ? '<p class="text-xs text-slate-400 text-center py-4">尚未發布任何課程活動。</p>'
-                : courseActivities.map(a => renderActivityCardHtml(a, true)).join('');
-        }
-
-        function renderStudentActivities() {
-            courseActivities = JSON.parse(localStorage.getItem('local_course_activities')) || [];
-            const container = document.getElementById('student-activities-list');
-            if (!container) return;
-            container.innerHTML = courseActivities.length === 0
-                ? '<p class="text-xs text-slate-400 text-center py-6 bg-slate-50 rounded-xl border border-dashed">老師目前尚未發布本班課程活動。</p>'
-                : courseActivities.map(a => renderActivityCardHtml(a, false)).join('');
-        }
-
-        // ================= 學生區持有點數排行榜 =================
-        function renderStudentLeaderboard() {
-            studentPoints = JSON.parse(localStorage.getItem('local_student_points')) || {};
-            const container = document.getElementById('student-leaderboard-list');
-            if (!container) return;
-
-            const ranked = dbStudents.map(s => ({ ...s, points: studentPoints[s.id] || 0 })).sort((a, b) => b.points - a.points);
-            const maxPts = Math.max(1, ...ranked.map(r => r.points));
-
-            container.innerHTML = ranked.map((r, idx) => {
-                const isMe = r.id === currentUser.id;
-                const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
-                const barWidth = Math.round((r.points / maxPts) * 100);
-                return `
-                    <div class="p-3.5 sm:p-4 rounded-2xl border ${isMe ? 'bg-amber-50 border-amber-300 shadow-sm' : 'bg-slate-50 border-slate-200'} space-y-2">
-                        <div class="flex justify-between items-center text-xs sm:text-sm">
-                            <div class="flex items-center gap-2">
-                                <span class="font-extrabold w-6 text-center">${medal}</span>
-                                <span class="font-bold text-slate-800">${r.name}</span>
-                                ${isMe ? '<span class="text-[11px] bg-teal-600 text-white px-2 py-0.5 rounded-full font-bold">我自己</span>' : ''}
-                            </div>
-                            <span class="font-extrabold text-amber-700 bg-amber-100 px-3 py-1 rounded-full text-xs">${r.points} 點</span>
-                        </div>
-                        <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
-                            <div class="bg-gradient-to-r from-amber-500 to-rose-500 h-2 rounded-full transition-all duration-300" style="width: ${barWidth}%"></div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // ================= 公告功能 =================
+        // ================= 公告 =================
         function publishAnnouncement() {
             const text = document.getElementById('teacher-announcement-input').value.trim();
             if (!text) { alert('公告內容不能空白喔！'); return; }
-            announcements['306'] = {
-                content: text,
-                date: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
-            };
+            announcements['306'] = { content: text, date: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) };
             localStorage.setItem('local_announcements', JSON.stringify(announcements));
-            alert('已成功發布公告給 306 全班同學！');
+            alert('已發布公告給 306 全班！');
         }
 
         function clearAnnouncement() {
             delete announcements['306'];
             localStorage.setItem('local_announcements', JSON.stringify(announcements));
             document.getElementById('teacher-announcement-input').value = '';
-            alert('已清除 306 班公告。');
+            alert('已清除公告。');
         }
 
         function loadExistingAnnouncementInput() {
-            const currentAnn = announcements['306'];
-            document.getElementById('teacher-announcement-input').value = currentAnn ? currentAnn.content : '';
+            document.getElementById('teacher-announcement-input').value = announcements['306']?.content || '';
         }
 
         function checkStudentAnnouncement() {
             const currentAnn = announcements['306'];
-            if (currentAnn && currentAnn.content) {
-                document.getElementById('student-announcement-text').innerText = currentAnn.content;
-                document.getElementById('announcement-date-badge').innerText = currentAnn.date;
-            } else {
-                document.getElementById('student-announcement-text').innerText = "目前尚無課程公告，歡迎參與翻轉任務、課程活動與問卷心得！";
-                document.getElementById('announcement-date-badge').innerText = "即時";
-            }
+            document.getElementById('student-announcement-text').innerText = currentAnn?.content || '目前尚無課程公告。';
+            document.getElementById('announcement-date-badge').innerText = currentAnn?.date || '即時';
         }
 
-        // ================= 出題與期末 30 題 =================
+        // ================= 出題與選題 =================
         function toggleFinalExam30Mode() {
             finalExam30Mode = !finalExam30Mode;
             localStorage.setItem('local_final_exam_30_mode', JSON.stringify(finalExam30Mode));
             updateFinal30ToggleButton();
-            alert(finalExam30Mode ? '已開啟「學期末隨機 30 題模式」！' : '已切換回「一般指定／出題模式」。');
+            alert(finalExam30Mode ? '已開啟「學期末隨機 30 題模式」' : '已切換回「一般指定／出題模式」。');
         }
 
         function updateFinal30ToggleButton() {
@@ -1297,21 +904,16 @@
             const opt1 = document.getElementById('new-q-opt1').value.trim();
             const opt2 = document.getElementById('new-q-opt2').value.trim();
             const opt3 = document.getElementById('new-q-opt3').value.trim();
-            const ans = parseInt(document.getElementById('new-q-ans').value);
+            const ans = parseInt(document.getElementById('new-q-ans').value, 10);
             const exp = document.getElementById('new-q-exp').value.trim();
 
-            if (!text || !question || !opt0 || !opt1 || !opt2 || !opt3) {
-                alert("請完整填寫閱讀文本、提問與四個選項！");
-                return;
-            }
+            if (!text || !question || !opt0 || !opt1 || !opt2 || !opt3) { alert("請完整填寫閱讀文本、提問與四個選項！"); return; }
 
             if (editingQuestionId !== null) {
                 const idx = questionBank.findIndex(q => q.id === editingQuestionId);
-                if (idx !== -1) {
-                    questionBank[idx] = { ...questionBank[idx], text, question, options: [opt0, opt1, opt2, opt3], answer: ans, explanation: exp || "【詳細解析】：無特定解析" };
-                }
+                if (idx !== -1) questionBank[idx] = { ...questionBank[idx], text, question, options: [opt0, opt1, opt2, opt3], answer: ans, explanation: exp || "【詳細解析】：無特定解析" };
                 localStorage.setItem('local_question_bank_v2', JSON.stringify(questionBank));
-                alert("題目已成功更新！");
+                alert("題目已更新！");
                 cancelEditQuestion();
             } else {
                 const newQId = Date.now();
@@ -1319,15 +921,11 @@
                 selectedQuestionIds.push(newQId);
                 localStorage.setItem('local_question_bank_v2', JSON.stringify(questionBank));
                 localStorage.setItem('local_selected_question_ids', JSON.stringify(selectedQuestionIds));
-                alert("題目已成功新增並預設勾選！");
-                clearQuestionInputs();
+                alert("題目已新增並勾選！");
+                ['new-q-text', 'new-q-question', 'new-q-opt0', 'new-q-opt1', 'new-q-opt2', 'new-q-opt3', 'new-q-exp'].forEach(id => document.getElementById(id).value = '');
+                document.getElementById('new-q-ans').value = '0';
             }
             renderTeacherQuestionList();
-        }
-
-        function clearQuestionInputs() {
-            ['new-q-text', 'new-q-question', 'new-q-opt0', 'new-q-opt1', 'new-q-opt2', 'new-q-opt3', 'new-q-exp'].forEach(id => document.getElementById(id).value = '');
-            document.getElementById('new-q-ans').value = '0';
         }
 
         function startEditQuestion(qId) {
@@ -1350,18 +948,11 @@
 
         function cancelEditQuestion() {
             editingQuestionId = null;
-            clearQuestionInputs();
-            document.getElementById('q-form-title').innerHTML = '<i class="fa-solid fa-circle-plus text-rose-500 mr-2"></i>文本閱讀與分析 (出題端)';
+            ['new-q-text', 'new-q-question', 'new-q-opt0', 'new-q-opt1', 'new-q-opt2', 'new-q-opt3', 'new-q-exp'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('new-q-ans').value = '0';
+            document.getElementById('q-form-title').innerHTML = '<i class="fa-solid fa-circle-plus text-rose-500 mr-2"></i>文本閱讀與分析（出題端）';
             document.getElementById('save-q-btn').innerText = '確認新增題目';
             document.getElementById('cancel-edit-q-btn').classList.add('hidden');
-        }
-
-        function moveQuestionOrder(index, direction) {
-            const targetIndex = index + direction;
-            if (targetIndex < 0 || targetIndex >= questionBank.length) return;
-            [questionBank[index], questionBank[targetIndex]] = [questionBank[targetIndex], questionBank[index]];
-            localStorage.setItem('local_question_bank_v2', JSON.stringify(questionBank));
-            renderTeacherQuestionList();
         }
 
         function deleteQuestion(qId) {
@@ -1370,7 +961,6 @@
             selectedQuestionIds = selectedQuestionIds.filter(id => id !== qId);
             localStorage.setItem('local_question_bank_v2', JSON.stringify(questionBank));
             localStorage.setItem('local_selected_question_ids', JSON.stringify(selectedQuestionIds));
-            if (editingQuestionId === qId) cancelEditQuestion();
             renderTeacherQuestionList();
         }
 
@@ -1382,58 +972,68 @@
 
         function saveSelectedQuestions() {
             const chosen = [];
-            document.querySelectorAll('.select-question-checkbox').forEach(cb => {
-                if (cb.checked) chosen.push(Number(cb.value));
-            });
+            document.querySelectorAll('.select-question-checkbox').forEach(cb => { if (cb.checked) chosen.push(Number(cb.value)); });
             selectedQuestionIds = chosen;
             localStorage.setItem('local_selected_question_ids', JSON.stringify(selectedQuestionIds));
-            updateSelectedCountBadge();
-            alert(`已儲存指定出題清單（共勾選 ${selectedQuestionIds.length} 題）！`);
-        }
-
-        function updateSelectedCountBadge() {
-            const badge = document.getElementById('selected-q-count-badge');
-            if (badge) badge.innerText = selectedQuestionIds.length;
+            document.getElementById('selected-q-count-badge').innerText = selectedQuestionIds.length;
+            alert(`已儲存勾選題目（共 ${selectedQuestionIds.length} 題）！`);
         }
 
         function renderTeacherQuestionList() {
             questionBank = JSON.parse(localStorage.getItem('local_question_bank_v2')) || [];
             selectedQuestionIds = JSON.parse(localStorage.getItem('local_selected_question_ids')) || [];
             document.getElementById('question-count-badge').innerText = questionBank.length;
-            updateSelectedCountBadge();
+            document.getElementById('selected-q-count-badge').innerText = selectedQuestionIds.length;
 
             const container = document.getElementById('teacher-question-list');
             if (questionBank.length === 0) {
-                container.innerHTML = '<p class="text-sm text-slate-400 text-center py-8 bg-slate-50 rounded-xl border border-dashed">目前題庫為 0 題，請新增題目！</p>';
+                container.innerHTML = '<p class="text-sm text-slate-400 text-center py-8 bg-slate-50 rounded-xl border border-dashed">目前題庫為 0 題，請先新增題目！</p>';
                 return;
             }
-
             container.innerHTML = questionBank.map((q, idx) => {
                 const isChecked = selectedQuestionIds.includes(q.id);
                 return `
-                <div class="bg-slate-50 p-3.5 sm:p-4 rounded-xl border ${isChecked ? 'border-teal-300 bg-teal-50/20' : 'border-slate-200'} space-y-2">
-                    <div class="flex flex-wrap justify-between items-center gap-2">
-                        <label class="flex items-center gap-2 font-bold text-slate-800 text-xs sm:text-sm cursor-pointer">
-                            <input type="checkbox" value="${q.id}" ${isChecked ? 'checked' : ''} onchange="saveSelectedQuestions()" class="select-question-checkbox w-4 h-4 text-teal-600 rounded">
-                            <span>#${idx + 1} 勾選此題</span>
-                        </label>
-                        <div class="flex items-center gap-1.5 text-xs">
-                            <button onclick="moveQuestionOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded border bg-white disabled:opacity-30 font-bold">上移</button>
-                            <button onclick="moveQuestionOrder(${idx}, 1)" ${idx === questionBank.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded border bg-white disabled:opacity-30 font-bold">下移</button>
-                            <button onclick="startEditQuestion(${q.id})" class="text-amber-600 font-bold px-2 py-1">編輯</button>
-                            <button onclick="deleteQuestion(${q.id})" class="text-rose-500 font-bold px-2 py-1">刪除</button>
+                    <div class="bg-slate-50 p-3.5 sm:p-4 rounded-xl border ${isChecked ? 'border-teal-300 bg-teal-50/20' : 'border-slate-200'} space-y-2">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <label class="flex items-center gap-2 font-bold text-slate-800 text-xs sm:text-sm cursor-pointer">
+                                <input type="checkbox" value="${q.id}" ${isChecked ? 'checked' : ''} class="select-question-checkbox w-4 h-4 text-teal-600 rounded">
+                                <span>#${idx + 1} 勾選此題</span>
+                            </label>
+                            <div class="flex items-center gap-2 text-xs">
+                                <button onclick="startEditQuestion(${q.id})" class="text-amber-600 font-bold">編輯</button>
+                                <button onclick="deleteQuestion(${q.id})" class="text-rose-500 font-bold">刪除</button>
+                            </div>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border text-xs text-slate-700 whitespace-pre-wrap">${q.text}</div>
+                        <p class="font-bold text-slate-800 text-xs sm:text-sm">${q.question}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-600">
+                            ${q.options.map((opt, oi) => `<div class="${q.answer === oi ? 'text-teal-700 font-bold' : ''}">(${['A','B','C','D'][oi]}) ${opt}</div>`).join('')}
                         </div>
                     </div>
-                    <div class="bg-white p-3 rounded-lg border text-xs text-slate-700 whitespace-pre-wrap">${q.text}</div>
-                    <p class="font-bold text-slate-800 text-xs sm:text-sm">${q.question}</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-600">
-                        ${q.options.map((opt, oi) => `<div class="${q.answer === oi ? 'text-teal-700 font-bold' : ''}">(${['A','B','C','D'][oi]}) ${opt}</div>`).join('')}
-                    </div>
-                </div>
-            `;
+                `;
             }).join('');
         }
 
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function getActiveQuizPool() {
+            questionBank = JSON.parse(localStorage.getItem('local_question_bank_v2')) || [];
+            selectedQuestionIds = JSON.parse(localStorage.getItem('local_selected_question_ids')) || [];
+            finalExam30Mode = JSON.parse(localStorage.getItem('local_final_exam_30_mode')) || false;
+            if (questionBank.length === 0) return [];
+            if (finalExam30Mode) return shuffleArray(questionBank).slice(0, Math.min(30, questionBank.length));
+            const chosen = questionBank.filter(q => selectedQuestionIds.includes(q.id));
+            return chosen.slice(0, Math.min(30, chosen.length));
+        }
+
+        // ================= 學生測驗與作答 =================
         function startQuizTimer() {
             if (quizTimerInterval) clearInterval(quizTimerInterval);
             quizTimerSeconds = 0;
@@ -1456,78 +1056,41 @@
                 return;
             }
             let answered = 0;
-            currentDailyQuiz.forEach(q => {
-                if (document.querySelector(`input[name="daily_q_${q.id}"]:checked`)) answered += 1;
-            });
-            const pct = Math.round((answered / total) * 100);
+            currentDailyQuiz.forEach(q => { if (document.querySelector(`input[name="daily_q_${q.id}"]:checked`)) answered += 1; });
             document.getElementById('quiz-progress-text').innerText = `${answered} / ${total} 題已作答`;
-            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+            document.getElementById('quiz-progress-bar').style.width = `${Math.round((answered / total) * 100)}%`;
         }
 
         function toggleAllTeacherQuestions() {
             showAllTeacherQuestions = !showAllTeacherQuestions;
-            const btn = document.getElementById('toggle-all-q-btn');
-            if (btn) btn.innerText = showAllTeacherQuestions ? '改為預設模式' : '顯示全部題目';
+            document.getElementById('toggle-all-q-btn').innerText = showAllTeacherQuestions ? '改為預設模式' : '顯示全部題目';
             loadTeacherQuiz();
         }
 
-        function shuffleArray(arr) {
-            const copy = [...arr];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy;
-        }
-
-        function getActiveQuizPool() {
-            questionBank = JSON.parse(localStorage.getItem('local_question_bank_v2')) || [];
-            selectedQuestionIds = JSON.parse(localStorage.getItem('local_selected_question_ids')) || [];
-            finalExam30Mode = JSON.parse(localStorage.getItem('local_final_exam_30_mode')) || false;
-            if (questionBank.length === 0) return [];
-            if (finalExam30Mode) return shuffleArray(questionBank).slice(0, Math.min(30, questionBank.length));
-            const chosen = questionBank.filter(q => selectedQuestionIds.includes(q.id));
-            return (chosen.length > 0 ? chosen : questionBank).slice(0, Math.min(30, (chosen.length > 0 ? chosen : questionBank).length));
-        }
-
         function loadTeacherQuiz() {
-            questionBank = JSON.parse(localStorage.getItem('local_question_bank_v2')) || [];
-            selectedQuestionIds = JSON.parse(localStorage.getItem('local_selected_question_ids')) || [];
-            finalExam30Mode = JSON.parse(localStorage.getItem('local_final_exam_30_mode')) || false;
-
             const container = document.getElementById('quiz-container');
             const badge = document.getElementById('student-quiz-mode-badge');
+            const basePool = getActiveQuizPool();
 
-            if (questionBank.length === 0) {
+            if (basePool.length === 0) {
                 currentDailyQuiz = [];
                 if (badge) badge.innerText = '尚未出題';
-                container.innerHTML = '<p class="text-sm text-slate-400 text-center py-8 bg-slate-50 rounded-xl border border-dashed">目前尚無測驗題目。</p>';
+                container.innerHTML = '<p class="text-sm text-slate-400 text-center py-8 bg-slate-50 rounded-xl border border-dashed">老師尚未勾選／發布題目。</p>';
                 updateQuizProgressBar();
                 return;
             }
 
-            if (finalExam30Mode) {
-                currentDailyQuiz = getActiveQuizPool();
-                if (badge) badge.innerText = `學期末隨機模式（${currentDailyQuiz.length} 題，上限30題）`;
-            } else {
-                const chosen = questionBank.filter(q => selectedQuestionIds.includes(q.id));
-                const basePool = (chosen.length > 0 ? chosen : questionBank).slice(0, 30);
-                currentDailyQuiz = showAllTeacherQuestions ? [...basePool] : basePool.slice(0, Math.min(5, basePool.length));
-                if (badge) badge.innerText = `出題模式（${currentDailyQuiz.length} 題）`;
-            }
-
-            questionComments = JSON.parse(localStorage.getItem('local_question_comments')) || [];
+            currentDailyQuiz = finalExam30Mode ? basePool : (showAllTeacherQuestions ? [...basePool] : basePool.slice(0, Math.min(5, basePool.length)));
+            if (badge) badge.innerText = finalExam30Mode ? `學期末隨機模式（${currentDailyQuiz.length} 題）` : `出題模式（${currentDailyQuiz.length} 題）`;
             startQuizTimer();
 
-            container.innerHTML = currentDailyQuiz.map((q, idx) => {
-                const qComments = questionComments.filter(c => c.questionId === q.id);
-                return `
+            container.innerHTML = currentDailyQuiz.map((q, idx) => `
                 <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3 sm:space-y-4">
                     <div class="flex justify-between items-center border-b pb-2">
                         <h4 class="font-bold text-teal-700 text-sm sm:text-base">第 ${idx + 1} 題</h4>
                         <span class="text-xs bg-amber-50 text-amber-800 font-bold px-2.5 py-1 rounded-full border border-amber-200">答對 +5 點</span>
                     </div>
-                    <div class="bg-gradient-to-r from-teal-50/70 to-amber-50/50 p-3.5 sm:p-4 rounded-xl border border-teal-100 text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-wrap font-medium">${q.text}</div>
+                    <div class="bg-gradient-to-r from-teal-50/70 to-amber-50/50 p-3.5 rounded-xl border border-teal-100 text-xs sm:text-sm text-slate-800 whitespace-pre-wrap font-medium">${q.text}</div>
                     <p class="font-bold text-slate-800 text-sm sm:text-base">${q.question}</p>
                     <div class="space-y-2">
                         ${q.options.map((opt, optIdx) => `
@@ -1538,53 +1101,28 @@
                             </label>
                         `).join('')}
                     </div>
-                    <div id="explanation-box-${q.id}" class="hidden bg-amber-50 p-3.5 rounded-xl border border-amber-200 space-y-1 text-xs text-amber-900">
-                        <p class="font-bold text-amber-800"><i class="fa-solid fa-lightbulb"></i> 詳細解析</p>
+                    <div id="explanation-box-${q.id}" class="hidden bg-amber-50 p-3.5 rounded-xl border border-amber-200 text-xs text-amber-900">
+                        <p class="font-bold text-amber-800 mb-1"><i class="fa-solid fa-lightbulb"></i> 詳細解析</p>
                         <p class="whitespace-pre-wrap">${q.explanation}</p>
                     </div>
-                    <div class="pt-3 border-t border-slate-100 space-y-2">
-                        <h5 class="font-bold text-xs text-slate-600">本題留言與疑問</h5>
-                        ${qComments.map(c => `<div class="bg-slate-50 p-2 rounded-lg border text-xs"><strong>${c.studentName}：</strong>${c.comment}</div>`).join('')}
-                        <div class="flex flex-col sm:flex-row gap-2">
-                            <input type="text" id="comment-input-${q.id}" placeholder="輸入對本題的疑問或回饋..." class="flex-1 p-2 border rounded-xl text-xs">
-                            <button onclick="postQuestionComment(${q.id}, '${q.question.replace(/'/g, "")}')" class="bg-teal-600 text-white font-bold px-4 py-2 rounded-xl text-xs">發布回饋</button>
-                        </div>
-                    </div>
                 </div>
-            `;
-            }).join('');
+            `).join('');
             updateQuizProgressBar();
-        }
-
-        function postQuestionComment(qId, qText) {
-            const input = document.getElementById(`comment-input-${qId}`);
-            const text = input.value.trim();
-            if (!text) { alert('回饋內容不能空白喔！'); return; }
-            questionComments.push({
-                id: Date.now(), studentId: currentUser.id, studentName: currentUser.name, studentClass: '306',
-                questionId: qId, questionText: qText, comment: text,
-                date: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
-            });
-            localStorage.setItem('local_question_comments', JSON.stringify(questionComments));
-            input.value = '';
-            loadTeacherQuiz();
         }
 
         function submitQuiz() {
             if (currentDailyQuiz.length === 0) { alert('目前沒有可繳交的題目喔！'); return; }
             let score = 0, correctCount = 0, details = [];
-            currentDailyQuiz.forEach((q) => {
+            currentDailyQuiz.forEach(q => {
                 const selected = document.querySelector(`input[name="daily_q_${q.id}"]:checked`);
-                const userAns = selected ? parseInt(selected.value) : -1;
+                const userAns = selected ? parseInt(selected.value, 10) : -1;
                 const isCorrect = userAns === q.answer;
                 if (isCorrect) { score += (100 / currentDailyQuiz.length); correctCount += 1; }
                 details.push({ questionId: q.id, text: q.text, question: q.question, options: q.options, userAnswer: userAns, correctAnswer: q.answer, isCorrect, explanation: q.explanation });
-                const expBox = document.getElementById(`explanation-box-${q.id}`);
-                if (expBox) expBox.classList.remove('hidden');
+                document.getElementById(`explanation-box-${q.id}`)?.classList.remove('hidden');
             });
             if (quizTimerInterval) clearInterval(quizTimerInterval);
-            const isPerfect = correctCount === currentDailyQuiz.length;
-            const earnedPoints = (correctCount * 5) + (isPerfect ? 15 : 0);
+            const earnedPoints = (correctCount * 5) + (correctCount === currentDailyQuiz.length ? 15 : 0);
             addPointsToStudent(currentUser.id, earnedPoints);
 
             quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
@@ -1596,201 +1134,37 @@
             localStorage.setItem('local_quiz_submissions', JSON.stringify(quizSubmissions));
             alert(`測驗繳交成功！得分：${Math.round(score)} 分，獲得 +${earnedPoints} 點！`);
             loadStudentQuizHistory();
-            renderStudentAccuracyStats();
             renderStudentMistakesList();
             renderStudentLeaderboard();
         }
 
-        // ================= 問卷與心得 =================
-        function addCustomSurveyQuestion() {
-            const text = document.getElementById('new-survey-q-text').value.trim();
-            const type = document.getElementById('new-survey-q-type').value;
-            if (!text) { alert('請輸入課後問卷題目！'); return; }
-            surveyQuestions = JSON.parse(localStorage.getItem('local_survey_questions')) || defaultSurveyQuestions;
-            surveyQuestions.push({ id: 'sq_' + Date.now(), text, type });
-            localStorage.setItem('local_survey_questions', JSON.stringify(surveyQuestions));
-            document.getElementById('new-survey-q-text').value = '';
-            renderTeacherSurveyManagement();
-        }
-
-        function deleteSurveyQuestion(sqId) {
-            if (!confirm('確定要刪除這道課後問卷問題嗎？')) return;
-            surveyQuestions = (JSON.parse(localStorage.getItem('local_survey_questions')) || defaultSurveyQuestions).filter(item => item.id !== sqId);
-            localStorage.setItem('local_survey_questions', JSON.stringify(surveyQuestions));
-            renderTeacherSurveyManagement();
-        }
-
-        function renderTeacherSurveyManagement() {
-            surveyQuestions = JSON.parse(localStorage.getItem('local_survey_questions')) || defaultSurveyQuestions;
-            const listEl = document.getElementById('teacher-survey-questions-list');
-            if (!listEl) return;
-            listEl.innerHTML = surveyQuestions.map((sq, idx) => `
-                <div class="bg-purple-50/50 p-3 rounded-xl border border-purple-200 flex justify-between items-center gap-2 text-xs">
-                    <div><strong>#${idx + 1} [${sq.type === 'scale' ? '1～5分' : '文字'}]</strong> ${sq.text}</div>
-                    <button onclick="deleteSurveyQuestion('${sq.id}')" class="text-rose-500 font-bold"><i class="fa-solid fa-trash"></i></button>
-                </div>
-            `).join('');
-        }
-
-        function renderStudentSurveySection() {
-            surveyQuestions = JSON.parse(localStorage.getItem('local_survey_questions')) || defaultSurveyQuestions;
-            surveyResponses = JSON.parse(localStorage.getItem('local_survey_responses')) || [];
-            const qContainer = document.getElementById('student-custom-survey-questions');
-            if (qContainer) {
-                qContainer.innerHTML = surveyQuestions.map((sq, idx) => {
-                    if (sq.type === 'scale') {
-                        return `
-                            <div class="bg-slate-50 p-3.5 rounded-xl border space-y-2">
-                                <label class="block text-xs sm:text-sm font-bold text-slate-800">${idx + 3}. ${sq.text}（1～5分）</label>
-                                <div class="flex flex-wrap gap-2 text-xs">
-                                    ${[1, 2, 3, 4, 5].map(n => `<label class="flex items-center gap-1 bg-white px-2.5 py-1 rounded-lg border cursor-pointer font-bold"><input type="radio" name="survey_q_${sq.id}" value="${n}" ${n === 4 ? 'checked' : ''}><span>${n}分</span></label>`).join('')}
-                                </div>
+        // ================= 學生排行榜、獎勵決定與兌換 =================
+        function renderStudentLeaderboard() {
+            studentPoints = JSON.parse(localStorage.getItem('local_student_points')) || {};
+            const container = document.getElementById('student-leaderboard-list');
+            if (!container) return;
+            const ranked = dbStudents.map(s => ({ ...s, points: studentPoints[s.id] || 0 })).sort((a, b) => b.points - a.points);
+            const maxPts = Math.max(1, ...ranked.map(r => r.points));
+            container.innerHTML = ranked.map((r, idx) => {
+                const isMe = r.id === currentUser.id;
+                const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+                const barWidth = Math.round((r.points / maxPts) * 100);
+                return `
+                    <div class="p-3.5 sm:p-4 rounded-2xl border ${isMe ? 'bg-amber-50 border-amber-300 shadow-sm' : 'bg-slate-50 border-slate-200'} space-y-2">
+                        <div class="flex justify-between items-center text-xs sm:text-sm">
+                            <div class="flex items-center gap-2">
+                                <span class="font-extrabold w-6 text-center">${medal}</span>
+                                <span class="font-bold text-slate-800">${r.name}</span>
+                                ${isMe ? '<span class="text-[11px] bg-teal-600 text-white px-2 py-0.5 rounded-full font-bold">我自己</span>' : ''}
                             </div>
-                        `;
-                    }
-                    return `<div class="bg-slate-50 p-3.5 rounded-xl border space-y-2"><label class="block text-xs sm:text-sm font-bold text-slate-800">${idx + 3}. ${sq.text}</label><input type="text" id="survey_q_text_${sq.id}" class="w-full p-2.5 border rounded-xl text-sm bg-white"></div>`;
-                }).join('');
-            }
-            const histEl = document.getElementById('student-survey-history');
-            const myResps = surveyResponses.filter(r => r.studentId === currentUser.id);
-            if (histEl) {
-                histEl.innerHTML = myResps.length === 0 ? '<p class="text-xs text-slate-400">尚無問卷填寫紀錄。</p>' : myResps.slice(0, 5).map(r => `<div class="bg-purple-50/40 p-3 rounded-xl border text-xs flex justify-between"><span>興趣 ${r.interestScore}/5｜理解 ${r.understandingScore}/5</span><span class="text-slate-400">${r.date}</span></div>`).join('');
-            }
-        }
-
-        function submitCourseSurvey() {
-            const interestScore = parseInt(document.getElementById('stu-interest-range').value, 10);
-            const understandingScore = parseInt(document.getElementById('stu-understanding-range').value, 10);
-            surveyQuestions = JSON.parse(localStorage.getItem('local_survey_questions')) || defaultSurveyQuestions;
-            const customAnswers = surveyQuestions.map(sq => {
-                if (sq.type === 'scale') {
-                    const checked = document.querySelector(`input[name="survey_q_${sq.id}"]:checked`);
-                    return { questionId: sq.id, questionText: sq.text, type: 'scale', value: checked ? parseInt(checked.value, 10) : 3 };
-                }
-                const inp = document.getElementById(`survey_q_text_${sq.id}`);
-                return { questionId: sq.id, questionText: sq.text, type: 'text', value: inp ? inp.value.trim() : '' };
-            });
-            surveyResponses = JSON.parse(localStorage.getItem('local_survey_responses')) || [];
-            surveyResponses.unshift({ id: Date.now(), date: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }), studentId: currentUser.id, studentName: currentUser.name, studentClass: '306', interestScore, understandingScore, customAnswers });
-            localStorage.setItem('local_survey_responses', JSON.stringify(surveyResponses));
-            addPointsToStudent(currentUser.id, 5);
-            alert('感謝您的課後量化問卷回饋！已獲得 +5 點。');
-            renderStudentSurveySection();
-        }
-
-        function submitStudentReflection() {
-            const tag = document.getElementById('stu-reflection-tag').value;
-            const content = document.getElementById('stu-reflection-textarea').value.trim();
-            if (content.length < 5) { alert('請至少輸入 5 個字以上的課程心得喔！'); return; }
-            courseReflections = JSON.parse(localStorage.getItem('local_course_reflections')) || [];
-            courseReflections.unshift({ id: Date.now(), date: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }), studentId: currentUser.id, studentName: currentUser.name, studentClass: '306', tag, content, teacherFeedback: '' });
-            localStorage.setItem('local_course_reflections', JSON.stringify(courseReflections));
-            document.getElementById('stu-reflection-textarea').value = '';
-            addPointsToStudent(currentUser.id, 5);
-            alert('課程心得已送出並獲得 +5 點！');
-            renderStudentReflections();
-        }
-
-        function renderStudentReflections() {
-            courseReflections = JSON.parse(localStorage.getItem('local_course_reflections')) || [];
-            const container = document.getElementById('student-reflection-list');
-            if (!container) return;
-            const mine = courseReflections.filter(r => r.studentId === currentUser.id);
-            container.innerHTML = mine.length === 0 ? '<p class="text-xs text-slate-400">您尚未撰寫課程心得。</p>' : mine.map(r => `
-                <div class="bg-slate-50 p-4 rounded-2xl border space-y-2 text-xs">
-                    <div class="flex justify-between font-bold"><span class="bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-full">${r.tag}</span><span class="text-slate-400">${r.date}</span></div>
-                    <p class="bg-white p-3 rounded-xl border whitespace-pre-wrap">${r.content}</p>
-                    ${r.teacherFeedback ? `<div class="bg-emerald-50 border-l-4 border-emerald-500 p-3 rounded-r-xl text-emerald-950"><strong>老師批改：</strong>${r.teacherFeedback}</div>` : '<p class="text-amber-600 font-bold">等待老師批改中...</p>'}
-                </div>
-            `).join('');
-        }
-
-        function renderTeacherReflectionGrading() {
-            courseReflections = JSON.parse(localStorage.getItem('local_course_reflections')) || [];
-            const container = document.getElementById('teacher-reflection-grading-list');
-            if (!container) return;
-            container.innerHTML = courseReflections.length === 0 ? '<p class="text-xs text-slate-400 text-center py-4">目前尚無學生撰寫課程心得。</p>' : courseReflections.map(r => `
-                <div class="bg-rose-50/30 p-4 rounded-2xl border border-rose-200 space-y-2.5 text-xs">
-                    <div class="flex justify-between font-bold"><span>${r.studentName}・<span class="text-rose-600">${r.tag}</span></span><span class="text-slate-400">${r.date}</span></div>
-                    <p class="bg-white p-3 rounded-xl border whitespace-pre-wrap">${r.content}</p>
-                    <textarea id="ref-feedback-${r.id}" rows="2" class="w-full p-2.5 border rounded-xl bg-white text-xs">${r.teacherFeedback || ''}</textarea>
-                    <div class="flex justify-end"><button onclick="saveReflectionFeedback(${r.id})" class="bg-rose-500 text-white font-bold px-4 py-1.5 rounded-xl text-xs">送出心得批改</button></div>
-                </div>
-            `).join('');
-        }
-
-        function saveReflectionFeedback(refId) {
-            const text = document.getElementById(`ref-feedback-${refId}`)?.value.trim() || '';
-            if (!text) { alert('請輸入批改內容！'); return; }
-            courseReflections = JSON.parse(localStorage.getItem('local_course_reflections')) || [];
-            const target = courseReflections.find(r => r.id === refId);
-            if (target) { target.teacherFeedback = text; localStorage.setItem('local_course_reflections', JSON.stringify(courseReflections)); alert('已儲存批改！'); renderTeacherReflectionGrading(); }
-        }
-
-        // ================= 答對率、錯題、筆記、獎勵 =================
-        function renderStudentAccuracyStats() {
-            quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
-            const mySubs = quizSubmissions.filter(s => s.studentId === currentUser.id);
-            const issuedCount = Math.min(30, getActiveQuizPool().length);
-            let totalAnswered = 0, totalCorrect = 0;
-            mySubs.forEach(sub => sub.details.slice(0, 30).forEach(d => { totalAnswered += 1; if (d.isCorrect) totalCorrect += 1; }));
-            const denominator = issuedCount > 0 ? Math.min(issuedCount, Math.max(issuedCount, totalAnswered)) : totalAnswered;
-            const accuracyRate = denominator > 0 ? Math.round((totalCorrect / denominator) * 100) : 0;
-
-            document.getElementById('student-accuracy-stats').innerHTML = `
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div class="bg-indigo-50 p-3.5 rounded-2xl border border-indigo-200"><p class="text-xs font-bold text-indigo-700">出題數</p><p class="text-2xl font-extrabold text-indigo-900 mt-1">${issuedCount}/30</p></div>
-                    <div class="bg-teal-50 p-3.5 rounded-2xl border border-teal-200"><p class="text-xs font-bold text-teal-700">作答數</p><p class="text-2xl font-extrabold text-teal-900 mt-1">${totalAnswered}</p></div>
-                    <div class="bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200"><p class="text-xs font-bold text-emerald-700">答對數</p><p class="text-2xl font-extrabold text-emerald-900 mt-1">${totalCorrect}</p></div>
-                    <div class="bg-amber-50 p-3.5 rounded-2xl border border-amber-200"><p class="text-xs font-bold text-amber-700">答對率</p><p class="text-2xl font-extrabold text-amber-900 mt-1">${accuracyRate}%</p></div>
-                </div>
-            `;
-        }
-
-        function toggleMistakeMastered(mistakeKey) {
-            masteredMistakes = JSON.parse(localStorage.getItem('local_mastered_mistakes')) || {};
-            if (!masteredMistakes[currentUser.id]) masteredMistakes[currentUser.id] = {};
-            masteredMistakes[currentUser.id][mistakeKey] = !masteredMistakes[currentUser.id][mistakeKey];
-            localStorage.setItem('local_mastered_mistakes', JSON.stringify(masteredMistakes));
-            renderStudentMistakesList();
-        }
-
-        function renderStudentMistakesList() {
-            quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
-            masteredMistakes = JSON.parse(localStorage.getItem('local_mastered_mistakes')) || {};
-            const myMastered = masteredMistakes[currentUser.id] || {};
-            const filterVal = document.getElementById('mistake-filter-select')?.value || 'all';
-            const mistakes = [];
-            quizSubmissions.filter(s => s.studentId === currentUser.id).forEach(sub => {
-                sub.details.forEach((d, dIdx) => {
-                    if (!d.isCorrect) {
-                        const mistakeKey = `${sub.id}_${d.questionId}_${dIdx}`;
-                        mistakes.push({ key: mistakeKey, isMastered: !!myMastered[mistakeKey], ...d });
-                    }
-                });
-            });
-            const filtered = mistakes.filter(m => filterVal === 'pending' ? !m.isMastered : filterVal === 'mastered' ? m.isMastered : true);
-            const container = document.getElementById('student-mistakes-list');
-            container.innerHTML = filtered.length === 0 ? '<p class="text-sm text-slate-400 text-center py-6">目前沒有錯題紀錄！</p>' : filtered.map((m, idx) => `
-                <div class="bg-rose-50/40 p-4 rounded-2xl border border-rose-200 space-y-2 text-xs">
-                    <div class="flex justify-between items-center"><span class="font-bold text-rose-700">錯題 #${idx + 1}</span><button onclick="toggleMistakeMastered('${m.key}')" class="bg-white border px-2.5 py-1 rounded-lg font-bold">${m.isMastered ? '已弄懂' : '標記已弄懂'}</button></div>
-                    <p class="font-bold text-sm text-slate-800">${m.question}</p>
-                    <p class="text-amber-900 bg-amber-50 p-2.5 rounded-xl border border-amber-200">${m.explanation}</p>
-                </div>
-            `).join('');
-        }
-
-        function loadStudentPersonalNotes() {
-            studentNotes = JSON.parse(localStorage.getItem('local_student_notes')) || {};
-            const area = document.getElementById('student-personal-notes');
-            if (area) area.value = studentNotes[currentUser.id] || '';
-        }
-
-        function saveStudentPersonalNotes() {
-            studentNotes = JSON.parse(localStorage.getItem('local_student_notes')) || {};
-            studentNotes[currentUser.id] = document.getElementById('student-personal-notes')?.value || '';
-            localStorage.setItem('local_student_notes', JSON.stringify(studentNotes));
-            alert('個人國文筆記已儲存！');
+                            <span class="font-extrabold text-amber-700 bg-amber-100 px-3 py-1 rounded-full text-xs">${r.points} 點</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                            <div class="bg-gradient-to-r from-amber-500 to-rose-500 h-2 rounded-full transition-all duration-300" style="width: ${barWidth}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function renderRewardShop() {
@@ -1836,7 +1210,7 @@
         function addCustomReward() {
             const title = document.getElementById('new-reward-title').value.trim();
             const cost = parseInt(document.getElementById('new-reward-cost').value, 10);
-            const desc = document.getElementById('new-reward-desc').value.trim() || '憑紀錄向老師領取。';
+            const desc = document.getElementById('new-reward-desc').value.trim() || '由老師提供並核發。';
             if (!title || isNaN(cost) || cost <= 0) { alert('請輸入有效獎勵名稱與點數！'); return; }
             rewardCatalog = JSON.parse(localStorage.getItem('local_reward_catalog')) || defaultRewards;
             rewardCatalog.push({ id: 'r_' + Date.now(), title, cost, desc, icon: 'fa-award' });
@@ -1864,6 +1238,147 @@
             document.getElementById('teacher-redemption-list').innerHTML = rewardRedemptions.length === 0 ? '<p class="text-xs text-slate-400 text-center py-3">尚無兌換紀錄。</p>' : rewardRedemptions.map(r => `<div class="bg-amber-50/50 p-3 rounded-xl border text-xs flex justify-between"><span><strong>${r.studentName}</strong> 兌換「${r.rewardTitle}」</span><span class="text-rose-600 font-bold">-${r.cost} 點 (${r.date})</span></div>`).join('');
         }
 
+        // ================= 問卷與心得批改 =================
+        function addCustomSurveyQuestion() {
+            const text = document.getElementById('new-survey-q-text').value.trim();
+            const type = document.getElementById('new-survey-q-type').value;
+            if (!text) { alert('請輸入課後問卷題目！'); return; }
+            surveyQuestions = JSON.parse(localStorage.getItem('local_survey_questions')) || defaultSurveyQuestions;
+            surveyQuestions.push({ id: 'sq_' + Date.now(), text, type });
+            localStorage.setItem('local_survey_questions', JSON.stringify(surveyQuestions));
+            document.getElementById('new-survey-q-text').value = '';
+            renderTeacherSurveyManagement();
+        }
+
+        function deleteSurveyQuestion(sqId) {
+            surveyQuestions = (JSON.parse(localStorage.getItem('local_survey_questions')) || defaultSurveyQuestions).filter(item => item.id !== sqId);
+            localStorage.setItem('local_survey_questions', JSON.stringify(surveyQuestions));
+            renderTeacherSurveyManagement();
+        }
+
+        function renderTeacherSurveyManagement() {
+            surveyQuestions = JSON.parse(localStorage.getItem('local_survey_questions')) || defaultSurveyQuestions;
+            document.getElementById('teacher-survey-questions-list').innerHTML = surveyQuestions.map((sq, idx) => `
+                <div class="bg-purple-50/50 p-3 rounded-xl border border-purple-200 flex justify-between items-center gap-2 text-xs">
+                    <div><strong>#${idx + 1} [${sq.type === 'scale' ? '1～5分' : '文字'}]</strong> ${sq.text}</div>
+                    <button onclick="deleteSurveyQuestion('${sq.id}')" class="text-rose-500 font-bold"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
+        }
+
+        function renderStudentSurveySection() {
+            surveyQuestions = JSON.parse(localStorage.getItem('local_survey_questions')) || defaultSurveyQuestions;
+            surveyResponses = JSON.parse(localStorage.getItem('local_survey_responses')) || [];
+            document.getElementById('student-custom-survey-questions').innerHTML = surveyQuestions.map((sq, idx) => sq.type === 'scale'
+                ? `<div class="bg-slate-50 p-3.5 rounded-xl border space-y-2"><label class="block text-xs sm:text-sm font-bold">${idx + 3}. ${sq.text}</label><div class="flex flex-wrap gap-2 text-xs">${[1,2,3,4,5].map(n => `<label class="flex items-center gap-1 bg-white px-2.5 py-1 rounded-lg border cursor-pointer font-bold"><input type="radio" name="survey_q_${sq.id}" value="${n}" ${n===4?'checked':''}><span>${n}分</span></label>`).join('')}</div></div>`
+                : `<div class="bg-slate-50 p-3.5 rounded-xl border space-y-2"><label class="block text-xs sm:text-sm font-bold">${idx + 3}. ${sq.text}</label><input type="text" id="survey_q_text_${sq.id}" class="w-full p-2.5 border rounded-xl text-sm bg-white"></div>`
+            ).join('');
+            const mine = surveyResponses.filter(r => r.studentId === currentUser.id);
+            document.getElementById('student-survey-history').innerHTML = mine.length === 0 ? '<p class="text-xs text-slate-400">尚無問卷填寫紀錄。</p>' : mine.slice(0, 5).map(r => `<div class="bg-purple-50/40 p-3 rounded-xl border text-xs flex justify-between"><span>興趣 ${r.interestScore}/5｜理解 ${r.understandingScore}/5</span><span class="text-slate-400">${r.date}</span></div>`).join('');
+        }
+
+        function submitCourseSurvey() {
+            const interestScore = parseInt(document.getElementById('stu-interest-range').value, 10);
+            const understandingScore = parseInt(document.getElementById('stu-understanding-range').value, 10);
+            surveyResponses = JSON.parse(localStorage.getItem('local_survey_responses')) || [];
+            surveyResponses.unshift({ id: Date.now(), date: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }), studentId: currentUser.id, studentName: currentUser.name, studentClass: '306', interestScore, understandingScore });
+            localStorage.setItem('local_survey_responses', JSON.stringify(surveyResponses));
+            addPointsToStudent(currentUser.id, 5);
+            alert('感謝填寫課後量化問卷！已獲得 +5 點。');
+            renderStudentSurveySection();
+        }
+
+        function submitStudentReflection() {
+            const tag = document.getElementById('stu-reflection-tag').value;
+            const content = document.getElementById('stu-reflection-textarea').value.trim();
+            if (content.length < 5) { alert('請至少輸入 5 個字以上的課程心得！'); return; }
+            courseReflections = JSON.parse(localStorage.getItem('local_course_reflections')) || [];
+            courseReflections.unshift({ id: Date.now(), date: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }), studentId: currentUser.id, studentName: currentUser.name, studentClass: '306', tag, content, teacherFeedback: '' });
+            localStorage.setItem('local_course_reflections', JSON.stringify(courseReflections));
+            document.getElementById('stu-reflection-textarea').value = '';
+            addPointsToStudent(currentUser.id, 5);
+            alert('課程心得已送出並獲得 +5 點！');
+            renderStudentReflections();
+        }
+
+        function renderStudentReflections() {
+            courseReflections = JSON.parse(localStorage.getItem('local_course_reflections')) || [];
+            const mine = courseReflections.filter(r => r.studentId === currentUser.id);
+            document.getElementById('student-reflection-list').innerHTML = mine.length === 0 ? '<p class="text-xs text-slate-400">尚未撰寫課程心得。</p>' : mine.map(r => `
+                <div class="bg-slate-50 p-4 rounded-2xl border space-y-2 text-xs">
+                    <div class="flex justify-between font-bold"><span class="bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-full">${r.tag}</span><span class="text-slate-400">${r.date}</span></div>
+                    <p class="bg-white p-3 rounded-xl border whitespace-pre-wrap">${r.content}</p>
+                    ${r.teacherFeedback ? `<div class="bg-emerald-50 border-l-4 border-emerald-500 p-3 rounded-r-xl text-emerald-950"><strong>老師批改：</strong>${r.teacherFeedback}</div>` : '<p class="text-amber-600 font-bold">等待老師批改中...</p>'}
+                </div>
+            `).join('');
+        }
+
+        function renderTeacherReflectionGrading() {
+            courseReflections = JSON.parse(localStorage.getItem('local_course_reflections')) || [];
+            const container = document.getElementById('teacher-reflection-grading-list');
+            container.innerHTML = courseReflections.length === 0 ? '<p class="text-xs text-slate-400 text-center py-4">目前尚無學生撰寫課程心得。</p>' : courseReflections.map(r => `
+                <div class="bg-rose-50/30 p-4 rounded-2xl border border-rose-200 space-y-2.5 text-xs">
+                    <div class="flex justify-between font-bold"><span>${r.studentName}・<span class="text-rose-600">${r.tag}</span></span><span class="text-slate-400">${r.date}</span></div>
+                    <p class="bg-white p-3 rounded-xl border whitespace-pre-wrap">${r.content}</p>
+                    <textarea id="ref-feedback-${r.id}" rows="2" class="w-full p-2.5 border rounded-xl bg-white text-xs">${r.teacherFeedback || ''}</textarea>
+                    <div class="flex justify-end"><button onclick="saveReflectionFeedback(${r.id})" class="bg-rose-500 text-white font-bold px-4 py-1.5 rounded-xl text-xs">送出心得批改</button></div>
+                </div>
+            `).join('');
+        }
+
+        function saveReflectionFeedback(refId) {
+            const text = document.getElementById(`ref-feedback-${refId}`)?.value.trim() || '';
+            if (!text) { alert('請輸入批改內容！'); return; }
+            courseReflections = JSON.parse(localStorage.getItem('local_course_reflections')) || [];
+            const target = courseReflections.find(r => r.id === refId);
+            if (target) { target.teacherFeedback = text; localStorage.setItem('local_course_reflections', JSON.stringify(courseReflections)); alert('已儲存批改！'); renderTeacherReflectionGrading(); }
+        }
+
+        // ================= 錯題、筆記、歷史與統計 =================
+        function toggleMistakeMastered(mistakeKey) {
+            masteredMistakes = JSON.parse(localStorage.getItem('local_mastered_mistakes')) || {};
+            if (!masteredMistakes[currentUser.id]) masteredMistakes[currentUser.id] = {};
+            masteredMistakes[currentUser.id][mistakeKey] = !masteredMistakes[currentUser.id][mistakeKey];
+            localStorage.setItem('local_mastered_mistakes', JSON.stringify(masteredMistakes));
+            renderStudentMistakesList();
+        }
+
+        function renderStudentMistakesList() {
+            quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
+            masteredMistakes = JSON.parse(localStorage.getItem('local_mastered_mistakes')) || {};
+            const myMastered = masteredMistakes[currentUser.id] || {};
+            const filterVal = document.getElementById('mistake-filter-select')?.value || 'all';
+            const mistakes = [];
+            quizSubmissions.filter(s => s.studentId === currentUser.id).forEach(sub => {
+                sub.details.forEach((d, dIdx) => {
+                    if (!d.isCorrect) {
+                        const key = `${sub.id}_${d.questionId}_${dIdx}`;
+                        mistakes.push({ key, isMastered: !!myMastered[key], ...d });
+                    }
+                });
+            });
+            const filtered = mistakes.filter(m => filterVal === 'pending' ? !m.isMastered : filterVal === 'mastered' ? m.isMastered : true);
+            document.getElementById('student-mistakes-list').innerHTML = filtered.length === 0 ? '<p class="text-sm text-slate-400 text-center py-6">目前沒有錯題紀錄！</p>' : filtered.map((m, idx) => `
+                <div class="bg-rose-50/40 p-4 rounded-2xl border border-rose-200 space-y-2 text-xs">
+                    <div class="flex justify-between items-center"><span class="font-bold text-rose-700">錯題 #${idx + 1}</span><button onclick="toggleMistakeMastered('${m.key}')" class="bg-white border px-2.5 py-1 rounded-lg font-bold">${m.isMastered ? '已弄懂' : '標記已弄懂'}</button></div>
+                    <p class="font-bold text-sm text-slate-800">${m.question}</p>
+                    <p class="text-amber-900 bg-amber-50 p-2.5 rounded-xl border border-amber-200">${m.explanation}</p>
+                </div>
+            `).join('');
+        }
+
+        function loadStudentPersonalNotes() {
+            studentNotes = JSON.parse(localStorage.getItem('local_student_notes')) || {};
+            document.getElementById('student-personal-notes').value = studentNotes[currentUser.id] || '';
+        }
+
+        function saveStudentPersonalNotes() {
+            studentNotes = JSON.parse(localStorage.getItem('local_student_notes')) || {};
+            studentNotes[currentUser.id] = document.getElementById('student-personal-notes')?.value || '';
+            localStorage.setItem('local_student_notes', JSON.stringify(studentNotes));
+            alert('個人筆記已儲存！');
+        }
+
         function loadStudentQuizHistory() {
             quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
             const mySubs = quizSubmissions.filter(s => s.studentId === currentUser.id);
@@ -1875,24 +1390,18 @@
             `).join('');
         }
 
-        function exportStudentSummaryTxt() {
-            quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
-            studentPoints = JSON.parse(localStorage.getItem('local_student_points')) || {};
-            const mySubs = quizSubmissions.filter(s => s.studentId === currentUser.id);
-            const pts = studentPoints[currentUser.id] || 0;
-            const blob = new Blob([`306班 ${currentUser.name}（${currentUser.id}）｜持有點數：${pts} 點\n\n` + mySubs.map(s => `${s.date}｜${s.score}分｜+${s.earnedPoints}點`).join('\n')], { type: 'text/plain;charset=utf-8;' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `${currentUser.id}_${currentUser.name}_學習摘要.txt`;
-            a.click();
-        }
-
-        // ================= 數據圖表與分析 =================
         function loadQuizDataAnalytics() {
             quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
             studentPoints = JSON.parse(localStorage.getItem('local_student_points')) || {};
-            questionComments = JSON.parse(localStorage.getItem('local_question_comments')) || [];
             surveyResponses = JSON.parse(localStorage.getItem('local_survey_responses')) || [];
+
+            const ranked = dbStudents.map(s => ({ ...s, points: studentPoints[s.id] || 0 })).sort((a, b) => b.points - a.points);
+            document.getElementById('teacher-points-ranking').innerHTML = ranked.map((stu, i) => `
+                <div class="bg-amber-50/60 p-3 rounded-xl border border-amber-200 flex justify-between items-center text-xs sm:text-sm">
+                    <div class="flex items-center gap-2"><span class="font-extrabold">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i+1}`}</span><span class="font-bold">${stu.name} (${stu.id})</span></div>
+                    <span class="bg-amber-600 text-white font-bold px-3 py-1 rounded-full text-xs">${stu.points} 點</span>
+                </div>
+            `).join('');
 
             let classTotalQ = 0, classCorrectQ = 0;
             quizSubmissions.forEach(sub => sub.details.forEach(d => { classTotalQ += 1; if (d.isCorrect) classCorrectQ += 1; }));
@@ -1904,7 +1413,7 @@
                 <div class="bg-white p-4 rounded-2xl border border-teal-200"><p class="text-xs font-bold text-teal-700">整體答對率</p><p class="text-xl sm:text-2xl font-extrabold text-teal-900 mt-1">${classAccuracy}%</p></div>
                 <div class="bg-white p-4 rounded-2xl border border-purple-200"><p class="text-xs font-bold text-purple-700">平均興趣</p><p class="text-xl sm:text-2xl font-extrabold text-purple-900 mt-1">${avgInterest}/5</p></div>
                 <div class="bg-white p-4 rounded-2xl border border-amber-200"><p class="text-xs font-bold text-amber-700">平均理解</p><p class="text-xl sm:text-2xl font-extrabold text-amber-900 mt-1">${avgUnderstanding}/5</p></div>
-                <div class="bg-white p-4 rounded-2xl border border-rose-200"><p class="text-xs font-bold text-rose-700">問卷份數</p><p class="text-xl sm:text-2xl font-extrabold text-rose-900 mt-1">${surveyResponses.length}</p></div>
+                <div class="bg-white p-4 rounded-2xl border border-rose-200"><p class="text-xs font-bold text-rose-700">作答份數</p><p class="text-xl sm:text-2xl font-extrabold text-rose-900 mt-1">${quizSubmissions.length}</p></div>
             `;
 
             const qStatsMap = {};
@@ -1914,13 +1423,7 @@
                 if (d.isCorrect) qStatsMap[d.question].correct += 1;
             }));
             const statsList = Object.values(qStatsMap).map(item => ({ ...item, accuracyRate: item.total > 0 ? Math.round((item.correct / item.total) * 100) : 0 }));
-
             renderCharts(statsList, surveyResponses);
-
-            document.getElementById('teacher-survey-responses-list').innerHTML = surveyResponses.length === 0 ? '<p class="text-xs text-slate-400 text-center py-3">尚無問卷紀錄。</p>' : surveyResponses.map(r => `<div class="bg-purple-50/40 p-3.5 rounded-xl border text-xs"><strong>${r.studentName}</strong>・興趣 ${r.interestScore}/5・理解 ${r.understandingScore}/5 (${r.date})</div>`).join('');
-            document.getElementById('teacher-points-ranking').innerHTML = dbStudents.map(stu => `<div class="bg-amber-50/60 p-3 rounded-xl border flex justify-between items-center text-xs"><span class="font-bold">${stu.name} (${stu.id})</span><span class="bg-amber-600 text-white font-bold px-3 py-1 rounded-full">${studentPoints[stu.id] || 0} 點</span></div>`).join('');
-            document.getElementById('teacher-student-comments').innerHTML = questionComments.length === 0 ? '<p class="text-xs text-slate-400 text-center py-3">尚無學生留言。</p>' : questionComments.map(c => `<div class="bg-slate-50 p-3 rounded-xl border text-xs"><strong>${c.studentName}：</strong>${c.comment}</div>`).join('');
-            document.getElementById('analytics-error-ranking').innerHTML = statsList.length === 0 ? '<p class="text-xs text-slate-400 text-center py-4">尚無作答紀錄。</p>' : statsList.map((item, idx) => `<div class="bg-slate-50 p-3.5 rounded-xl border text-xs space-y-1.5"><div class="flex justify-between font-bold"><span>#${idx + 1} ${item.question}</span><span>${item.accuracyRate}%</span></div><div class="w-full bg-slate-200 rounded-full h-2"><div class="bg-teal-600 h-2 rounded-full" style="width:${item.accuracyRate}%"></div></div></div>`).join('');
 
             document.getElementById('teacher-quiz-submissions').innerHTML = quizSubmissions.length === 0 ? '<div class="bg-white p-6 text-center text-slate-400 rounded-2xl border">尚無學生繳交測驗。</div>' : quizSubmissions.map(sub => `
                 <div class="bg-white p-4 sm:p-5 rounded-2xl border space-y-3">
