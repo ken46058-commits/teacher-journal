@@ -41,10 +41,10 @@
     <!-- 全域提醒橫幅 -->
     <div id="logout-reminder" class="hidden bg-gradient-to-r from-amber-100 via-rose-100 to-teal-100 text-slate-800 text-xs sm:text-sm py-1.5 sm:py-2 px-3 sm:px-4 text-center border-b border-amber-200/80">
         <i class="fa-solid fa-wand-magic-sparkles mr-1 text-rose-500"></i>
-        <strong>翻轉教室小提醒：</strong> 切換電腦、平板或手機時，可使用上方「跨裝置繼承」輸入簡短繼承碼；離開座位請點擊「安全登出」。
+        <strong>翻轉教室小提醒：</strong> 切換電腦、平板或手機時，可使用上方「跨裝置繼承」輸入繼承碼；離開座位請點擊「安全登出」。
     </div>
 
-    <!-- 跨裝置繼承視窗（簡化版繼承碼） -->
+    <!-- 跨裝置繼承視窗 -->
     <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-4 sm:p-6 border border-indigo-100 space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b pb-2.5">
@@ -52,7 +52,7 @@
                 <button onclick="closeSyncModal()" class="text-slate-400 hover:text-slate-700 text-lg"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <p class="text-xs text-slate-600 leading-relaxed">
-                在目前裝置按「產生繼承碼」並複製；在另一台裝置貼上繼承碼後按「立即繼承」，即可帶入題庫、公告、活動連結、作答、點數、獎勵與批改紀錄。
+                在電腦端按「產生繼承碼」並複製；在手機或另一台裝置貼上繼承碼後按「立即繼承」，即可帶入題庫、公告、活動連結、作答、點數、獎勵與批改紀錄。
             </p>
             <div class="space-y-2">
                 <div class="flex flex-wrap justify-between items-center gap-2">
@@ -272,7 +272,7 @@
                         <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-indigo-200 space-y-5">
                             <div class="border-b pb-3">
                                 <h3 class="text-lg sm:text-xl font-bold text-indigo-900"><i class="fa-solid fa-link text-indigo-600 mr-2"></i>課程活動區</h3>
-                                <p class="text-xs text-slate-500 mt-1">點選老師發布的互動活動連結前往參與，完成後可按「登記完成活動（+5 點）」領取點數。</p>
+                                <p class="text-xs text-slate-500 mt-1">點選老師發布的互動活動連結前往參與，完成後可按「登記完成（+5點）」領取點數。</p>
                             </div>
                             <div id="student-activity-links-list" class="space-y-3"></div>
                             <div id="student-activity-checkin-history" class="pt-3 border-t space-y-2"></div>
@@ -715,7 +715,7 @@
             });
         };
 
-        // ================= 簡化版跨裝置繼承碼（Base64 UTF-8） =================
+        // ================= 穩定跨裝置繼承碼（Base64URL UTF-8） =================
         function encodeInheritanceCode(obj) {
             const jsonStr = JSON.stringify(obj);
             const bytes = new TextEncoder().encode(jsonStr);
@@ -723,18 +723,36 @@
             for (let i = 0; i < bytes.length; i++) {
                 binary += String.fromCharCode(bytes[i]);
             }
-            return '306-' + btoa(binary);
+            const base64Url = btoa(binary)
+                .replace(/\+/g, '-')
+                .replace(/\//g, '_')
+                .replace(/=+$/g, '');
+            return '306-' + base64Url;
         }
 
         function decodeInheritanceCode(codeStr) {
-            const clean = codeStr.trim().replace(/^306-/, '');
-            const binary = atob(clean);
+            let clean = String(codeStr || '').trim().replace(/\s+/g, '');
+            if (clean.startsWith('306-')) {
+                clean = clean.slice(4);
+            }
+            if (!clean) {
+                throw new Error('Empty code');
+            }
+            let base64 = clean.replace(/-/g, '+').replace(/_/g, '/');
+            while (base64.length % 4 !== 0) {
+                base64 += '=';
+            }
+            const binary = atob(base64);
             const bytes = new Uint8Array(binary.length);
             for (let i = 0; i < binary.length; i++) {
                 bytes[i] = binary.charCodeAt(i);
             }
             const jsonStr = new TextDecoder().decode(bytes);
-            return JSON.parse(jsonStr);
+            const parsed = JSON.parse(jsonStr);
+            if (!parsed || typeof parsed !== 'object') {
+                throw new Error('Invalid payload');
+            }
+            return parsed;
         }
 
         function openSyncModal() { document.getElementById('sync-modal').classList.remove('hidden'); }
@@ -744,10 +762,16 @@
             const payload = {};
             SYNC_KEYS.forEach(k => {
                 const raw = localStorage.getItem(k);
-                if (raw !== null) payload[k] = JSON.parse(raw);
+                if (raw !== null) {
+                    try {
+                        payload[k] = JSON.parse(raw);
+                    } catch (_) {
+                        payload[k] = raw;
+                    }
+                }
             });
             document.getElementById('sync-code-textarea').value = encodeInheritanceCode(payload);
-            alert('已產生簡化繼承碼！按「複製」即可帶到其他裝置使用。');
+            alert('已產生繼承碼！按「複製」即可帶到手機或平板使用。');
         }
 
         function copySyncCode() {
@@ -770,8 +794,9 @@
                 });
                 reloadStateFromStorage();
                 closeSyncModal();
-                alert('跨裝置繼承完成！');
+                alert('跨裝置繼承完成！已同步最新題庫與設定。');
                 if (currentUser?.role === 'teacher') {
+                    updateFinal30ToggleButton();
                     renderTeacherQuestionList();
                     renderTeacherStudentPreview();
                     renderTeacherActivityLinks();
@@ -780,6 +805,7 @@
                 } else if (currentUser?.role === 'student') {
                     updateStudentPointsDisplay();
                     checkStudentAnnouncement();
+                    loadTeacherQuiz();
                     loadStudentQuizHistory();
                     renderStudentActivities();
                     renderTeamMistakesSummary();
@@ -787,7 +813,7 @@
                     renderRewardShop();
                 }
             } catch (e) {
-                alert('繼承碼無效，請確認是否完整貼上。');
+                alert('繼承碼無效，請確認是否完整複製、未漏字或未在傳送時截斷。');
             }
         }
 
