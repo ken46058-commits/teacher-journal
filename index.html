@@ -28,9 +28,6 @@
                 <span id="role-badge" class="hidden text-[11px] sm:text-xs font-bold text-white px-2 py-0.5 rounded-full shrink-0"></span>
             </div>
             <nav class="flex items-center gap-2 sm:gap-3">
-                <button onclick="openSyncModal()" class="text-xs sm:text-sm bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2.5 py-1.5 rounded-lg font-bold transition shrink-0">
-                    <i class="fa-solid fa-key mr-1"></i>跨裝置繼承
-                </button>
                 <button id="logout-btn" onclick="logout()" class="hidden text-xs sm:text-sm text-slate-600 hover:text-rose-600 font-bold transition shrink-0">
                     <i class="fa-solid fa-right-from-bracket"></i> 安全登出
                 </button>
@@ -41,34 +38,7 @@
     <!-- 全域提醒橫幅 -->
     <div id="logout-reminder" class="hidden bg-gradient-to-r from-amber-100 via-rose-100 to-teal-100 text-slate-800 text-xs sm:text-sm py-1.5 sm:py-2 px-3 sm:px-4 text-center border-b border-amber-200/80">
         <i class="fa-solid fa-wand-magic-sparkles mr-1 text-rose-500"></i>
-        <strong>翻轉教室小提醒：</strong> 切換電腦、平板或手機時，可使用上方「跨裝置繼承」輸入繼承碼；離開座位請點擊「安全登出」。
-    </div>
-
-    <!-- 跨裝置繼承視窗 -->
-    <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-4 sm:p-6 border border-indigo-100 space-y-4 max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center border-b pb-2.5">
-                <h3 class="font-extrabold text-base sm:text-lg text-indigo-900"><i class="fa-solid fa-key text-indigo-600 mr-2"></i>跨裝置繼承碼</h3>
-                <button onclick="closeSyncModal()" class="text-slate-400 hover:text-slate-700 text-lg"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-                在電腦端按「產生繼承碼」並複製；在手機或另一台裝置貼上繼承碼後按「立即繼承」，即可帶入題庫、公告、活動連結、作答、點數、獎勵與批改紀錄。
-            </p>
-            <div class="space-y-2">
-                <div class="flex flex-wrap justify-between items-center gap-2">
-                    <label class="text-xs font-bold text-slate-700">繼承碼</label>
-                    <div class="flex gap-2">
-                        <button onclick="generateSyncCode()" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1.5 rounded-lg transition">產生繼承碼</button>
-                        <button onclick="copySyncCode()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-lg border transition">複製</button>
-                    </div>
-                </div>
-                <textarea id="sync-code-textarea" rows="3" placeholder="點選「產生繼承碼」或在此貼上繼承碼..." class="w-full p-2.5 border rounded-xl text-xs font-mono bg-slate-50 focus:ring-2 focus:ring-indigo-400 focus:outline-none break-all"></textarea>
-            </div>
-            <div class="flex flex-wrap justify-end gap-2 pt-2 border-t">
-                <button onclick="closeSyncModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">關閉</button>
-                <button onclick="applySyncCode()" class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white shadow transition">立即繼承</button>
-            </div>
-        </div>
+        <strong>翻轉教室小提醒：</strong> 切換使用者或離開電腦前，請點擊右上角「安全登出」。
     </div>
 
     <main class="flex-1 relative w-full flex flex-col items-center">
@@ -351,7 +321,7 @@
                             <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
                                 <div>
                                     <h3 class="text-lg sm:text-xl font-bold text-orange-900"><i class="fa-solid fa-people-group text-orange-600 mr-2"></i>隊提錯題統整區</h3>
-                                    <p class="text-xs text-slate-500 mt-1">統整 306 班／各組作答中常錯或需共同討論的題目，方便小組一起提問與釐清。</p>
+                                    <p class="text-xs text-slate-500 mt-1">統整 306 班／各組作答中常錯或需共同討論的題目，可標記重點討論題目方便講解。</p>
                                 </div>
                                 <button onclick="renderTeamMistakesSummary()" class="bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 px-3 py-1.5 rounded-lg text-xs font-bold transition">
                                     <i class="fa-solid fa-rotate-right mr-1"></i>更新統整
@@ -391,12 +361,23 @@
             <!-- ================= 老師端介面 ================= -->
             <div id="teacher-section" class="hidden space-y-4 sm:space-y-6">
                 
-                <div class="flex gap-1.5 overflow-x-auto no-scrollbar border-b border-slate-200 bg-white/95 p-2 rounded-2xl shadow-sm">
-                    <button onclick="switchTeacherTab('quizmgmt')" id="tea-tab-quizmgmt" class="px-3.5 py-2.5 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-book-quran mr-1"></i>出題與選題</button>
-                    <button onclick="switchTeacherTab('announcement')" id="tea-tab-announcement" class="px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-bullhorn mr-1"></i>課程公告與活動連結</button>
-                    <button onclick="switchTeacherTab('surveymgmt')" id="tea-tab-surveymgmt" class="px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-pen-nib mr-1"></i>問卷與心得批改</button>
-                    <button onclick="switchTeacherTab('rewardsmgmt')" id="tea-tab-rewardsmgmt" class="px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-gift mr-1"></i>獎勵決定與兌換</button>
-                    <button onclick="switchTeacherTab('analytics')" id="tea-tab-analytics" class="px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-trophy mr-1"></i>排行榜與作答統計</button>
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white/95 p-2 rounded-2xl shadow-sm">
+                    <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+                        <button onclick="switchTeacherTab('quizmgmt')" id="tea-tab-quizmgmt" class="px-3.5 py-2.5 font-bold text-rose-600 bg-rose-50 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-book-quran mr-1"></i>出題與選題</button>
+                        <button onclick="switchTeacherTab('announcement')" id="tea-tab-announcement" class="px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-bullhorn mr-1"></i>課程公告與活動連結</button>
+                        <button onclick="switchTeacherTab('surveymgmt')" id="tea-tab-surveymgmt" class="px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-pen-nib mr-1"></i>問卷與心得批改</button>
+                        <button onclick="switchTeacherTab('rewardsmgmt')" id="tea-tab-rewardsmgmt" class="px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-gift mr-1"></i>獎勵決定與兌換</button>
+                        <button onclick="switchTeacherTab('analytics')" id="tea-tab-analytics" class="px-3.5 py-2.5 font-bold text-slate-500 rounded-xl transition text-center text-xs sm:text-sm shrink-0"><i class="fa-solid fa-trophy mr-1"></i>排行榜與作答統計</button>
+                    </div>
+                    <div class="flex items-center gap-1.5 px-1">
+                        <button onclick="downloadBackupJson()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border px-2.5 py-1.5 rounded-lg text-xs font-bold transition" title="下載本機教學資料備份">
+                            <i class="fa-solid fa-download mr-1"></i>備份
+                        </button>
+                        <label class="bg-slate-100 hover:bg-slate-200 text-slate-700 border px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer" title="還原本機教學資料備份">
+                            <i class="fa-solid fa-upload mr-1"></i>還原
+                            <input type="file" accept=".json" onchange="restoreBackupJson(event)" class="hidden">
+                        </label>
+                    </div>
                 </div>
 
                 <!-- 頁籤一：出題與選題 -->
@@ -600,7 +581,7 @@
     </main>
 
     <script>
-        const SYNC_KEYS = [
+        const STORAGE_KEYS = [
             'local_question_bank_v2',
             'local_selected_question_ids',
             'local_final_exam_30_mode',
@@ -613,6 +594,7 @@
             'local_reward_redemptions',
             'local_reward_catalog',
             'local_mastered_mistakes',
+            'local_team_focus_mistakes',
             'local_student_notes',
             'local_survey_questions',
             'local_survey_responses',
@@ -661,6 +643,7 @@
         let rewardRedemptions = [];
         let rewardCatalog = defaultRewards;
         let masteredMistakes = {};
+        let teamFocusMistakes = {};
         let studentNotes = {};
         let surveyQuestions = defaultSurveyQuestions;
         let surveyResponses = [];
@@ -689,6 +672,7 @@
             rewardRedemptions = JSON.parse(localStorage.getItem('local_reward_redemptions')) || [];
             rewardCatalog = JSON.parse(localStorage.getItem('local_reward_catalog')) || defaultRewards;
             masteredMistakes = JSON.parse(localStorage.getItem('local_mastered_mistakes')) || {};
+            teamFocusMistakes = JSON.parse(localStorage.getItem('local_team_focus_mistakes')) || {};
             studentNotes = JSON.parse(localStorage.getItem('local_student_notes')) || {};
             surveyQuestions = JSON.parse(localStorage.getItem('local_survey_questions')) || defaultSurveyQuestions;
             surveyResponses = JSON.parse(localStorage.getItem('local_survey_responses')) || [];
@@ -715,106 +699,50 @@
             });
         };
 
-        // ================= 穩定跨裝置繼承碼（Base64URL UTF-8） =================
-        function encodeInheritanceCode(obj) {
-            const jsonStr = JSON.stringify(obj);
-            const bytes = new TextEncoder().encode(jsonStr);
-            let binary = '';
-            for (let i = 0; i < bytes.length; i++) {
-                binary += String.fromCharCode(bytes[i]);
-            }
-            const base64Url = btoa(binary)
-                .replace(/\+/g, '-')
-                .replace(/\//g, '_')
-                .replace(/=+$/g, '');
-            return '306-' + base64Url;
-        }
-
-        function decodeInheritanceCode(codeStr) {
-            let clean = String(codeStr || '').trim().replace(/\s+/g, '');
-            if (clean.startsWith('306-')) {
-                clean = clean.slice(4);
-            }
-            if (!clean) {
-                throw new Error('Empty code');
-            }
-            let base64 = clean.replace(/-/g, '+').replace(/_/g, '/');
-            while (base64.length % 4 !== 0) {
-                base64 += '=';
-            }
-            const binary = atob(base64);
-            const bytes = new Uint8Array(binary.length);
-            for (let i = 0; i < binary.length; i++) {
-                bytes[i] = binary.charCodeAt(i);
-            }
-            const jsonStr = new TextDecoder().decode(bytes);
-            const parsed = JSON.parse(jsonStr);
-            if (!parsed || typeof parsed !== 'object') {
-                throw new Error('Invalid payload');
-            }
-            return parsed;
-        }
-
-        function openSyncModal() { document.getElementById('sync-modal').classList.remove('hidden'); }
-        function closeSyncModal() { document.getElementById('sync-modal').classList.add('hidden'); }
-
-        function generateSyncCode() {
-            const payload = {};
-            SYNC_KEYS.forEach(k => {
+        // ================= 本機 JSON 備份與還原 =================
+        function downloadBackupJson() {
+            const data = {};
+            STORAGE_KEYS.forEach(k => {
                 const raw = localStorage.getItem(k);
                 if (raw !== null) {
-                    try {
-                        payload[k] = JSON.parse(raw);
-                    } catch (_) {
-                        payload[k] = raw;
-                    }
+                    try { data[k] = JSON.parse(raw); } catch (_) { data[k] = raw; }
                 }
             });
-            document.getElementById('sync-code-textarea').value = encodeInheritanceCode(payload);
-            alert('已產生繼承碼！按「複製」即可帶到手機或平板使用。');
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `306班_國文工作坊備份.json`;
+            a.click();
         }
 
-        function copySyncCode() {
-            const area = document.getElementById('sync-code-textarea');
-            if (!area.value.trim()) generateSyncCode();
-            area.select();
-            navigator.clipboard?.writeText(area.value).catch(() => document.execCommand('copy'));
-            alert('繼承碼已複製！');
-        }
-
-        function applySyncCode() {
-            const rawText = document.getElementById('sync-code-textarea').value.trim();
-            if (!rawText) { alert('請先貼上繼承碼！'); return; }
-            try {
-                const parsed = decodeInheritanceCode(rawText);
-                SYNC_KEYS.forEach(k => {
-                    if (Object.prototype.hasOwnProperty.call(parsed, k)) {
-                        localStorage.setItem(k, JSON.stringify(parsed[k]));
+        function restoreBackupJson(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    STORAGE_KEYS.forEach(k => {
+                        if (Object.prototype.hasOwnProperty.call(parsed, k)) {
+                            localStorage.setItem(k, JSON.stringify(parsed[k]));
+                        }
+                    });
+                    reloadStateFromStorage();
+                    alert('備份檔已還原完成！');
+                    if (currentUser?.role === 'teacher') {
+                        updateFinal30ToggleButton();
+                        renderTeacherQuestionList();
+                        renderTeacherStudentPreview();
+                        renderTeacherActivityLinks();
+                        renderTeacherRewardsManagement();
+                        loadQuizDataAnalytics();
                     }
-                });
-                reloadStateFromStorage();
-                closeSyncModal();
-                alert('跨裝置繼承完成！已同步最新題庫與設定。');
-                if (currentUser?.role === 'teacher') {
-                    updateFinal30ToggleButton();
-                    renderTeacherQuestionList();
-                    renderTeacherStudentPreview();
-                    renderTeacherActivityLinks();
-                    renderTeacherRewardsManagement();
-                    loadQuizDataAnalytics();
-                } else if (currentUser?.role === 'student') {
-                    updateStudentPointsDisplay();
-                    checkStudentAnnouncement();
-                    loadTeacherQuiz();
-                    loadStudentQuizHistory();
-                    renderStudentActivities();
-                    renderTeamMistakesSummary();
-                    renderStudentLeaderboard();
-                    renderRewardShop();
+                } catch (_) {
+                    alert('備份檔格式錯誤，無法還原。');
                 }
-            } catch (e) {
-                alert('繼承碼無效，請確認是否完整複製、未漏字或未在傳送時截斷。');
-            }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
         }
 
         function switchLoginTab(role) {
@@ -1385,8 +1313,16 @@
         }
 
         // ================= 隊提錯題統整區 =================
+        function toggleTeamFocusMistake(focusKey) {
+            teamFocusMistakes = JSON.parse(localStorage.getItem('local_team_focus_mistakes')) || {};
+            teamFocusMistakes[focusKey] = !teamFocusMistakes[focusKey];
+            localStorage.setItem('local_team_focus_mistakes', JSON.stringify(teamFocusMistakes));
+            renderTeamMistakesSummary();
+        }
+
         function renderTeamMistakesSummary() {
             quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
+            teamFocusMistakes = JSON.parse(localStorage.getItem('local_team_focus_mistakes')) || {};
             const container = document.getElementById('team-mistakes-summary-list');
             if (!container) return;
 
@@ -1397,10 +1333,10 @@
                         const key = `${d.questionId || ''}__${d.question}`;
                         if (!map[key]) {
                             map[key] = {
+                                key,
                                 question: d.question,
                                 explanation: d.explanation,
                                 wrongCount: 0,
-                                totalCount: 0,
                                 students: []
                             };
                         }
@@ -1412,31 +1348,33 @@
                 });
             });
 
-            quizSubmissions.forEach(sub => {
-                sub.details.forEach(d => {
-                    const key = `${d.questionId || ''}__${d.question}`;
-                    if (map[key]) map[key].totalCount += 1;
-                });
-            });
-
             const list = Object.values(map).sort((a, b) => b.wrongCount - a.wrongCount);
             if (list.length === 0) {
                 container.innerHTML = '<p class="text-sm text-slate-400 text-center py-6 bg-slate-50 rounded-xl border border-dashed">目前全班／各隊尚無錯題紀錄，太棒了！</p>';
                 return;
             }
 
-            container.innerHTML = list.map((item, idx) => `
-                <div class="bg-orange-50/40 p-4 rounded-2xl border border-orange-200 space-y-2 text-xs sm:text-sm">
-                    <div class="flex flex-wrap justify-between items-center gap-2">
-                        <span class="font-bold text-orange-800 bg-orange-100 px-2.5 py-0.5 rounded-full text-xs">統整 #${idx + 1}・錯題 ${item.wrongCount} 次</span>
-                        <span class="text-xs text-slate-500">提出／答錯同學：${item.students.join('、')}</span>
+            container.innerHTML = list.map((item, idx) => {
+                const isFocus = !!teamFocusMistakes[item.key];
+                return `
+                    <div class="${isFocus ? 'bg-amber-50/70 border-amber-300' : 'bg-orange-50/40 border-orange-200'} p-4 rounded-2xl border space-y-2 text-xs sm:text-sm">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-orange-800 bg-orange-100 px-2.5 py-0.5 rounded-full text-xs">統整 #${idx + 1}・錯題 ${item.wrongCount} 次</span>
+                                ${isFocus ? '<span class="font-bold text-amber-900 bg-amber-200 px-2.5 py-0.5 rounded-full text-xs">★ 重點討論</span>' : ''}
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs text-slate-500">答錯同學：${item.students.join('、')}</span>
+                                <button onclick="toggleTeamFocusMistake('${encodeURIComponent(item.key)}')" class="bg-white hover:bg-amber-100 border px-2.5 py-1 rounded-lg text-xs font-bold transition">${isFocus ? '取消重點' : '標記重點討論'}</button>
+                            </div>
+                        </div>
+                        <p class="font-bold text-slate-800">${item.question}</p>
+                        <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs text-amber-950 whitespace-pre-wrap">
+                            <strong>解析重點：</strong>${item.explanation}
+                        </div>
                     </div>
-                    <p class="font-bold text-slate-800">${item.question}</p>
-                    <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs text-amber-950 whitespace-pre-wrap">
-                        <strong>解析重點：</strong>${item.explanation}
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         // ================= 學生排行榜、獎勵決定與兌換 =================
@@ -1691,6 +1629,10 @@
             `).join('');
         }
 
+        function toggleSubmissionDetail(subId) {
+            document.getElementById(`sub-detail-${subId}`)?.classList.toggle('hidden');
+        }
+
         function loadQuizDataAnalytics() {
             quizSubmissions = JSON.parse(localStorage.getItem('local_quiz_submissions')) || [];
             studentPoints = JSON.parse(localStorage.getItem('local_student_points')) || {};
@@ -1746,7 +1688,23 @@
 
             document.getElementById('teacher-quiz-submissions').innerHTML = quizSubmissions.length === 0 ? '<div class="bg-white p-6 text-center text-slate-400 rounded-2xl border">尚無學生繳交測驗。</div>' : quizSubmissions.map(sub => `
                 <div class="bg-white p-4 sm:p-5 rounded-2xl border space-y-3">
-                    <div class="flex justify-between items-center"><div><p class="font-bold text-sm">${sub.studentName} (${sub.studentId})</p><p class="text-xs text-slate-400">${sub.date}</p></div><span class="font-bold text-base text-rose-600 bg-rose-50 px-3 py-1 rounded-xl">${sub.score} 分</span></div>
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <div><p class="font-bold text-sm">${sub.studentName} (${sub.studentId})</p><p class="text-xs text-slate-400">${sub.date}</p></div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleSubmissionDetail(${sub.id})" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg text-xs font-bold">查看作答明細</button>
+                            <span class="font-bold text-base text-rose-600 bg-rose-50 px-3 py-1 rounded-xl">${sub.score} 分</span>
+                        </div>
+                    </div>
+                    <div id="sub-detail-${sub.id}" class="hidden bg-slate-50 p-3 rounded-xl border space-y-2 text-xs">
+                        ${(sub.details || []).map((d, i) => `
+                            <div class="border-b last:border-b-0 pb-1.5 last:pb-0">
+                                <p class="font-bold text-slate-800">第 ${i + 1} 題：${d.question}</p>
+                                <p class="${d.isCorrect ? 'text-emerald-700 font-bold' : 'text-rose-600 font-bold'}">
+                                    學生作答：${d.userAnswer >= 0 ? ['A','B','C','D'][d.userAnswer] : '未作答'}｜正確答案：${['A','B','C','D'][d.correctAnswer]}（${d.isCorrect ? '答對' : '答錯'}）
+                                </p>
+                            </div>
+                        `).join('')}
+                    </div>
                     <textarea id="quiz-comment-${sub.id}" class="w-full p-2 border rounded-lg text-xs" rows="2" placeholder="輸入指導評語...">${sub.teacherComment || ''}</textarea>
                     <div class="flex justify-end"><button onclick="submitQuizComment(${sub.id})" class="bg-rose-500 text-white px-4 py-1.5 rounded-lg text-xs font-bold">送出評語批改</button></div>
                 </div>
